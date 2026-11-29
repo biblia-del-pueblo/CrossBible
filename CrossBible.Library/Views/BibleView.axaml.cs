@@ -169,7 +169,7 @@ public partial class BibleView : UserControl
         if (Block.BookText is null && OnlineBiblesView.NoneInstalled) { Toolbar.ShowOnlineBibles = true; return; }
         if (Block.BookText is not null || Settings.Current.CurrentBible is not { Count: > 0 } ids) return;
         // The Bibles of the saved list that are still installed, in the saved order (the first is the one the titles are read from).
-        var bibles = ids.Select(id => Settings.Current.Books?.FirstOrDefault(b => b.Id == id)).OfType<BookText>().Distinct().ToList();
+        var bibles = ids.Select(id => Settings.Current.BooksAndTranslations?.FirstOrDefault(b => b.Id == id)).OfType<BookText>().Distinct().ToList();
         if (bibles.Count == 0) return;
         var settings = Settings.Current;
         Block.OpenNextAt(settings.CurrentBookIndex, settings.CurrentChapter, settings.CurrentVerse);
@@ -320,7 +320,7 @@ public partial class BibleView : UserControl
     private void OnBibleInstalled(object? sender, InstallableBook bible)
     {
         if (bible is IStrongDictionary || Toolbar.BookText is not null) return;
-        var books = Settings.Current.Books;
+        var books = Settings.Current.BooksAndTranslations;
         if (books is null || !books.Contains(bible) || books.Count(b => b is not IStrongDictionary) != 1) return;
         Toolbar.BookText = bible;
         UpdateNoBible();

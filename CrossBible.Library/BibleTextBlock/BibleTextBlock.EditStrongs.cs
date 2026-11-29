@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -27,13 +28,16 @@ public partial class BibleTextBlock
     /// The height of a line while a text with Strong's numbers is edited (0: as tall as its letters): the numbers of the words are drawn below them
     /// (see <see cref="DrawStrongNumbers"/>), in the room that the lines have extra.
     /// </summary>
-    private double EditLineHeight => IsEditing && BookText?.HasStrongs == true ? FontSize * 2 : 0;
+    /// <summary>How far below the baseline of the text (in text sizes) the digits of the Strong's numbers start.</summary>
+    private const double StrongsGap = 0.2;
+
+    private double EditLineHeight => IsEditing && BookText?.HasStrongs == true ? FontSize * 1.8 : 0;
 
     /// <summary>The Strong's numbers of the editable words, very small and blue below each word. They are only drawn: they are not in the text, so they have no caret and cannot be selected or edited.</summary>
     private void DrawStrongNumbers(DrawingContext context)
     {
         if (!IsEditing || _flat is not { } window || window.StrongWords.Count == 0) return;
-        double size = FontSize * 0.55;
+        double size = FontSize * 0.7;
         var typeface = new Typeface(FontFamily);
         foreach (var pl in _lines)
         {
@@ -51,7 +55,8 @@ public partial class BibleTextBlock
                 double left = boxes.Min(b => b.Rectangle.Left), right = boxes.Max(b => b.Rectangle.Right);
                 var text = new FormattedText(numbers, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, size, LinkBrush);
                 double x = pl.Origin.X + (left + right - text.Width) / 2;
-                double y = Math.Min(pl.Origin.Y + pl.Line.Baseline + 2, pl.Origin.Y + pl.Line.Height - text.Height);
+                // The top of the digits is a fixed gap below the baseline of the line (clear of the letters and their descenders), wherever the line ends.
+                double y = pl.Origin.Y + pl.Line.Baseline + FontSize * StrongsGap - (text.Baseline - size * 0.72);
                 context.DrawText(text, new Point(x, y));
             }
         }
@@ -93,22 +98,56 @@ public partial class BibleTextBlock
             else if (e.Key == Key.Escape) { popup.IsOpen = false; Focus(); e.Handled = true; }
         };
 
+        var panel = new StackPanel
+        {
+            Spacing = 6,
+            Children =
+            {
+                new TextBlock { Text = word.Replace(' ', ' '), FontWeight = FontWeight.SemiBold, MaxWidth = 300, TextTrimming = TextTrimming.CharacterEllipsis },
+                new TextBlock { Text = Localizer.Get("StrongsNumbers"), Opacity = 0.7, FontSize = 12 },
+                box,
+                new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 6, Children = { apply, remove } },
+            },
+        };
+
+        // An interlinear text with a Hebrew or Greek text: its words of this verse are links; a click chooses the numbers of that word.
+        var original = OriginalWords(run);
+        if (original.Count > 0)
+        {
+            panel.Children.Add(new TextBlock { Text = Localizer.Get("StrongsOriginalWords"), Opacity = 0.7, FontSize = 12, Margin = new Thickness(0, 6, 0, 0) });
+            var links = new WrapPanel { MaxWidth = 300 };
+            foreach (var w in original)
+            {
+                var text = WordText(w).Trim();
+                var numbers = w.StrongNumber!;
+                var link = new Button
+                {
+                    Content = new TextBlock
+                    {
+                        Text = text,
+                        Foreground = LinkBrush,
+                        TextDecorations = TextDecorations.Underline,
+                        FontFamily = Regex.IsMatch(text, @"\p{IsHebrew}") ? HebrewFont : GreekFont,
+                        FontSize = 16,
+                    },
+                    Background = Brushes.Transparent,
+                    BorderThickness = new Thickness(0),
+                    Padding = new Thickness(4, 2),
+                    Cursor = new Cursor(StandardCursorType.Hand),
+                };
+                ToolTip.SetTip(link, numbers);
+                link.Click += (_, _) => Apply(numbers);
+                links.Children.Add(link);
+            }
+            panel.Children.Add(links);
+        }
+
         var card = new Border
         {
             Padding = new Thickness(10),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(6),
-            Child = new StackPanel
-            {
-                Spacing = 6,
-                Children =
-                {
-                    new TextBlock { Text = word.Replace(' ', ' '), FontWeight = FontWeight.SemiBold, MaxWidth = 300, TextTrimming = TextTrimming.CharacterEllipsis },
-                    new TextBlock { Text = Localizer.Get("StrongsNumbers"), Opacity = 0.7, FontSize = 12 },
-                    box,
-                    new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 6, Children = { apply, remove } },
-                },
-            },
+            Child = panel,
         };
         card[!Border.BackgroundProperty] = new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("SystemControlBackgroundAltHighBrush");
         card[!Border.BorderBrushProperty] = new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("SystemControlForegroundBaseLowBrush");
@@ -116,6 +155,41 @@ public partial class BibleTextBlock
         popup.IsOpen = true;
         Dispatcher.UIThread.Post(() => { box.Focus(); box.SelectAll(); }, DispatcherPriority.Input);
         return true;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex OriginalScript =
+        new(@"[\p{IsGreek}\p{IsGreekExtended}\p{IsHebrew}]", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private static string WordText(BookText.Run run) =>
+        run.Runs?.Any() == true ? string.Concat(run.Runs.Select(WordText)) : run.Text ?? "";
+
+    private static void CollectStrongWords(BookText.Run run, List<BookText.Run> words)
+    {
+        if (run.Class == BookText.Run.Classes.WordWithStrong && !string.IsNullOrWhiteSpace(run.StrongNumber)) words.Add(run);
+        else if (run.Runs != null) foreach (var child in run.Runs) CollectStrongWords(child, words);
+    }
+
+    /// <summary>
+    /// For an interlinear text: the words of the same verse in its Hebrew or Greek texts (the texts of the combination that are not editable) that have Strong's numbers,
+    /// in their order. The verse is found by the book, chapter and verse the edited word has in its own text.
+    /// </summary>
+    private List<BookText.Run> OriginalWords(BookText.Run edited)
+    {
+        var words = new List<BookText.Run>();
+        var from = edited.Source ?? edited;
+        if (BookText?.Sources is not { Count: > 1 } sources || from.Position?.Book is not { } book) return words;
+        int chapterNumber = from.Position.Chapter, verseNumber = from.Position.Verse;
+        foreach (var source in sources)
+        {
+            if (source.IsEditable || source.Books.FirstOrDefault(b => b.Index == book.Index) is not { IsBible: true } match) continue;
+            var chapter = match.Chapters.FirstOrDefault(c => c.Chapter == chapterNumber);
+            var verse = chapter?.Runs?.FirstOrDefault(r => r.Class == BookText.Run.Classes.Verse && r.Position?.Verse == verseNumber);
+            if (verse is null) continue;
+            var found = new List<BookText.Run>();
+            CollectStrongWords(verse, found);
+            words.AddRange(found.Where(w => OriginalScript.IsMatch(WordText(w))));
+        }
+        return words;
     }
 
     /// <summary>Sets the Strong's numbers of a word (separated by spaces or commas); none takes them away.</summary>

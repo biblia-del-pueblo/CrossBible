@@ -29,9 +29,9 @@ namespace CrossBible.Library;
 [System.Text.Json.Serialization.JsonDerivedType(typeof(eBible), "eBible")]
 [System.Text.Json.Serialization.JsonDerivedType(typeof(BibliaLibreBible), "BibliaLibreBible")]
 [System.Text.Json.Serialization.JsonDerivedType(typeof(BibliaLibreDictionary), "BibliaLibreDictionary")]
-[System.Text.Json.Serialization.JsonDerivedType(typeof(CrossBible.Library.Downloads.BookArchive), "BookArchive")]
-[System.Text.Json.Serialization.JsonDerivedType(typeof(CrossBible.Library.Downloads.BookArchiveDictionary), "BookArchiveDictionary")]
-[System.Text.Json.Serialization.JsonDerivedType(typeof(CrossBible.Library.Downloads.BookTranslation), "BookTranslation")]
+[System.Text.Json.Serialization.JsonDerivedType(typeof(BookArchive), "BookArchive")]
+[System.Text.Json.Serialization.JsonDerivedType(typeof(BookArchiveDictionary), "BookArchiveDictionary")]
+[System.Text.Json.Serialization.JsonDerivedType(typeof(BookTranslation), "BookTranslation")]
 public partial class BookText : System.ComponentModel.INotifyPropertyChanged
 {
     /// <summary>Raised when <see cref="HasStrongs"/> changes (possibly on the thread that reads a book).</summary>
@@ -357,8 +357,9 @@ public partial class BookText : System.ComponentModel.INotifyPropertyChanged
     // nested [ and ]: a balancing group counts them (a "[" pushes onto the stack c, a "]" pops, and the construct only
     // ends at the "]" that finds the stack empty).
     // A backslash escapes the next character (\[ \] \* \^ \\, as the importers write them): such a pair is text, not markup.
-    const string Escaped = @"\\[\[\]*^\\]";
+    const string Escaped = @"\\[\[\]*^_\\]";
     const string Balanced = @"(?>\\[\s\S]|\[(?<c>)|[^\[\]\\]+|\](?<-c>)|\\)*(?(c)(?!))";
+    const string EmphasisBody = @"(?:\^\[" + Balanced + @"\]|(?!\^\[).)+?"; // a footnote is one piece: its * are not the end of the emphasis, and it is not taken apart to find an end
     const string SmallCapsEnd = @"\]\{\.smallcaps\}";
     const string WordsOfJesusEnd = @"\]\{\.wj\}";
     const string StrongsEnd = @"\]\{" + StrongsExtendedAttributes + @"\}";
@@ -389,19 +390,19 @@ public partial class BookText : System.ComponentModel.INotifyPropertyChanged
         @"(?<![^ \n])@(?<verse>[0-9]+)(?=[ \t])|" +
         @"(?<![^\n])(?<hashes>#+) (?<title>[^\r\n]*)(?:\r?\n|$)|" +
         "(?<paragraph>" + ParagraphBreak + ")|(?<linebreak>" + HardBreak + ")|" +
-        @"\*\*(?<bold>.*?)\*\*|\*(?<italic>.*?)\*|" +
+        @"\*\*(?<bold>" + EmphasisBody + @")\*\*|(?<![\p{L}\p{N}_])__(?=\S)(?<bold>" + EmphasisBody + @")(?<=\S)__(?![\p{L}\p{N}_])|\*(?<italic>" + EmphasisBody + @")\*|(?<![\p{L}\p{N}_])_(?=\S)(?<italic>" + EmphasisBody + @")(?<=\S)_(?![\p{L}\p{N}])|" +
         @"\^\[(?<footnote>" + Balanced + @")\]|" +
         @"\[(?<smallcaps>" + Balanced + @")" + SmallCapsEnd + "|" +
         @"\[(?<wordsofjesus>" + Balanced + @")" + WordsOfJesusEnd + "|" +
         @"\[(?<link>" + Balanced + @")\]\((?<linkurl>[a-zA-Z]+://.*?)\)|" +
         "(?<strongs>" + StrongsWord + "|" + StrongsExtendedWord + ")|" +
-        @"(?<normal>(?:" + Escaped + @"|.)*?(?=" + VerseMarker + "|" + TitleStart + "|" + ParagraphBreak + "|" + HardBreak + "|" + StrongsWord + @"|" + StrongsExtendedWord + @"|\*\*.*?\*\*|\*.*?\*|\^\[" + Balanced + @"\]|" +
+        @"(?<normal>(?:" + Escaped + @"|.)*?(?=" + VerseMarker + "|" + TitleStart + "|" + ParagraphBreak + "|" + HardBreak + "|" + StrongsWord + @"|" + StrongsExtendedWord + @"|\*\*" + EmphasisBody + @"\*\*|(?<![\p{L}\p{N}_])__(?=\S)" + EmphasisBody + @"(?<=\S)__(?![\p{L}\p{N}_])|\*" + EmphasisBody + @"\*|(?<![\p{L}\p{N}_])_(?=\S)" + EmphasisBody + @"(?<=\S)_(?![\p{L}\p{N}])|\^\[" + Balanced + @"\]|" +
         @"\[" + Balanced + SmallCapsEnd + @"|\[" + Balanced + WordsOfJesusEnd + @"|\[" + Balanced + LinkEnd + @"|\z))";
 
     [GeneratedRegex(TextPartsPattern, RegexOptions.Singleline)]
     private static partial Regex TextParts();
 
-    [GeneratedRegex(@"\\([\[\]*^\\])")]
+    [GeneratedRegex(@"\\([\[\]*^_\\])")]
     private static partial Regex EscapedCharacter();
 
     /// <summary>Drops the backslash of an escaped <c>[ ] * ^ \</c>.</summary>

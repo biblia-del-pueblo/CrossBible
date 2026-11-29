@@ -8,6 +8,8 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using System.Transactions;
+using System.Linq;
+using CrossBible.Library.Downloads;
 
 namespace CrossBible.Library
 {
@@ -15,6 +17,13 @@ namespace CrossBible.Library
     {
         const string SettingsFile = "settings.json";
         public List<BookText> Books { get; set; }
+        public List<BookText> BooksAndTranslations => (Books ?? new List<BookText>())
+            .Concat(BookTranslation.Translations)
+            .Where(b => !string.IsNullOrEmpty(b.EnglishName) && b is not IStrongDictionary)
+            .OrderBy(b => b is InstallableBook ibook ? ibook.LanguageCode : "")
+            .ThenBy(b => b.Name ?? b.EnglishName ?? "")
+            .ToList();
+
         /// <summary>
         /// The <see cref="BookText.Id"/>s of the Bibles that were open last: one, or the ones that were read together (see <see cref="BookText.Combine"/>), in the
         /// order they were checked; they are opened again at the start. A settings file from before has the Id of one Bible as a string: it is read as a list of one.

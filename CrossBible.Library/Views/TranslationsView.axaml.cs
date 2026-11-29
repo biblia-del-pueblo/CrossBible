@@ -127,7 +127,7 @@ public partial class TranslationsView : UserControl
             try
             {
                 var file = Path.Combine(new BookTranslation { FolderName = folder }.ConfigPath, InfoFile);
-                if (File.Exists(file)) info = JsonSerializer.Deserialize(File.ReadAllText(file, System.Text.Encoding.UTF8), JsonContext.Plain.InstallableBook);
+                if (File.Exists(file)) info = JsonSerializer.Deserialize(File.ReadAllText(file, System.Text.Encoding.UTF8), JsonContext.Plain.BookTranslation);
             }
             catch (Exception ex) when (ex is JsonException or IOException)
             {
@@ -145,10 +145,14 @@ public partial class TranslationsView : UserControl
         CountryCodeBox.Text = info?.CountryCode;
         CountryNameBox.Text = info?.CountryName;
         VersificationBox.Text = info?.Versification;
+        _loadedLaTeXFile = (info as BookTranslation)?.LaTeXFile;
+        LaTeXFileBox.Text = _loadedLaTeXFile;
         UpdateButtons();
     }
 
-    /// <summary>The fields as the properties of the info.json (the versification only when there is one).</summary>
+    private string? _loadedLaTeXFile; // the LaTeX file that the info.json had: when it is cleared, the property is cleared too
+
+    /// <summary>The fields as the properties of the info.json (the versification and the LaTeX file only when there is one).</summary>
     private List<(string Property, string Value)> FieldValues(bool isNew)
     {
         var values = new List<(string, string)>();
@@ -161,6 +165,8 @@ public partial class TranslationsView : UserControl
         values.Add((nameof(InstallableBook.CountryCode), CountryCodeBox.Text?.Trim() ?? ""));
         values.Add((nameof(InstallableBook.CountryName), CountryNameBox.Text?.Trim() ?? ""));
         if (!string.IsNullOrWhiteSpace(VersificationBox.Text)) values.Add((nameof(InstallableBook.Versification), VersificationBox.Text.Trim()));
+        if (!string.IsNullOrWhiteSpace(LaTeXFileBox.Text)) values.Add((nameof(BookTranslation.LaTeXFile), LaTeXFileBox.Text.Trim()));
+        else if (!string.IsNullOrEmpty(_loadedLaTeXFile)) values.Add((nameof(BookTranslation.LaTeXFile), ""));
         return values;
     }
 
@@ -177,7 +183,7 @@ public partial class TranslationsView : UserControl
     /// </summary>
     private void Register(string folder)
     {
-        var books = Settings.Current.Books ??= new List<BookText>();
+        var books = Settings.Current.BooksAndTranslations;
         var translation = books.OfType<BookTranslation>().FirstOrDefault(t => string.Equals(t.FolderName, folder, StringComparison.OrdinalIgnoreCase));
         bool added = translation is null;
         translation ??= new BookTranslation { FolderName = folder };
@@ -193,8 +199,9 @@ public partial class TranslationsView : UserControl
         translation.CountryCode = CountryCodeBox.Text?.Trim() ?? "";
         translation.CountryName = CountryNameBox.Text?.Trim() ?? "";
         translation.Versification = string.IsNullOrWhiteSpace(VersificationBox.Text) ? null : VersificationBox.Text.Trim();
-        if (added) books.Add(translation);
-        SaveSettings();
+        translation.LaTeXFile = string.IsNullOrWhiteSpace(LaTeXFileBox.Text) ? null : LaTeXFileBox.Text.Trim();
+        var json = JsonSerializer.Serialize<BookTranslation>(translation, JsonContext.Indented.BookTranslation);
+        File.WriteAllText(Path.Combine(BookTranslation.RootPath, folder, "info.json"), json);
     }
 
     private static async void SaveSettings()
@@ -279,8 +286,6 @@ public partial class TranslationsView : UserControl
         {
             var path = new BookTranslation { FolderName = folder }.ConfigPath;
             if (Directory.Exists(path)) Directory.Delete(path, true);
-            Settings.Current.Books?.RemoveAll(b => b is BookTranslation t && string.Equals(t.FolderName, folder, StringComparison.OrdinalIgnoreCase));
-            SaveSettings();
             Reload(null);
             SetStatus(Localizer.Get("TrDeleted"));
         }
@@ -335,9 +340,31 @@ public partial class TranslationsView : UserControl
         SetStatus(Localizer.Get("TrCreated"));
     }
 
+    private TaskCompletionSource<bool>? _license;
+
+    /// <summary>Shows the notice that the license of the Bible must be checked (on ebible.org or crosswire.org); true when it is confirmed.</summary>
+    private Task<bool> ConfirmLicenseAsync()
+    {
+        _license?.TrySetResult(false);
+        _license = new TaskCompletionSource<bool>();
+        LicenseOverlay.IsVisible = true;
+        return _license.Task;
+    }
+
+    private void AnswerLicense(bool confirmed)
+    {
+        LicenseOverlay.IsVisible = false;
+        _license?.TrySetResult(confirmed);
+    }
+
+    private void OnLicenseContinueClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => AnswerLicense(true);
+
+    private void OnLicenseCancelClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => AnswerLicense(false);
+
     private async void OnCreateFromClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         if (SourceBox.SelectedIndex < 0 || NewTranslation() is not { } translation) return;
+        if (!await ConfirmLicenseAsync()) return;
         var source = _sources[SourceBox.SelectedIndex];
         var values = FieldValues(false);
         _busy = true;

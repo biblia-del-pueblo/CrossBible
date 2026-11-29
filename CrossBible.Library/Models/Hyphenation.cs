@@ -175,7 +175,7 @@ public static class Hyphenation
             var codes = sources.Select(LanguageOf).Distinct().ToList();
             return codes.Count == 1 ? codes[0] : null;
         }
-        var installed = (Settings.Current.Books ?? new List<BookText>()).OfType<InstallableBook>()
+        var installed = (Settings.Current.BooksAndTranslations ?? new List<BookText>()).OfType<InstallableBook>()
             .FirstOrDefault(b => b.EnglishName == bible.EnglishName || b.EnglishName == bible.Name);
         if (installed is null) return null;
         // The language code of the Bible (InstallableBook.LanguageCode: "de", "pt-BR"), not its Language, which is a name ("Deutsch"): what a name is made of differs

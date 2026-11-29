@@ -123,6 +123,29 @@
   <data name="Search" xml:space="preserve">
     <value>Search</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sync</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit message</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git is running…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git is done.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git failed (exit code {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX file</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Run XeLaTeX...</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX failed: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Run bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Running bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark is done. The output is in {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark failed: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regular expression</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Match case</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Replace</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Replace with</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Replace all</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} replaced.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Words of the original text (click to take their numbers):</value></data>
   <data name="StrongsNumbers" xml:space="preserve">
     <value>Strong's numbers</value>
   </data>
@@ -213,6 +236,10 @@
   <data name="TrCreateFrom" xml:space="preserve"><value>Create from</value></data>
   <data name="TrSaved" xml:space="preserve"><value>Saved.</value></data>
   <data name="TrCreated" xml:space="preserve"><value>Translation created.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Check the license first</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Before you translate based on this Bible, check its license: not every Bible may be adapted or translated. You find the license of the Bible on ebible.org or on crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>I have checked it</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="TrCopying" xml:space="preserve"><value>Copying the books…</value></data>
   <data name="TrNameRequired" xml:space="preserve"><value>Give the translation a name first.</value></data>
   <data name="TrExists" xml:space="preserve"><value>A translation named "{0}" exists already.</value></data>

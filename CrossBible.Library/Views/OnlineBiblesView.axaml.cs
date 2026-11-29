@@ -335,7 +335,7 @@ public partial class OnlineBiblesView : UserControl
 
     /// <summary>True while no Bible is installed (the Bibles of the "Installed Bibles" list).</summary>
     public static bool NoneInstalled =>
-        !(Settings.Current.Books ?? new List<BookText>()).OfType<InstallableBook>().Any(b => b is not IStrongDictionary && !string.IsNullOrEmpty(b.Name));
+        !(Settings.Current.BooksAndTranslations ?? new List<BookText>()).OfType<InstallableBook>().Any(b => b is not IStrongDictionary && !string.IsNullOrEmpty(b.Name));
 
     /// <summary>
     /// Whether the close button is there: it goes back to the text, and without a Bible there is no text (the reader shows this list

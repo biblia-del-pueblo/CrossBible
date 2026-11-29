@@ -22,11 +22,21 @@ public partial class BookText
         var sb = new StringBuilder();
         foreach (var run in runs) Write(sb, run);
         if (sb.Length > 0 && sb[^1] != '\n') sb.Append('\n');
-        return sb.ToString().Replace("\n", Environment.NewLine);
+        // Line ends are \n only: the text of the runs keeps the \r\n of the file it was read from, and a \n made \r\n again (here, and by the caller for a file
+        // with \r\n) would make \r\r\n, and with every save one \r more, each of which shows as a line of its own. The caller gives the file its own line ends.
+        return sb.ToString().Replace("\r", "");
+    }
+
+    /// <summary>The markdown of one run (and the runs in it): <c>*word*</c> for an italic run, <c>[words]{.wj}</c> for the words of Jesus, and so on; line ends are <c>\n</c>.</summary>
+    public static string RunMarkdown(Run run)
+    {
+        var sb = new StringBuilder();
+        Write(sb, run);
+        return sb.ToString().Replace("\r", "");
     }
 
     private static string Escape(string? text) =>
-        string.IsNullOrEmpty(text) ? "" : Regex.Replace(text, @"([\[\]*^\\])", @"\$1");
+        string.IsNullOrEmpty(text) ? "" : Regex.Replace(text, @"([\[\]*^_\\])", @"\$1");
 
     private static void EnsureLineStart(StringBuilder sb)
     {
@@ -68,6 +78,7 @@ public partial class BookText
                 }
                 break;
             case Run.Classes.Paragraph:
+                while (sb.Length > 0 && sb[^1] == (char)10) sb.Length--; // the line end of the text in front is part of the break, not one more
                 sb.Append("\n\n");
                 break;
             case Run.Classes.LineBreak:

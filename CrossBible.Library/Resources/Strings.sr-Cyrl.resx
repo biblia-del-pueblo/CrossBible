@@ -105,19 +105,19 @@
       </xsd:complexType>
     </xsd:element>
   </xsd:schema>
-  <resheader name="resmimetype">
-    <value>теxт/мицрософт-ресx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>Сyстем.Ресоурцес.РесXРесоурцеРеадер, Сyстем.Wиндоwс.Формс, Версион=4.0.0.0, Цултуре=неутрал, ПублицКеyТокен=б77а5ц561934е089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>Сyстем.Ресоурцес.РесXРесоурцеWритер, Сyстем.Wиндоwс.Формс, Версион=4.0.0.0, Цултуре=неутрал, ПублицКеyТокен=б77а5ц561934е089</value>
-  </resheader>
-  <data name=".\" xml:space="preserve">
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name=".\" xml:space="preserve">
     <value>Све</value>
   </data>
   <data name="Search" xml:space="preserve">

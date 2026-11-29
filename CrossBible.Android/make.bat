@@ -63,6 +63,7 @@ if defined DOAAB (
     dotnet publish "%PROJECT%" -c Release -f net11.0-android -p:UseSharedCompilation=false -p:AndroidAbis=all -p:AndroidPackageFormat=aab %SIGN% -o "%OUT%\build-aab" || exit /b 1
     for %%f in ("%OUT%\build-aab\*-Signed.aab") do copy /y "%%f" "%PUBLISH%\crossbible-%VERSION%-android.aab" >nul
     rmdir /s /q "%OUT%\build-aab"
+    call :symbols || exit /b 1
 )
 
 echo.
@@ -77,6 +78,27 @@ dotnet build-server shutdown >nul 2>&1
 dotnet publish "%PROJECT%" -c Release -f net11.0-android -p:UseSharedCompilation=false -p:AndroidAbis=%2 -p:AndroidPackageFormat=apk %SIGN% -o "%OUT%\build-%1" || exit /b 1
 for %%f in ("%OUT%\build-%1\*-Signed.apk") do copy /y "%%f" "%PUBLISH%\crossbible-%VERSION%-android-%1.apk" >nul
 rmdir /s /q "%OUT%\build-%1"
+exit /b 0
+
+rem The native debug symbols for the Play Console (App bundle explorer > Downloads > Native debug symbols > Upload; it silences the warning "contains native code and
+rem no debug symbols"): the unstripped libCrossBible.Android.dbg.so that Native AOT leaves next to each library, in a zip with one folder per ABI.
+:symbols
+set "SYM=%OUT%\symbols"
+if exist "%SYM%" rmdir /s /q "%SYM%"
+call :sym android-arm64 arm64-v8a || exit /b 1
+call :sym android-arm armeabi-v7a || exit /b 1
+call :sym android-x64 x86_64 || exit /b 1
+if exist "%PUBLISH%\crossbible-%VERSION%-android-native-debug-symbols.zip" del "%PUBLISH%\crossbible-%VERSION%-android-native-debug-symbols.zip"
+powershell -NoProfile -Command "Compress-Archive -Path '%SYM%\*' -DestinationPath '%PUBLISH%\crossbible-%VERSION%-android-native-debug-symbols.zip'" || exit /b 1
+rmdir /s /q "%SYM%"
+exit /b 0
+
+rem %1 is the runtime identifier, %2 the ABI folder in the zip.
+:sym
+set "DBG=%HERE%bin\Release\net11.0-android\%1\native\libCrossBible.Android.dbg.so"
+if not exist "%DBG%" echo The symbols %DBG% were not found.& exit /b 1
+mkdir "%SYM%\%2"
+copy /y "%DBG%" "%SYM%\%2\libCrossBible.Android.so.dbg" >nul
 exit /b 0
 
 rem Creates the upload key and CrossBible.Android\publish\signing.cmd with its password.

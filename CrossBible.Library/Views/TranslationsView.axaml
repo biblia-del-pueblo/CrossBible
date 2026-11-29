@@ -6,14 +6,14 @@
     <!-- Replaces the text while the toolbar menu's "Translate…" is chosen. -->
     <Grid Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
         <ScrollViewer>
-            <StackPanel Margin="16,12" Spacing="16" MaxWidth="600" HorizontalAlignment="Left">
+            <StackPanel Margin="16,12" Spacing="16" MaxWidth="800" HorizontalAlignment="Left">
                 <TextBlock Text="{loc:Loc Translate}" FontSize="{loc:Size 22}" FontWeight="SemiBold" VerticalAlignment="Center" />
 
                 <!-- The translations that exist (the folders of Bible-Translations), and "New Translation". -->
                 <ComboBox x:Name="TranslationBox" HorizontalAlignment="Stretch" SelectionChanged="OnTranslationChanged" />
 
                 <!-- The info.json of the translation. -->
-                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
                     <TextBlock Grid.Row="0" Text="{loc:Loc TrName}" VerticalAlignment="Center" />
                     <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
                     <TextBlock Grid.Row="1" Text="{loc:Loc TrEnglishName}" VerticalAlignment="Center" />
@@ -30,6 +30,8 @@
                     <TextBox Grid.Row="6" Grid.Column="1" x:Name="CountryNameBox" />
                     <TextBlock Grid.Row="7" Text="{loc:Loc TrVersification}" VerticalAlignment="Center" />
                     <TextBox Grid.Row="7" Grid.Column="1" x:Name="VersificationBox" Watermark="KJV, German, Luther, Catholic" />
+                    <TextBlock Grid.Row="8" Text="{loc:Loc TrLaTeXFile}" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="8" Grid.Column="1" x:Name="LaTeXFileBox" Watermark="out/tex/book.tex" />
                 </Grid>
 
                 <!-- An existing translation: its info.json is saved. -->
@@ -56,6 +58,22 @@
                 <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" IsVisible="False" />
             </StackPanel>
         </ScrollViewer>
+
+        <!-- The notice before a translation is made from a Bible ("Create from"): its license must be checked first. In the view, not a window, so it works on Android too. -->
+        <Border x:Name="LicenseOverlay" IsVisible="False" Background="#99000000">
+            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="20" Margin="16" MaxWidth="480"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="{loc:Loc TrLicenseTitle}" FontSize="{loc:Size 18}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{loc:Loc TrLicenseText}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Content="{loc:Loc TrLicenseCancel}" Click="OnLicenseCancelClick" />
+                        <Button Content="{loc:Loc TrLicenseContinue}" Classes="accent" Click="OnLicenseContinueClick" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
 
         <!-- Back to reading, in the upper right corner. -->
         <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8"

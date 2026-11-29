@@ -10,6 +10,8 @@ namespace CrossBible.Library;
 [JsonSerializable(typeof(Settings))]
 [JsonSerializable(typeof(InstallableBook))]
 [JsonSerializable(typeof(string[]))]
+[JsonSerializable(typeof(BookTranslation))]
+
 internal partial class JsonContext : JsonSerializerContext
 {
     public static readonly JsonContext Plain = new(JsonOptions.Create(indented: false));

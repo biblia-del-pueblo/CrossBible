@@ -2615,8 +2615,16 @@ public partial class BibleTextBlock : Panel
     }
 
     /// <summary>The selection from the pressed word to the word at <paramref name="index"/>, whichever side of it that is.</summary>
-    private void ExtendTouchSelection(int index) =>
+    private void ExtendTouchSelection(int index)
+    {
+        if (IsEditing) // edited text is selected by characters; the pressed word is where it starts
+        {
+            if (index < _touchWordStart) SetSelection(_touchWordEnd, index);
+            else SetSelection(_touchWordStart, index);
+            return;
+        }
         SetSelection(Math.Min(_touchWordStart, SelectionStart(index)), Math.Max(_touchWordEnd, SelectionEnd(index)));
+    }
 
     private static readonly IBrush SelectionBrush = new SolidColorBrush(Color.FromArgb(110, 0x33, 0x8F, 0xFF));
     private static readonly Cursor IBeamCursor = new(StandardCursorType.Ibeam);
@@ -2780,11 +2788,11 @@ public partial class BibleTextBlock : Panel
 
     /// <summary>
     /// The selection of a drag that started at <paramref name="anchorIndex"/> and is now at <paramref name="index"/>: from the start of the
-    /// word of the one to the end of the word of the other, so a selection never has part of a word. Without a move it is only the caret.
+    /// word of the one to the end of the word of the other, so a selection never has part of a word (while the text is edited it is by characters). Without a move it is only the caret.
     /// </summary>
     private void SelectWordsFrom(int anchorIndex, int index)
     {
-        if (index == anchorIndex) SetSelection(anchorIndex, anchorIndex);
+        if (index == anchorIndex || IsEditing) SetSelection(anchorIndex, index); // edited text is selected by characters
         else if (index > anchorIndex) SetSelection(SelectionStart(anchorIndex), SelectionEnd(index));
         else SetSelection(SelectionEnd(anchorIndex), SelectionStart(index));
     }
