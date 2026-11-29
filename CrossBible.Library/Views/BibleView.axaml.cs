@@ -32,6 +32,8 @@ public partial class BibleView : UserControl
         };
         // A chapter or a verse picked in the popup of a number goes through the toolbar: it is in the history and the position indicator shows it.
         Block.PlaceRequested += (_, e) => Toolbar.GoTo(e.Place);
+        // The search of the toolbar replaces in the source that is shown while it is (not in the files: the source may have changes that are not saved).
+        Toolbar.RawReplace = RawView.Replace;
         AttachedToVisualTree += (_, _) => { RestoreBible(); Toolbar.ShowWhatIsThere(); UpdateNoBible(); UpdateNoBibleFill(); };
         ActualThemeVariantChanged += (_, _) =>
         {

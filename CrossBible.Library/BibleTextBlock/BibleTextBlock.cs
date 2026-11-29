@@ -2871,6 +2871,7 @@ public partial class BibleTextBlock : Panel
 
     public async void Copy()
     {
+        if (IsEditing) { EditCopy(); return; } // keeps the formatting and the Strong's numbers for a paste in the editor
         var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
         if (clipboard is not null && HasSelection)
             await clipboard.SetTextAsync(GetSelectedText());

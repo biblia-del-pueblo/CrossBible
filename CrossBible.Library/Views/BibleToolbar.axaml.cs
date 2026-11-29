@@ -312,10 +312,16 @@ public partial class BibleToolbar : UserControl
         UpdateReplaceRow();
     }
 
-    /// <summary>Replacing is offered in the search only while a Bible is edited.</summary>
+    /// <summary>
+    /// Replaces in the source file that is shown (see <see cref="ShowRawFile"/>), in the text box and not in the file; set by the view that has it. The verse is
+    /// null to replace in all of them. Returns the number of replacements.
+    /// </summary>
+    public Func<System.Text.RegularExpressions.Regex, string, (int Chapter, int Verse)?, int>? RawReplace { get; set; }
+
+    /// <summary>Replacing is offered in the search only while a Bible is edited, or its source file is shown (which is edited too).</summary>
     private void UpdateReplaceRow()
     {
-        bool editing = Target?.IsEditing == true && ShownBiblesEditable();
+        bool editing = (ShowRawFile || Target?.IsEditing == true) && ShownBiblesEditable();
         ReplaceToggle.IsVisible = RegexBox.IsVisible = editing; // the options are for edit mode only
         MatchCaseBox.IsVisible = editing && RegexBox.IsChecked == true; // and "Match case" only goes with a regular expression
         if (RegexBox.IsChecked != true && MatchCaseBox.IsChecked == true) MatchCaseBox.IsChecked = false;
@@ -330,6 +336,25 @@ public partial class BibleToolbar : UserControl
     /// <summary>Replaces the matches of the search box in one verse that the search found (see <see cref="BibleTextBlock.ReplaceAllAsync"/>), and searches again.</summary>
     private async Task ReplaceInVerseAsync(SearchHit hit, string phrase)
     {
+        if (ShowRawFile)
+        {
+            try
+            {
+                var raw = ReplaceBox.Text ?? "";
+                if (RegexBox.IsChecked != true) raw = raw.Replace("$", "$$");
+                var at = hit.Result.Position;
+                // only the source that is shown can be changed here; the search lists the verses of the files as they were saved
+                int done = RawBook is { } shownRaw && shownRaw.Index == at.Book.Index ? RawReplace?.Invoke(SearchPattern(phrase), raw, (at.Chapter, at.Verse)) ?? 0 : 0;
+                SearchStatus.IsVisible = true;
+                SearchStatus.Text = Localizer.Format("SearchReplaced", done);
+            }
+            catch (Exception ex)
+            {
+                SearchStatus.IsVisible = true;
+                SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+            }
+            return;
+        }
         if (Target is not { IsEditing: true } target) return;
         try
         {
@@ -1321,8 +1346,23 @@ public partial class BibleToolbar : UserControl
     private async void OnReplaceAllClick(object? sender, RoutedEventArgs e)
     {
         var phrase = (SearchBox.Text ?? "").Trim();
-        if (phrase.Length == 0 || Target is not { IsEditing: true } target) return;
+        if (phrase.Length == 0) return;
         SearchStatus.IsVisible = true;
+        if (ShowRawFile)
+        {
+            try
+            {
+                var raw = ReplaceBox.Text ?? "";
+                if (RegexBox.IsChecked != true) raw = raw.Replace("$", "$$");
+                SearchStatus.Text = Localizer.Format("SearchReplaced", RawReplace?.Invoke(SearchPattern(phrase), raw, null) ?? 0); // in the source that is shown; save it to keep it
+            }
+            catch (Exception ex)
+            {
+                SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+            }
+            return;
+        }
+        if (Target is not { IsEditing: true } target) return;
         try
         {
             var replacement = ReplaceBox.Text ?? "";

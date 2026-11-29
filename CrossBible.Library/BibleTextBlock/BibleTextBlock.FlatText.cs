@@ -515,6 +515,7 @@ public partial class BibleTextBlock
                 int wordStart = _sb.Length;
                 var inner = new Top();
                 if (hasChildren) EmitRuns(run.Runs, style, size, upper, true, ref inner);
+                else if (upper && cx.Editing && run.IsEditable) EmitEditableSmallCaps(run, size, style, ref inner);
                 else if (upper) EmitSmallCaps(run.Text!, size, style, ref inner);
                 else if (cx.Editing && run.IsEditable) EmitEditable(run, style, ref inner);
                 else EmitText(run.Text, style, ref inner);
@@ -544,11 +545,30 @@ public partial class BibleTextBlock
         }
 
         /// <summary>
+        /// The text of an editable small caps run: shown as <see cref="EmitSmallCaps"/> does (capitals, the small ones smaller), but character for character (no collapsed spaces, no
+        /// hyphens; capitals are as long as the letters), so that a place in the flat text is a place in <c>Run.Text</c>, and it is edited like any other text.
+        /// </summary>
+        private void EmitEditableSmallCaps(BookText.Run run, double size, RunStyle style, ref Top top)
+        {
+            var text = run.Text;
+            if (string.IsNullOrEmpty(text)) return;
+            top.Add(false);
+            _afterFootnote = false;
+            int start = _sb.Length;
+            EmitSmallCaps(text.Replace((char)10, ' ').Replace((char)13, ' ').Replace((char)9, ' '), size, style, ref top, verbatim: true);
+            if (_sb.Length > start) _edits.Add(new RunRange(start, _sb.Length, run));
+        }
+
+        /// <summary>
         /// Small capitals: the first letter of every word is a capital of the regular size, the other letters are capitals of a smaller size
         /// ("Lord" becomes L + ORD). The same as <see cref="SmallCapsRuns"/>.
         /// </summary>
-        private void EmitSmallCaps(string text, double size, RunStyle style, ref Top top)
+        private void EmitSmallCaps(string text, double size, RunStyle style, ref Top top, bool verbatim = false)
         {
+            void Put(string t, RunStyle st, ref Top tp)
+            {
+                if (verbatim) Append(t, st, verbatim: true); else EmitText(t, st, ref tp);
+            }
             bool wordStart = true;
             var small = new StringBuilder();
             var smallStyle = style with { Size = size * SmallCapsScale };
@@ -556,8 +576,8 @@ public partial class BibleTextBlock
             {
                 if (wordStart && !char.IsWhiteSpace(ch))
                 {
-                    if (small.Length > 0) { EmitText(small.ToString(), smallStyle, ref top); small.Clear(); }
-                    EmitText(char.ToUpperInvariant(ch).ToString(), style, ref top);
+                    if (small.Length > 0) { Put(small.ToString(), smallStyle, ref top); small.Clear(); }
+                    Put(char.ToUpperInvariant(ch).ToString(), style, ref top);
                     wordStart = false;
                 }
                 else
@@ -566,7 +586,7 @@ public partial class BibleTextBlock
                     wordStart = char.IsWhiteSpace(ch);
                 }
             }
-            if (small.Length > 0) EmitText(small.ToString(), smallStyle, ref top);
+            if (small.Length > 0) Put(small.ToString(), smallStyle, ref top);
         }
     }
 }

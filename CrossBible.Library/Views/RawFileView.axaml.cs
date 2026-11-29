@@ -78,6 +78,22 @@ public partial class RawFileView : UserControl
         UpdateSave();
     }
 
+    /// <summary>
+    /// Search and replace in the verses of the source that is shown (the text box, with what was typed in it and not saved yet; the file is not touched until it is saved):
+    /// every match of <paramref name="pattern"/> is replaced, or only those of one verse. Returns the number of replacements; nothing is replaced in a source that is read only.
+    /// </summary>
+    public int Replace(System.Text.RegularExpressions.Regex pattern, string replacement, (int Chapter, int Verse)? verse = null)
+    {
+        if (RawBox.IsReadOnly) return 0;
+        var text = RawBox.Text ?? "";
+        var changed = verse is { } v
+            ? BibleMarkdown.WordIndex.ReplaceInVerses(text, pattern, replacement, v, out int count)
+            : BibleMarkdown.WordIndex.ReplaceInVerses(text, pattern, replacement, out count);
+        if (count > 0 && changed != text) RawBox.Text = changed;
+        else count = 0;
+        return count;
+    }
+
     private void OnTextChanged(object? sender, TextChangedEventArgs e) => UpdateSave();
 
     private void OnCloseClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => CloseRequested?.Invoke(this, EventArgs.Empty);

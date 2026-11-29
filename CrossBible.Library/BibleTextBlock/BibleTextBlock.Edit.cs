@@ -1541,13 +1541,101 @@ public partial class BibleTextBlock
         return WordEndIn(text, index);
     }
 
+    // What the last copy in edit mode put on the clipboard as plain text, and the same as markdown (with the formatting and the Strong's numbers). Other programs get the plain
+    // text; a paste of that very text here gets the markdown, which is parsed as typed markdown is (see ParseTypedMarkdown).
+    private (string Plain, string Markdown)? _copied;
+
+    /// <summary>The selection as text for the clipboard; remembers its markdown when the selection has formatting or Strong's numbers (see <see cref="_copied"/>).</summary>
+    private string TextToCopy(int start, int end)
+    {
+        var plain = (_flat?.Text ?? "")[start..end].Replace("\n", Environment.NewLine);
+        var markdown = SelectionMarkdown(start, end);
+        _copied = markdown is null ? null : (plain, markdown);
+        return plain;
+    }
+
+    /// <summary>
+    /// The markdown of the editable text in <c>[start, end)</c>: its bold, italics, small caps, words of Jesus and links, and the words with Strong's numbers that are in it
+    /// whole (a word that is cut keeps its letters only). Verse numbers, footnotes and titles are not copied; verses are joined by a space. Null when there is none of that
+    /// to keep, so the plain text says it all.
+    /// </summary>
+    private string? SelectionMarkdown(int start, int end)
+    {
+        if (_flat is not { } window) return null;
+        var roots = new List<BookText.Run>();
+        var open = new List<(BookText.Run Original, BookText.Run Clone)>();
+        bool formatted = false;
+        int previousEnd = -1;
+        foreach (var range in window.Edits.Where(r => r.End > start && r.Start < end).OrderBy(r => r.Start))
+        {
+            int from = Math.Max(start, range.Start), to = Math.Min(end, range.End);
+            var text = range.Run.Text ?? "";
+            if (to <= from || to - range.Start > text.Length) continue;
+            var slice = text.Substring(from - range.Start, to - from);
+
+            if (previousEnd >= 0 && from > previousEnd && window.Text[previousEnd..from].Any(char.IsWhiteSpace))
+            {
+                open.Clear(); // between verses or around a footnote: a space, outside of the spans
+                roots.Add(new BookText.Run { Class = BookText.Run.Classes.Text, Text = " ", Position = range.Run.Position, Runs = Enumerable.Empty<BookText.Run>() });
+            }
+            previousEnd = to;
+
+            bool Whole(BookText.Run word) => window.StrongWords.Any(w => ReferenceEquals(w.Run, word) && w.Start >= start && w.End <= end);
+
+            // The spans around the run, the outermost first; the run itself is a word with numbers when it has no text of its own in it.
+            var chain = new List<BookText.Run>();
+            var tree = Trees(range.Run).FirstOrDefault(t => Find(t.Roots, t.Run) is not null);
+            if (tree.Roots is not null)
+            {
+                var current = range.Run;
+                while (Find(tree.Roots, current) is { } place && FindParent(tree.Roots, place.List) is { } parent)
+                {
+                    if (parent.Class is BookText.Run.Classes.Bold or BookText.Run.Classes.Italic or BookText.Run.Classes.SmallCaps or BookText.Run.Classes.WordsOfJesus or BookText.Run.Classes.Link
+                        || parent.Class == BookText.Run.Classes.WordWithStrong && !string.IsNullOrWhiteSpace(parent.StrongNumber) && Whole(parent))
+                        chain.Insert(0, parent);
+                    current = parent;
+                }
+            }
+            bool leafIsWord = range.Run.Class == BookText.Run.Classes.WordWithStrong && !string.IsNullOrWhiteSpace(range.Run.StrongNumber) && Whole(range.Run);
+            if (leafIsWord) chain.Add(range.Run);
+
+            int common = 0;
+            while (common < open.Count && common < chain.Count && ReferenceEquals(open[common].Original, chain[common])) common++;
+            open.RemoveRange(common, open.Count - common);
+            for (int i = common; i < chain.Count; i++)
+            {
+                var original = chain[i];
+                var clone = new BookText.Run
+                {
+                    Class = original.Class, Text = "", Position = original.Position, Runs = new List<BookText.Run>(),
+                    StrongNumber = original.StrongNumber, Lemma = original.Lemma, Morph = original.Morph, Url = original.Url,
+                };
+                ((List<BookText.Run>)(open.Count > 0 ? open[^1].Clone.Runs! : roots)).Add(clone);
+                open.Add((original, clone));
+                formatted = true;
+            }
+            if (leafIsWord) { open[^1].Clone.Text = slice; open[^1].Clone.Runs = Enumerable.Empty<BookText.Run>(); continue; } // the word is the text
+            ((List<BookText.Run>)(open.Count > 0 ? open[^1].Clone.Runs! : roots)).Add(
+                new BookText.Run { Class = BookText.Run.Classes.Text, Text = slice, Position = range.Run.Position, Runs = Enumerable.Empty<BookText.Run>() });
+        }
+        return formatted ? string.Concat(roots.Select(BookText.RunMarkdown)) : null;
+    }
+
+    private async void EditCopy()
+    {
+        if (!HasSelection || _flat is null) return;
+        var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        if (clipboard is null) return;
+        await clipboard.SetTextAsync(TextToCopy(SelStart, SelEnd));
+    }
+
     private async void Cut()
     {
-        if (!HasSelection || _flat is not { } window) return;
+        if (!HasSelection || _flat is not { }) return;
         var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
         if (clipboard is null) return;
         int start = SelStart, end = SelEnd;
-        await clipboard.SetTextAsync(window.Text[start..end].Replace("\n", Environment.NewLine));
+        await clipboard.SetTextAsync(TextToCopy(start, end));
         Replace(start, end, "");
     }
 
@@ -1556,7 +1644,10 @@ public partial class BibleTextBlock
         var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
         if (clipboard is null) return;
         var pasted = await clipboard.TryGetTextAsync();
-        if (!string.IsNullOrEmpty(pasted)) Replace(SelStart, SelEnd, pasted);
+        if (string.IsNullOrEmpty(pasted)) return;
+        // What was copied here comes back with its formatting and Strong's numbers, as markdown; text from anywhere else is plain.
+        if (_copied is { } copied && pasted == copied.Plain) pasted = copied.Markdown;
+        Replace(SelStart, SelEnd, pasted);
     }
 
     // ---- The caret, on the lines that are laid out ---------------------------------------------------
