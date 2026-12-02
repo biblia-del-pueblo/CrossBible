@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Visi</value></data>
+  <data name="Search" xml:space="preserve"><value>Ieškoti</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinchronizuoti</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Skirtumai</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit pranešimas</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git vykdomas…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git baigė darbą.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git nepavyko (išėjimo kodas {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX failas</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Vykdyti XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Sukurti EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub nepavyko sukurti (pirmiausia paleiskite bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX nepavyko: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Vykdyti bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Vykdomas bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark baigė darbą. Rezultatas yra {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark nepavyko: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Pavadinimas</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Reguliarioji išraiška</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Skirti didžiąsias ir mažąsias raides</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Pakeisti</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Pakeisti į</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Pakeisti viską</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Pakeista: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Originalaus teksto žodžiai (spustelėkite, kad paimtumėte jų numerius):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongo numeriai</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Taikyti</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Pašalinti</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Redaguoti tekstą</value></data>
+  <data name="Close" xml:space="preserve"><value>Uždaryti</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Atšaukti</value></data>
+  <data name="Settings" xml:space="preserve"><value>Nustatymai</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Įdiegtos Biblijos</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strongo žodynai</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Ieškoti Biblijoje…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Knygos</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Interlinijinis</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Dar neįdiegta jokių Biblijų</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Dar neįdiegta jokių Strongo žodynų</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Pirmiausia atidarykite Bibliją.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Ieškoma… (pirmą kartą ieškant Biblijoje sukuriamas jos indeksas, tai užtrunka akimirką)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Paieška nepavyko: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Eilučių nerasta.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>Eilučių: {0}, geriausi atitikmenys pirmiausia</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Apie Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Įdiegti Biblijas…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Grįžti prie skaitymo</value></data>
+  <data name="Translate" xml:space="preserve"><value>Versti</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Naujas vertimas</value></data>
+  <data name="TrName" xml:space="preserve"><value>Pavadinimas</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Pavadinimas angliškai</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Kalba</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Kalba (angliškai)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kalbos kodas</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Šalies kodas</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Šalis</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Eilučių skirstymas</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Įrašyti</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Viršelio paveikslėlis…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Ištrinti</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Ar tikrai ištrinti?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Vertimas ištrintas.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Viršelio paveikslėlis nustatytas.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Šis failas nėra paveikslėlis, kurį galima parodyti.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Naujas</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Šaltinio Biblija</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Sukurti iš</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Pašalinti Strongo numerius</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Įrašyta.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Vertimas sukurtas.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Pirmiausia patikrinkite licenciją</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Prieš verčiant remiantis šia Biblija, patikrinkite jos licenciją: ne kiekvieną Bibliją leidžiama adaptuoti ar versti. Biblijos licenciją rasite ebible.org arba crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Patikrinau</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Atšaukti</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kopijuojamos knygos…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Pirmiausia pavadinkite vertimą.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Vertimas pavadinimu „{0}“ jau yra.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Rodyti neapdorotą failą</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Versti…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Nustatymai…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Įdiegta</value></data>
+  <data name="Install" xml:space="preserve"><value>Įdiegti</value></data>
+  <data name="Delete" xml:space="preserve"><value>Ištrinti</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Ištrinti?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Įdiegtos Biblijos ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Įdiegti iš failo ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Kalba…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Visos kalbos</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Filtruoti pagal rūšį</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Rodoma: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Ieškoti pagal pavadinimą…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Įkelti iš naujo</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Biblijos pavadinimas</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Įdiegti Bibliją iš failo</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Biblijų archyvai</value></data>
+  <data name="Installing" xml:space="preserve"><value>Diegiama {0}…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Iš failo nepavyko importuoti jokių knygų.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} įdiegta</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Diegti iš failo nepavyko: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Įveskite pavadinimą.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Biblija tokiu pavadinimu jau įdiegta.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Įkeliamos Biblijos iš ebible.org, crosswire.org ir Biblia Libre…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Nepavyko įkelti sąrašo: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Norėdami matyti internetines Biblijas, nustatymuose pažymėkite „{0}“.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} iš {1} modulių</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Ištrinti nepavyko: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Įdiegti nepavyko: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Biblija</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Komentaras</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Žodynas</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Knyga</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Žemėlapis</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Priedas</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistemos</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Šviesi</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Tamsi</value></data>
+  <data name="Language" xml:space="preserve"><value>Kalba:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Kalba pasikeis iš naujo paleidus programą.</value></data>
+  <data name="Font" xml:space="preserve"><value>Šriftas:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Graikų šriftas:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Hebrajų šriftas:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Įdiegti šriftą ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Šrifto dydis:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Rodyti Jėzaus žodžius raudonai</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Rodyti eilučių numerius žaliai</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Mano šalyje nėra persekiojimo</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Ir Jėzus vaikščiojo po visą Galilėją, mokydamas jų sinagogose.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Eikite paskui mane, ir aš padarysiu jus žmonių žvejais.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Saugykla:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Įdiegti šriftus</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Šriftai arba šriftų zip</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>{0} nerasta tinkamo šrifto</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Įdiegta: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. {0} nerasta tinkamo šrifto</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Nepavyko įdiegti šrifto: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>Įdiegta 1 Biblija</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Įdiegta Biblijų: {0}</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>Įrašo {0} nėra. Įjunkite Strongo žodyną mygtuku Strongs.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Sąsajos dydis:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Teksto spalva</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Atkurti sistemos dydį</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Atgal</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Pirmyn</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Istorijos dar nėra</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Žodžius eilutės gale kelti su brūkšneliu</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Ar jūsų šalyje persekiojami krikščionys? Internetinės Biblijos rodomos tik ten, kur persekiojimo nėra, kad vyriausybė negalėtų sekti, jog lankotės krikščioniškoje svetainėje.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Taip, yra persekiojimas</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Ne, persekiojimo nėra</value></data>
+  <data name="Version" xml:space="preserve"><value>Versija {0}</value></data>
+</root>

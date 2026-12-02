@@ -93,6 +93,11 @@
     <Resource Language="am" />
     <Resource Language="ti" />
     <Resource Language="om" />
+    <Resource Language="be" />
+    <Resource Language="uk" />
+    <Resource Language="lt" />
+    <Resource Language="et" />
+    <Resource Language="lv" />
   </Resources>
 
   <Applications>

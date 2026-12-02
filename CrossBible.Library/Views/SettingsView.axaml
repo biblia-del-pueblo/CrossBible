@@ -50,6 +50,8 @@
                         <ComboBoxItem Content="한국어" Tag="ko" />
                         <ComboBoxItem Content="Português" Tag="pt" />
                         <ComboBoxItem Content="Русский" Tag="ru" />
+                        <ComboBoxItem Content="Українська" Tag="uk" />
+                        <ComboBoxItem Content="Беларуская" Tag="be" />
                         <ComboBoxItem Content="Español" Tag="es" />
                         <ComboBoxItem Content="Türkçe" Tag="tr" />
                         <ComboBoxItem Content="Italiano" Tag="it" />
@@ -90,6 +92,9 @@
                         <ComboBoxItem Content="Кыргызча" Tag="ky" />
                         <ComboBoxItem Content="Македонски" Tag="mk" />
                         <ComboBoxItem Content="Slovenščina" Tag="sl" />
+                        <ComboBoxItem Content="Lietuvių" Tag="lt" />
+                        <ComboBoxItem Content="Eesti" Tag="et" />
+                        <ComboBoxItem Content="Latviešu" Tag="lv" />
                         <ComboBoxItem Content="ਪੰਜਾਬੀ" Tag="pa" />
                         <ComboBoxItem Content="سنڌي" Tag="sd" />
                         <ComboBoxItem Content="தமிழ்" Tag="ta" />

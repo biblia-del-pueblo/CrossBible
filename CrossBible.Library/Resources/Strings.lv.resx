@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Visi</value></data>
+  <data name="Search" xml:space="preserve"><value>Meklēt</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinhronizēt</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Atšķirības</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit ziņojums</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git darbojas…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git ir pabeidzis darbu.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git neizdevās (izejas kods {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX fails</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Palaist XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Izveidot EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub nevarēja izveidot (vispirms palaidiet bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX neizdevās: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Palaist bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Darbojas bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark ir pabeidzis darbu. Rezultāts ir {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark neizdevās: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Nosaukums</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regulārā izteiksme</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Ņemt vērā reģistru</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Aizvietot</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Aizvietot ar</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Aizvietot visus</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Aizvietots: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Oriģinālteksta vārdi (noklikšķiniet, lai paņemtu to numurus):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Stronga numuri</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Lietot</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Noņemt</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Rediģēt tekstu</value></data>
+  <data name="Close" xml:space="preserve"><value>Aizvērt</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="Settings" xml:space="preserve"><value>Iestatījumi</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Instalētās Bībeles</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Stronga vārdnīcas</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Meklēt Bībelē…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Grāmatas</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Starprindu</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Bībeles vēl nav instalētas</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Stronga vārdnīcas vēl nav instalētas</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Vispirms atveriet Bībeli.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Notiek meklēšana… (pirmā meklēšana Bībelē izveido tās indeksu, kas aizņem brīdi)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Meklēšana neizdevās: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Pantu nav atrasts.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} panti, labākie atbilstumi vispirms</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Par Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Instalēt Bībeles…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Atpakaļ pie lasīšanas</value></data>
+  <data name="Translate" xml:space="preserve"><value>Tulkot</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Jauns tulkojums</value></data>
+  <data name="TrName" xml:space="preserve"><value>Nosaukums</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Nosaukums angliski</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Valoda</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Valoda (angliski)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Valodas kods</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Valsts kods</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Valsts</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Pantu dalījums</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Saglabāt</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Vāka attēls…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Dzēst</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Vai tiešām dzēst?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Tulkojums izdzēsts.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Vāka attēls iestatīts.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Šis fails nav attēls, ko var parādīt.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Jauns</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Avota Bībele</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Izveidot no</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Noņemt Stronga numurus</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Saglabāts.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Tulkojums izveidots.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Vispirms pārbaudiet licenci</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Pirms tulkojat, pamatojoties uz šo Bībeli, pārbaudiet tās licenci: ne katru Bībeli drīkst adaptēt vai tulkot. Bībeles licenci varat atrast vietnē ebible.org vai crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Esmu pārbaudījis</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Notiek grāmatu kopēšana…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Vispirms nosauciet tulkojumu.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Tulkojums ar nosaukumu „{0}“ jau pastāv.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Rādīt neapstrādātu failu</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Tulkot…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Iestatījumi…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Instalēts</value></data>
+  <data name="Install" xml:space="preserve"><value>Instalēt</value></data>
+  <data name="Delete" xml:space="preserve"><value>Dzēst</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Vai dzēst?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Instalētās Bībeles ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Instalēt no faila ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Valoda…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Visas valodas</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Filtrēt pēc veida</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Tiek rādīts: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Meklēt pēc nosaukuma…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Pārlādēt</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Bībeles nosaukums</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Instalēt Bībeli no faila</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Bībeļu arhīvi</value></data>
+  <data name="Installing" xml:space="preserve"><value>Notiek instalēšana: {0}…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>No faila nevarēja importēt nevienu grāmatu.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} ir instalēts</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Instalēšana no faila neizdevās: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Lūdzu, ievadiet nosaukumu.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Bībele ar šādu nosaukumu jau ir instalēta.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Notiek Bībeļu ielāde no ebible.org, crosswire.org un Biblia Libre…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Sarakstu nevarēja ielādēt: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Lai redzētu tiešsaistes Bībeles, iestatījumos atzīmējiet „{0}“.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} no {1} moduļiem</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Dzēšana neizdevās: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Instalēšana neizdevās: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Bībele</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Komentārs</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Vārdnīca</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Grāmata</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Karte</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Papildinājums</value></data>
+  <data name="Theme" xml:space="preserve"><value>Motīvs:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistēmas</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Gaišs</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Tumšs</value></data>
+  <data name="Language" xml:space="preserve"><value>Valoda:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Valoda tiks nomainīta pēc lietotnes atkārtotas palaišanas.</value></data>
+  <data name="Font" xml:space="preserve"><value>Fonts:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Grieķu fonts:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Ebreju fonts:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Instalēt fontu ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Fonta izmērs:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Rādīt Jēzus vārdus sarkanā krāsā</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Rādīt pantu numurus zaļā krāsā</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Manā valstī nav vajāšanu</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Un Jēzus staigāja pa visu Galileju, mācīdams viņu sinagogās.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Sekojiet man, un es darīšu jūs par cilvēku zvejniekiem.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Krātuve:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Instalēt fontus</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Fonti vai fontu zip</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Vietā {0} netika atrasts derīgs fonts</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Instalēts: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Vietā {0} netika atrasts derīgs fonts</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Fontu nevarēja instalēt: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>Instalēta 1 Bībele</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Instalētas Bībeles: {0}</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>Nav ieraksta {0}. Ieslēdziet Stronga vārdnīcu ar pogu Strongs.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Saskarnes izmērs:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Teksta krāsa</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Atjaunot sistēmas izmēru</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Atpakaļ</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Uz priekšu</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Vēstures vēl nav</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Pārnest vārdus rindas beigās ar defisi</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Vai jūsu valstī tiek vajāti kristieši? Tiešsaistes Bībeles tiek rādītas tikai tur, kur vajāšanu nav, lai valdība nevarētu izsekot, ka apmeklējat kristīgu vietni.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Jā, vajāšanas ir</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Nē, vajāšanu nav</value></data>
+  <data name="Version" xml:space="preserve"><value>Versija {0}</value></data>
+</root>
