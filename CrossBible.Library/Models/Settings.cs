@@ -87,6 +87,8 @@ namespace CrossBible.Library
         public string GreekFontFamily { get; set; } = "Cardo";
         /// <summary>The font of Hebrew words in the text and of the Hebrew Strong's letters.</summary>
         public string HebrewFontFamily { get; set; } = "Ezra SIL";
+        /// <summary>The fonts of the assets that were installed into the OS for XeTeX (see <see cref="FontInstaller"/>): their names and sizes; empty until they were.</summary>
+        public string InstalledFonts { get; set; } = "";
         public string ConfigPath
         {
             get
@@ -213,6 +215,7 @@ namespace CrossBible.Library
                 FontFamily = settings.FontFamily;
                 GreekFontFamily = settings.GreekFontFamily;
                 HebrewFontFamily = settings.HebrewFontFamily;
+                InstalledFonts = settings.InstalledFonts;
                 ConfigPath = settings.ConfigPath;
                 Language = settings.Language;
                 UiSize = settings.UiSize;

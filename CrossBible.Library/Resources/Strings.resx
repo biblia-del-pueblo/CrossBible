@@ -133,6 +133,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git failed (exit code {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX file</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Run XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Create EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>The EPub could not be created (run bibmark first): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX failed: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Run bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Running bibmark…</value></data>
@@ -234,6 +236,7 @@
   <data name="TrNew" xml:space="preserve"><value>New</value></data>
   <data name="TrSourceBible" xml:space="preserve"><value>Source Bible</value></data>
   <data name="TrCreateFrom" xml:space="preserve"><value>Create from</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Remove the Strong's numbers</value></data>
   <data name="TrSaved" xml:space="preserve"><value>Saved.</value></data>
   <data name="TrCreated" xml:space="preserve"><value>Translation created.</value></data>
   <data name="TrLicenseTitle" xml:space="preserve"><value>Check the license first</value></data>

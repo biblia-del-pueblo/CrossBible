@@ -367,6 +367,7 @@ public partial class TranslationsView : UserControl
         if (!await ConfirmLicenseAsync()) return;
         var source = _sources[SourceBox.SelectedIndex];
         var values = FieldValues(false);
+        bool strip = StripStrongsBox.IsChecked == true;
         _busy = true;
         UpdateButtons();
         SetStatus(Localizer.Get("TrCopying"));
@@ -376,7 +377,7 @@ public partial class TranslationsView : UserControl
             await Task.Run(() =>
             {
                 Directory.CreateDirectory(translation.ConfigPath);
-                translation.CreateFrom(source);
+                translation.CreateFrom(source, strip);
                 BibleMarkdown.Importer.WriteInfoValues(translation.ConfigPath, values, onlyMissing: false);
             });
             _busy = false;

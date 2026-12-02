@@ -94,6 +94,49 @@ public partial class RawFileView : UserControl
         return count;
     }
 
+    /// <summary>Whether the text box has changes that are not saved (a book that replaces this one would lose them).</summary>
+    public bool HasUnsavedChanges => !string.Equals(RawBox.Text ?? "", _loaded, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Goes to a verse of the source that is shown: the caret is put on its <c>@number</c> and the text scrolls to it (the verse is the first line). Verse 0 is the heading of
+    /// the chapter, chapter 0 the start of the book. A chapter or verse that is not there leaves the text where it is.
+    /// </summary>
+    public void GoToVerse(int chapter, int verse)
+    {
+        var text = RawBox.Text ?? "";
+        int start = 0, length = 0;
+        if (chapter > 0)
+        {
+            var heading = System.Text.RegularExpressions.Regex.Match(text, @"(?:^|\n)(?<h>#[ \t]+" + chapter + @")[ \t]*\r?\n");
+            if (!heading.Success) return;
+            start = heading.Groups["h"].Index;
+            length = heading.Groups["h"].Length;
+            if (verse > 0)
+            {
+                int from = heading.Index + heading.Length;
+                var next = System.Text.RegularExpressions.Regex.Match(text, @"\n#[ \t]+[0-9]+[ \t]*\r?\n", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(2));
+                while (next.Success && next.Index < from) next = next.NextMatch(); // the next chapter ends the search
+                int end = next.Success ? next.Index : text.Length;
+                var at = new System.Text.RegularExpressions.Regex(@"@" + verse + @"(?=\s)").Match(text, from);
+                if (!at.Success || at.Index >= end) return;
+                start = at.Index;
+                length = at.Length;
+            }
+        }
+        RawBox.Focus();
+        RawBox.SelectionStart = start;
+        RawBox.SelectionEnd = start + length;
+        RawBox.CaretIndex = start + length;
+        // After the layout (the text may have been set just now): the verse at the top of the box, not only somewhere in view.
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            var presenter = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(RawBox).OfType<Avalonia.Controls.Presenters.TextPresenter>().FirstOrDefault();
+            var scroller = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(RawBox).OfType<ScrollViewer>().FirstOrDefault();
+            if (presenter?.TextLayout is { } layout && scroller is not null)
+                scroller.Offset = new Vector(scroller.Offset.X, Math.Max(0, layout.HitTestTextPosition(start).Top));
+        }, Avalonia.Threading.DispatcherPriority.Background);
+    }
+
     private void OnTextChanged(object? sender, TextChangedEventArgs e) => UpdateSave();
 
     private void OnCloseClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => CloseRequested?.Invoke(this, EventArgs.Empty);

@@ -197,6 +197,8 @@
                         <Button x:Name="RunBibmarkButton" Classes="entry" Content="{loc:Loc RunBibmark}" IsVisible="False" Click="OnRunBibmarkClick" />
                         <!-- Only when the translation has a LaTeXFile and XeTeX can be found in the PATH. -->
                         <Button x:Name="RunXeTeXButton" Classes="entry" Content="{loc:Loc RunXeTeX}" IsVisible="False" Click="OnRunXeTeXClick" />
+                        <!-- Only when pandoc can be found in the PATH. -->
+                        <Button x:Name="CreateEPubButton" Classes="entry" Content="{loc:Loc CreateEPub}" IsVisible="False" Click="OnCreateEPubClick" />
                         <!-- Only when git can be found in the PATH. -->
                         <Button x:Name="GitButton" Classes="entry" Content="{loc:Loc GitMenu}" IsVisible="False" Click="OnGitClick" />
                     </StackPanel>

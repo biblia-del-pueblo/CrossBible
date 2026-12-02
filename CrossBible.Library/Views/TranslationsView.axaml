@@ -51,6 +51,7 @@
                     <StackPanel Spacing="6">
                         <TextBlock Text="{loc:Loc TrSourceBible}" Opacity="0.7" />
                         <ComboBox x:Name="SourceBox" HorizontalAlignment="Stretch" SelectionChanged="OnSourceChanged" />
+                        <CheckBox x:Name="StripStrongsBox" Content="{loc:Loc TrStripStrongs}" />
                         <Button x:Name="CreateFromButton" Content="{loc:Loc TrCreateFrom}" HorizontalAlignment="Left" Click="OnCreateFromClick" />
                     </StackPanel>
                 </StackPanel>

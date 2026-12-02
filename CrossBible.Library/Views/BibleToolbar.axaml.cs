@@ -318,6 +318,33 @@ public partial class BibleToolbar : UserControl
     /// </summary>
     public Func<System.Text.RegularExpressions.Regex, string, (int Chapter, int Verse)?, int>? RawReplace { get; set; }
 
+    /// <summary>Takes the caret of the source file that is shown (see <see cref="ShowRawFile"/>) to a verse; set by the view that has it.</summary>
+    public Action<int, int>? RawGoTo { get; set; }
+
+    /// <summary>Whether the source file that is shown has changes that are not saved; set by the view that has it.</summary>
+    public Func<bool>? RawHasChanges { get; set; }
+
+    /// <summary>
+    /// The verse chooser while the source file is shown: the file of the chosen book is shown (the book of the editable Bible, as "Show raw file" picks it) and its text scrolls to
+    /// the chapter or verse. Returns false when it is not the source that should change (no editable Bible has the book, or changes that are not saved would be lost by another book):
+    /// the chooser then does what it does for the text.
+    /// </summary>
+    private bool GoToRaw(BookText.VersePosition place)
+    {
+        if (RawGoTo is null || RawBook is not { } shown) return false;
+        if (place.Book.Index != shown.Index)
+        {
+            var texts = place.Book.BookText?.Sources is { Count: > 0 } sources ? sources.ToList() : new List<BookText?> { place.Book.BookText }.OfType<BookText>().ToList();
+            var book = texts.Where(t => t.IsEditable).Select(t => t.Books.FirstOrDefault(b => b.Index == place.Book.Index)).FirstOrDefault(b => b is not null);
+            if (book is null || RawHasChanges?.Invoke() == true) return false;
+            RawBook = book; // the view loads the file of the book (it is bound to RawBook)
+        }
+        PushHistory(place);
+        if (Target is not null) Target.Position = place; // the indicator and the text behind follow
+        RawGoTo(place.Chapter, place.Verse);
+        return true;
+    }
+
     /// <summary>Replacing is offered in the search only while a Bible is edited, or its source file is shown (which is edited too).</summary>
     private void UpdateReplaceRow()
     {
@@ -388,6 +415,7 @@ public partial class BibleToolbar : UserControl
         EditPopup.PlacementTarget = EditButton;
         var translation = ShownTranslation();
         RunBibmarkButton.IsVisible = translation is not null && PandocInPath(); // bibmark needs pandoc, which is found in the PATH
+        CreateEPubButton.IsVisible = translation is not null && PandocInPath(); // pandoc makes the EPUB from the files of bibmark
         RunXeTeXButton.IsVisible = translation?.LaTeXFilePath is not null && XeTeXCommand() is not null; // XeTeX runs on the LaTeX file of the translation
         GitButton.IsVisible = translation is not null && GitRunner.IsInstalled(); // git is found in the PATH
         EditPopup.IsOpen = true;
@@ -520,6 +548,34 @@ public partial class BibleToolbar : UserControl
     });
 
     /// <summary>
+    /// "Create EPub...": what was edited is written, then pandoc runs on the files that bibmark wrote for the EPUB (see <see cref="EPubProject"/>: a table of contents is made, the
+    /// style and fonts are put next to it) and writes the EPUB to the <c>out/epub</c> folder of the translation. Like XeTeX it runs in a console window of its own.
+    /// </summary>
+    private async void OnCreateEPubClick(object? sender, RoutedEventArgs e)
+    {
+        if (ShownTranslation() is not { } translation) return;
+        EditPopup.IsOpen = false;
+        try
+        {
+            if (Target is not null) await Target.SaveEditsAsync();
+            var (folder, args, epub) = await Task.Run(() => EPubProject.Prepare(translation));
+            var shell = new global::CrossBible.StandardShell
+            {
+                WorkingDirectory = folder,
+                RedirectOutput = false,
+                CreateNoWindow = false,
+                WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
+            };
+            var run = shell.ExecAsync(OperatingSystem.IsWindows() ? $"cmd /c \"pandoc {args} & pause\"" : $"pandoc {args}");
+            if (run.NotFound) throw new FileNotFoundException("pandoc");
+        }
+        catch (Exception ex)
+        {
+            OpenOutputPopup(Localizer.Format("EPubFailed", ex.Message));
+        }
+    }
+
+    /// <summary>
     /// "Run XeTeX": what was edited is written, then XeTeX runs on the LaTeX file of the translation (<see cref="BookTranslation.LaTeXFile"/>), in the folder of that file, by a
     /// <see cref="global::CrossBible.Shell"/>, in a console window of its own (on Windows the window stays open behind it until a key is pressed, to read what it says). Nothing
     /// is shown here: the popup is only for what keeps it from starting (no file, no program).
@@ -537,6 +593,7 @@ public partial class BibleToolbar : UserControl
                 file = translation.LaTeXFilePath ?? file;
             }
             if (!File.Exists(file)) throw new FileNotFoundException(file);
+            await Task.Run(FontInstaller.EnsureInstalled); // the fonts of the assets (Cardo, Frank Ruehl CLM...) must be in the OS before XeTeX looks for them
             var shell = new global::CrossBible.StandardShell
             {
                 WorkingDirectory = Path.GetDirectoryName(file),
@@ -545,9 +602,22 @@ public partial class BibleToolbar : UserControl
                 WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
             };
             var args = $"{command} -interaction=nonstopmode -halt-on-error \"{Path.GetFileName(file)}\"";
+            // The pdf that XeTeX makes (next to the LaTeX file) goes to out\pdf of the translation, once XeTeX succeeded.
+            var pdf = Path.ChangeExtension(file, ".pdf");
+            var pdfFolder = Path.Combine(ShownTranslation()?.ConfigPath ?? Path.GetDirectoryName(file)!, "out", "pdf");
+            var moved = Path.Combine(pdfFolder, Path.GetFileName(pdf));
+            Directory.CreateDirectory(pdfFolder);
+            var started = DateTime.Now;
             // cmd keeps the window open (pause) once XeTeX has ended; the quotes around all of it are the ones cmd takes off (/c with more than two quotes).
-            var run = shell.ExecAsync(OperatingSystem.IsWindows() ? $"cmd /c \"{args} & pause\"" : args);
+            var run = shell.ExecAsync(OperatingSystem.IsWindows()
+                ? $"cmd /c \"{args} && move /Y \"{Path.GetFileName(pdf)}\" \"{moved}\" & pause\"" // the move is part of the command, so this program does not wait for the key; a failed run moves nothing
+                : args);
             if (run.NotFound) throw new FileNotFoundException(command);
+            if (!OperatingSystem.IsWindows())
+            {
+                await run;
+                if (File.Exists(pdf) && File.GetLastWriteTime(pdf) >= started) File.Move(pdf, moved, true); // a failed run wrote no new pdf: nothing is moved
+            }
         }
         catch (Exception ex)
         {
@@ -1713,6 +1783,7 @@ public partial class BibleToolbar : UserControl
     /// </summary>
     public void GoTo(BookText.VersePosition place)
     {
+        if (ShowRawFile && GoToRaw(place)) return; // the source stays shown: the chooser takes its caret to the verse
         ShowOnlineBibles = false; // a place is read in the text, not in the online list
         ShowSettings = false;
         ShowTranslations = false;

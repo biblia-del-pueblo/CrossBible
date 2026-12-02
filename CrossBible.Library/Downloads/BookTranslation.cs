@@ -66,14 +66,33 @@ public class BookTranslation: InstallableBook
             }
             else return new BookTranslation() { FolderName = Path.GetFileName(dir) };
         });
-    public void CreateFrom(InstallableBook source)
+    /// <summary>Copies the files of a Bible into this translation; with <paramref name="stripStrongs"/> the Strong's numbers (and lemma and morphology) are taken out of its markdown files.</summary>
+    public void CreateFrom(InstallableBook source, bool stripStrongs = false)
     {
         foreach (var file in Directory.EnumerateFiles(source.ConfigPath, "*.*", SearchOption.AllDirectories))
         {
             var dest = Path.Combine(ConfigPath, Path.GetRelativePath(source.ConfigPath, file));
             Directory.CreateDirectory(Path.GetDirectoryName(dest));
-            File.Copy(file, dest, true);
+            if (stripStrongs && file.EndsWith(".md", StringComparison.OrdinalIgnoreCase))
+                File.WriteAllText(dest, StripStrongs(File.ReadAllText(file)), new UTF8Encoding(false));
+            else File.Copy(file, dest, true);
         }
+    }
+
+    // [word]{strong="G1" lemma="..." x-morph="..."}: the word is kept, the braces go
+    private static readonly System.Text.RegularExpressions.Regex StrongsSpan =
+        new(@"\[(?<content>[^\[\]]+)\]\{\s*(?:(?:z-|x-)?(?:strongs?|morph|lemma)\s*=\s*""[^""]*""\s*)+\}", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// The markdown of a Bible without Strong's information: <c>word_G1234</c> and <c>word_G1_%morph</c> become <c>word</c>, a word of several words (<c>in_the_beginning_H7225</c>)
+    /// gets its spaces back, and <c>[word]{strong="H7225" ...}</c> becomes <c>word</c>.
+    /// </summary>
+    public static string StripStrongs(string text)
+    {
+        text = StrongsSpan.Replace(text, "${content}");
+        text = System.Text.RegularExpressions.Regex.Replace(text, @"(?<=[\p{L}\p{M}])(?:_(?:[GH][0-9]+|%[0-9A-Za-z-]+))+", "");
+        // what is left of the underscores between letters were the spaces of a word with a number
+        return System.Text.RegularExpressions.Regex.Replace(text, @"(?<=[\p{L}\p{M}])_(?=[\p{L}\p{M}])", " ");
     }
 
     public override string Origin => "Translation";
