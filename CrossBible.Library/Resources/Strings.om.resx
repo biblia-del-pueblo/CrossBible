@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Hunda</value></data>
+  <data name="Search" xml:space="preserve"><value>Barbaadi</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit godhi</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Wal-simsiisi</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Garaagarummaa</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Ergaa commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git hojjechaa jira…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git xumurameera.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git hin milkoofne (koodii ba'umsaa {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Faayilii LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX hojjechiisi...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub uumi...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub uumuun hin danda'amne (duraan bibmark hojjechiisi): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX hin milkoofne: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark hojjechiisi…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark hojjechaa jira…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark xumurameera. Bu'aan isaa {0} keessa jira.</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark hin milkoofne: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Mataduree</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Hibboo idilee</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Qubee guddaa fi xiqqaa adda baasi</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Bakka buusi</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Kanaan bakka buusi</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Hunda bakka buusi</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} bakka buufameera.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Jechoota barruu jalqabaa (lakkoofsa isaanii fudhachuuf cuqaasi):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Lakkoofsota Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Hojii irra oolchi</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Haqi</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Barruu gulaali</value></data>
+  <data name="Close" xml:space="preserve"><value>Cufi</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Dhiisi</value></data>
+  <data name="Settings" xml:space="preserve"><value>Qindaa'ina</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Macaafni Qulqulluun Kaa'aman</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Galmee jechootaa Strong</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Macaafa Qulqulluu barbaadi…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Kitaabota</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Gidduu sararaa</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Ammaaf Macaafni Qulqulluun hin kaa'amne</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Ammaaf galmeen jechootaa Strong hin kaa'amne</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Duraan Macaafa Qulqulluu bani.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Barbaadaa jira… (Barbaacha jalqabaa Macaafa Qulqulluu indeeksii isaa uuma, yeroo muraasa fudhata)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Barbaachi hin milkoofne: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Keeyyanni tokko illee hin argamne.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>Keeyyata {0}, kan walsimu caalaan duraan</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Waa'ee Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Macaafa Qulqulluu kaa'i…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Gara dubbisuutti deebi'i</value></data>
+  <data name="Translate" xml:space="preserve"><value>Hiiki</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Hiikaa haaraa</value></data>
+  <data name="TrName" xml:space="preserve"><value>Maqaa</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Maqaa Afaan Ingiliffaa</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Afaan</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Afaan (Ingiliffaa)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Koodii afaanii</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Koodii biyyaa</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Biyya</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Qoodinsa keeyyataa</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Olkaa'i</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Fakkii golee…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Haqi</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Dhugumatti haqamu?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Hiikaan haqameera.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Fakkiin golee kaa'ameera.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Faayiliin kun fakkii mul'achuu danda'u miti.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Haaraa</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Macaafa Qulqulluu madda</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Kanarraa uumi</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Lakkoofsota Strong haqi</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Olkaa'ameera.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Hiikaan uumameera.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Duraan hayyama ilaali</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Macaafa Qulqulluu kana irratti hundaa'uun osoo hin hiikin dura hayyama isaa ilaali: Macaafni Qulqulluun hundi hin sirreeffamu ykn hin hiikamu. Hayyama Macaafa Qulqulluu ebible.org ykn crosswire.org irratti ni argatta.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Ilaaleera</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Dhiisi</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kitaabota koppii gochaa jira…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Duraan hiikaaf maqaa kenni.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Hiikaan "{0}" jedhamu duraan jira.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Faayilii ofii agarsiisi</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Hiiki…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Qindaa'ina…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Kaa'ameera</value></data>
+  <data name="Install" xml:space="preserve"><value>Kaa'i</value></data>
+  <data name="Delete" xml:space="preserve"><value>Haqi</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Haqamu?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Macaafni Qulqulluun kaa'aman ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Faayilii irraa kaa'i ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Afaan…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Afaanota hunda</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Akkaataadhaan calleessi</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Agarsiisaa jira: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Maqaa barbaadi…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Irra deebi'i fe'i</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Maqaa Macaafa Qulqulluu</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Macaafa Qulqulluu faayilii irraa kaa'i</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Kuusaa Macaafa Qulqulluu</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} kaa'aa jira…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Faayilii sana irraa kitaaba tokko illee galchuun hin danda'amne.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} kaa'ameera</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Faayilii irraa kaa'uun hin milkoofne: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Maaloo maqaa galchi.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Macaafni Qulqulluun maqaa kanaan duraan kaa'ameera.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Macaafota Qulqulluu ebible.org, crosswire.org fi Biblia Libre irraa fe'aa jira…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Tarreeffamni fe'uu hin dandeenye: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Macaafota Qulqulluu toora interneetii tarreessuuf qindaa'ina keessatti "{0}" mallattoo godhi.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>Moojuloota {0} kan {1}</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Haquun hin milkoofne: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Kaa'uun hin milkoofne: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Macaafa Qulqulluu</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Yaada</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Galmee jechootaa</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Kitaaba</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Kaartaa</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Dabalata</value></data>
+  <data name="Theme" xml:space="preserve"><value>Fakkeenya:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sirna</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Ifaa</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dukkana</value></data>
+  <data name="Language" xml:space="preserve"><value>Afaan:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Afaanni yeroo appiin irra deebi'ee jalqabamu jijjiirama.</value></data>
+  <data name="Font" xml:space="preserve"><value>Fonti:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Fonti Giriik:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Fonti Ibrootaa:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Fonti kaa'i ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Hammaara fontii:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Jechoota Yesuus diimaan agarsiisi</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Lakkoofsa keeyyataa magariisaan agarsiisi</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Biyya koo keessatti ari'atamni hin jiru</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Yesuus waan hundumaa Galiilaa keessa naanna'ee mana sagadaa isaanii keessatti barsiise. </value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Na hordofaa, ani nama qabdoota isin nan taasisa.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Kuusaa:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Fontii kaa'i</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Fontii ykn zip fontii</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Fonti fayyadamuuf ta'u {0} keessatti hin argamne</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Kaa'ameera: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Fonti fayyadamuuf ta'u {0} keessa hin jiru</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Fonticha kaa'uun hin danda'amne: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>Macaafni Qulqulluun 1 kaa'ameera</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Macaafonni Qulqulluu {0} kaa'amaniiru</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0} irratti galmeen hin jiru. Galmee jechootaa Strong qabduu Strongs'n banaa.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Hammaara agarsiisaa:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Halluu barruu</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Gara hammaara sirnaatti deebisi</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Duubatti</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Fuullee</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Ammaaf seenaan hin jiru</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Jechoota dhuma sarara irratti sarara'aan qoodi</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Biyya keessanitti kiristaanonni ni ari'atamuu? Macaafonni Qulqulluun toora interneetii bakka ari'atamni hin jirretti qofa tarreeffamu, akka mootummaan marsariitii kiristaanaa daawwachuu keessan hordofuu hin dandeenyeef.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Eeyyee, ari'atamni jira</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Lakki, ari'atamni hin jiru</value></data>
+  <data name="Version" xml:space="preserve"><value>Gosa {0}</value></data>
+</root>

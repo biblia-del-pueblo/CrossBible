@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Ida ginigini</value></data>
+  <data name="Search" xml:space="preserve"><value>Tahua</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sync</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit herevana</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git e lao…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git ena ore ia ma.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ia hadikaia (exit code {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX file</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX hamaoroa...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub karaia...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub ia karaia diba lasi (bibmark vara hamaoroa): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ia hadikaia: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark hamaoroa…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark e lao…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark ena ore ia ma. Ena bamona be {0} ai.</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ia hadikaia: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Ladana</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regular expression</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Hereva bada kiri hegeregere</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Hidi</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Hidi ida</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Ibounai hidi</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} ia hidi.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Tauanimata herevana (kiki ma dia namba abia):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strong's namba</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Hanamoa</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Dobi</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Hereva hamaoroa</value></data>
+  <data name="Close" xml:space="preserve"><value>Digu</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Rakatania</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Buka Helaga ia install</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strong's dictionary</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Buka Helaga tahua…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Buka</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Interlinear</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Buka Helaga ma ia install lasi</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Strong's dictionary ma ia install lasi</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Buka Helaga ibi vara ginidae.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Tahua e lao… (Buka Helaga ena tahua vara ena index e karaia, ena negana sisina)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Tahua ia hadikaia: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Verse ma ia diba lasi.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>Verse {0}, ena namo herea vara</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible ena herevalaia…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Buka Helaga install…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Duahia bona oho</value></data>
+  <data name="Translate" xml:space="preserve"><value>Hahanaia</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Hahanaia matamata</value></data>
+  <data name="TrName" xml:space="preserve"><value>Ladana</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Ladana (Inglisi)</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Gado</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Gado (Inglisi)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Gado code</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Hanua code</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Hanua</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Verse hegaegae</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Gaukara</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Cover image…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Dobi</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Dobi be momokani?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Hahanaia ia dobi.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Cover image ia ginidae.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Ena file be ladana ia hoa diba lasi.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Matamata</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Buka Helaga ena tauanimata</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Karaia mai</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Strong's namba dobi</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Ia gaukara.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Hahanaia ia karaia.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>License vara kamonai</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Ena Buka Helaga ena hahanaia mai o ia vara, ena license kamonai: Buka Helaga ibounai be ia hahanaia diba lasi. License be ebible.org o crosswire.org ai o diba.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Ia vara kamonai</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Rakatania</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Buka ia copy…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Hahanaia ena ladana vara ancha.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Hahanaia "{0}" ladana ia noho ma.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Raw file ila</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Hahanaia…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Ia install</value></data>
+  <data name="Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Delete" xml:space="preserve"><value>Dobi</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Dobi?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Buka Helaga ia install ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>File mai install ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Gado…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Gado ibounai</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Kara mai filter</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Ia ila: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Ladana tahua…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Buka Helaga ena ladana</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Buka Helaga file mai install</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Buka Helaga archive</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} e install…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>File mai buka ma ia import lasi.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} ia install</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>File mai install ia hadikaia: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Ladana ancha.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Buka Helaga ena ladana ia install ma.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Buka Helaga ebible.org, crosswire.org o Biblia Libre mai e abia…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>List ia abia diba lasi: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Buka Helaga online ila vara, settings ai "{0}" ia tick.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>Module {0} {1} mai</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Dobi ia hadikaia: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Install ia hadikaia: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Buka Helaga</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Hereva</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Dictionary</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Buka</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Map</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Add-on</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Diari</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dadaraia</value></data>
+  <data name="Language" xml:space="preserve"><value>Gado:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>App ia hamatamaia neganai gado ena kahana.</value></data>
+  <data name="Font" xml:space="preserve"><value>Font:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Greek font:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Hebrew font:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Font install ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Font bada:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Iesu ena herevana mea ai ila</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Verse namba rakatani ai ila</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Dainai hanua ai Keristani ena hadikaia ma</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Iesu be Galilea ibounai ai e lao, ela ena synagogue ai e hadibaia. </value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Au vadaeni, bema oi be tau ena heagi karaia.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Storage:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Font install</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Font o font zip</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Font ma ia diba {0} ai</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Ia install: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Font ma ia diba {0} ai</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Font install diba lasi: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>Buka Helaga 1 ia install</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Buka Helaga {0} ia install</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0} ena entry ma. Strongs button ai Strong's dictionary ia dadaraia.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Interface bada:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Hereva dagedage</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Sistem bada ai oho</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Murimuri</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Dohore</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>History ma</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Hereva ena kahana lain ena murina ai hyphen</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Keristani ena hadikaia be oi ena hanua ai a noho? Online Buka Helaga be hadikaia ma ai ma ia ila, dainai gavamani be oi ena Keristani website ila ia diba lasi.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Io, hadikaia e noho</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Lasi, hadikaia ma</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0}</value></data>
+</root>

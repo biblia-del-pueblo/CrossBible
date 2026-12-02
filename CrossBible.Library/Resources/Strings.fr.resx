@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Version {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Valider</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Synchroniser</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Différences</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Message de validation</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git est en cours d’exécution…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git a terminé.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git a échoué (code de sortie {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Fichier LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Exécuter XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Créer l’EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>L’EPub n’a pas pu être créé (exécutez d’abord bibmark) : {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>Échec de XeLaTeX : {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Exécuter bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Exécution de bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark a terminé. Le résultat se trouve dans {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>Échec de bibmark : {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Expression régulière</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Respecter la casse</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Remplacer</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Remplacer par</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Tout remplacer</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} remplacé(s).</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Mots du texte original (cliquez pour reprendre leurs numéros) :</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Numéros de Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Modifier le texte</value></data>
+  <data name="Translate" xml:space="preserve"><value>Traduire</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Nouvelle traduction</value></data>
+  <data name="TrName" xml:space="preserve"><value>Nom</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Nom anglais</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Langue</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Langue (anglais)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Code de langue</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Code du pays</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Pays</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versification</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Image de couverture…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Vraiment supprimer ?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Traduction supprimée.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Image de couverture définie.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Ce fichier n’est pas une image affichable.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Nouveau</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Bible source</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Créer à partir de</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Supprimer les numéros de Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Enregistré.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Traduction créée.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Vérifiez d’abord la licence</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Avant de traduire à partir de cette Bible, vérifiez sa licence : toutes les Bibles ne peuvent pas être adaptées ou traduites. Vous trouverez la licence de la Bible sur ebible.org ou sur crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>J’ai vérifié</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Copie des livres…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Donnez d’abord un nom à la traduction.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Une traduction nommée « {0} » existe déjà.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Afficher le fichier brut</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Traduire…</value></data>
 </root>

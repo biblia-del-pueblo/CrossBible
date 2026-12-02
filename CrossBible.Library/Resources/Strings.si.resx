@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>අනුවාදය {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>කැපවීම (Commit)</value></data>
+  <data name="GitSync" xml:space="preserve"><value>සමමුහුර්ත කරන්න</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>වෙනස්කම්</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit පණිවිඩය</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git ධාවනය වෙමින් පවතී…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git අවසන්.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git අසාර්ථක විය (පිටවීමේ කේතය {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ගොනුව</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ධාවනය කරන්න...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub සාදන්න...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub සෑදීමට නොහැකි විය (මුලින් bibmark ධාවනය කරන්න): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX අසාර්ථක විය: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark ධාවනය කරන්න…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ධාවනය වෙමින්…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark අවසන්. ප්‍රතිදානය {0} හි ඇත</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark අසාර්ථක විය: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>මාතෘකාව</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>නිත්‍ය ප්‍රකාශනය</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>අකුරු විශාලත්වය ගැළපෙන්න</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>ප්‍රතිස්ථාපනය කරන්න</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>මෙයින් ප්‍රතිස්ථාපනය කරන්න</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>සියල්ල ප්‍රතිස්ථාපනය කරන්න</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} ප්‍රතිස්ථාපනය කරන ලදී.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>මුල් පාඨයේ වචන (ඒවායේ අංක ගැනීමට ක්ලික් කරන්න):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>ස්ට්‍රොං අංක</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>යොදන්න</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>ඉවත් කරන්න</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>පාඨය සංස්කරණය කරන්න</value></data>
+  <data name="Translate" xml:space="preserve"><value>පරිවර්තනය කරන්න</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>නව පරිවර්තනය</value></data>
+  <data name="TrName" xml:space="preserve"><value>නම</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>ඉංග්‍රීසි නම</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>භාෂාව</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>භාෂාව (ඉංග්‍රීසියෙන්)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>භාෂා කේතය</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>රට කේතය</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>රට</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>පද්‍ය අංකනය</value></data>
+  <data name="TrSave" xml:space="preserve"><value>සුරකින්න</value></data>
+  <data name="TrCover" xml:space="preserve"><value>කවර රූපය…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>මකන්න</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>ඇත්තටම මකන්නද?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>පරිවර්තනය මකා දමන ලදී.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>කවර රූපය සකසන ලදී.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>එම ගොනුව පෙන්විය හැකි රූපයක් නොවේ.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>නව</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>මූලාශ්‍ර බයිබලය</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>මෙයින් සාදන්න</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>ස්ට්‍රොං අංක ඉවත් කරන්න</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>සුරකින ලදී.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>පරිවර්තනය සාදන ලදී.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>මුලින් බලපත්‍රය පරීක්ෂා කරන්න</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>මෙම බයිබලය පදනම් කරගෙන පරිවර්තනය කිරීමට පෙර, එහි බලපත්‍රය පරීක්ෂා කරන්න: සෑම බයිබලයක්ම අනුවර්තනය හෝ පරිවර්තනය කළ නොහැක. බයිබලයේ බලපත්‍රය ebible.org හෝ crosswire.org හි ඔබට සොයාගත හැක.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>මම පරීක්ෂා කළා</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>අවලංගු කරන්න</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>පොත් පිටපත් කරමින්…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>මුලින් පරිවර්තනයට නමක් දෙන්න.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" නමින් පරිවර්තනයක් දැනටමත් ඇත.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>අමු ගොනුව පෙන්වන්න</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>පරිවර්තනය කරන්න…</value></data>
 </root>

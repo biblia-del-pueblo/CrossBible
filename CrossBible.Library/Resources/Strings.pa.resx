@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>ਸਭ</value></data>
+  <data name="Search" xml:space="preserve"><value>ਖੋਜ</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>ਕਮਿਟ</value></data>
+  <data name="GitSync" xml:space="preserve"><value>ਸਿੰਕ</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>ਫ਼ਰਕ</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>ਕਮਿਟ ਸੁਨੇਹਾ</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git ਚੱਲ ਰਿਹਾ ਹੈ…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git ਪੂਰਾ ਹੋਇਆ।</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ਅਸਫਲ ਰਿਹਾ (ਐਗਜ਼ਿਟ ਕੋਡ {0})।</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ਫ਼ਾਈਲ</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ਚਲਾਓ...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub ਬਣਾਓ...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub ਨਹੀਂ ਬਣ ਸਕਿਆ (ਪਹਿਲਾਂ bibmark ਚਲਾਓ): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ਅਸਫਲ ਰਿਹਾ: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark ਚਲਾਓ…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ਚੱਲ ਰਿਹਾ ਹੈ…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark ਪੂਰਾ ਹੋਇਆ। ਆਊਟਪੁੱਟ {0} ਵਿੱਚ ਹੈ</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ਅਸਫਲ ਰਿਹਾ: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>ਸਿਰਲੇਖ</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>ਅੱਖਰ ਆਕਾਰ ਮਿਲਾਓ</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>ਬਦਲੋ</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>ਇਸ ਨਾਲ ਬਦਲੋ</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>ਸਭ ਬਦਲੋ</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} ਬਦਲੇ ਗਏ।</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>ਮੂਲ ਪਾਠ ਦੇ ਸ਼ਬਦ (ਉਨ੍ਹਾਂ ਦੇ ਨੰਬਰ ਲੈਣ ਲਈ ਕਲਿੱਕ ਕਰੋ):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>ਸਟ੍ਰੌਂਗ ਨੰਬਰ</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>ਲਾਗੂ ਕਰੋ</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>ਹਟਾਓ</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>ਪਾਠ ਸੋਧੋ</value></data>
+  <data name="Close" xml:space="preserve"><value>ਬੰਦ ਕਰੋ</value></data>
+  <data name="Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="Settings" xml:space="preserve"><value>ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>ਸਥਾਪਿਤ ਬਾਈਬਲਾਂ</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>ਸਟ੍ਰੌਂਗ ਡਿਕਸ਼ਨਰੀਆਂ</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>ਬਾਈਬਲ ਵਿੱਚ ਖੋਜੋ…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  ਪੁਸਤਕਾਂ</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>ਇੰਟਰਲੀਨੀਅਰ</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>ਅਜੇ ਕੋਈ ਬਾਈਬਲ ਸਥਾਪਿਤ ਨਹੀਂ</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>ਅਜੇ ਕੋਈ ਸਟ੍ਰੌਂਗ ਡਿਕਸ਼ਨਰੀ ਸਥਾਪਿਤ ਨਹੀਂ</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>ਪਹਿਲਾਂ ਬਾਈਬਲ ਖੋਲ੍ਹੋ।</value></data>
+  <data name="Searching" xml:space="preserve"><value>ਖੋਜ ਜਾਰੀ ਹੈ… (ਬਾਈਬਲ ਦੀ ਪਹਿਲੀ ਖੋਜ ਇਸਦਾ ਇੰਡੈਕਸ ਬਣਾਉਂਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗਦਾ ਹੈ)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>ਖੋਜ ਅਸਫਲ ਰਹੀ: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>ਕੋਈ ਆਇਤ ਨਹੀਂ ਮਿਲੀ।</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} ਆਇਤਾਂ, ਸਭ ਤੋਂ ਵਧੀਆ ਮੇਲ ਪਹਿਲਾਂ</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible ਬਾਰੇ…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>ਬਾਈਬਲਾਂ ਸਥਾਪਿਤ ਕਰੋ…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>ਪੜ੍ਹਨ ਤੇ ਵਾਪਸ</value></data>
+  <data name="Translate" xml:space="preserve"><value>ਅਨੁਵਾਦ ਕਰੋ</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>ਨਵਾਂ ਅਨੁਵਾਦ</value></data>
+  <data name="TrName" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>ਅੰਗਰੇਜ਼ੀ ਨਾਮ</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>ਭਾਸ਼ਾ</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>ਭਾਸ਼ਾ (ਅੰਗਰੇਜ਼ੀ)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>ਭਾਸ਼ਾ ਕੋਡ</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>ਦੇਸ਼ ਕੋਡ</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>ਦੇਸ਼</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>ਆਇਤ-ਵੰਡ</value></data>
+  <data name="TrSave" xml:space="preserve"><value>ਸੰਭਾਲੋ</value></data>
+  <data name="TrCover" xml:space="preserve"><value>ਕਵਰ ਚਿੱਤਰ…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>ਕੀ ਸੱਚਮੁੱਚ ਮਿਟਾਉਣਾ ਹੈ?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>ਅਨੁਵਾਦ ਮਿਟਾਇਆ ਗਿਆ।</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>ਕਵਰ ਚਿੱਤਰ ਸੈੱਟ ਕੀਤਾ ਗਿਆ।</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>ਇਹ ਫ਼ਾਈਲ ਦਿਖਾਈ ਜਾ ਸਕਣ ਵਾਲਾ ਚਿੱਤਰ ਨਹੀਂ ਹੈ।</value></data>
+  <data name="TrNew" xml:space="preserve"><value>ਨਵਾਂ</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>ਸਰੋਤ ਬਾਈਬਲ</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>ਇਸ ਤੋਂ ਬਣਾਓ</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>ਸਟ੍ਰੌਂਗ ਨੰਬਰ ਹਟਾਓ</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਗਿਆ।</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>ਅਨੁਵਾਦ ਬਣਾਇਆ ਗਿਆ।</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>ਪਹਿਲਾਂ ਲਾਇਸੰਸ ਜਾਂਚੋ</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>ਇਸ ਬਾਈਬਲ ਦੇ ਆਧਾਰ ਤੇ ਅਨੁਵਾਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸਦਾ ਲਾਇਸੰਸ ਜਾਂਚੋ: ਹਰ ਬਾਈਬਲ ਨੂੰ ਢਾਲਿਆ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਬਾਈਬਲ ਦਾ ਲਾਇਸੰਸ ਤੁਹਾਨੂੰ ebible.org ਜਾਂ crosswire.org ਤੇ ਮਿਲੇਗਾ।</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>ਮੈਂ ਜਾਂਚ ਲਿਆ ਹੈ</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>ਪੁਸਤਕਾਂ ਦੀ ਨਕਲ ਹੋ ਰਹੀ ਹੈ…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>ਪਹਿਲਾਂ ਅਨੁਵਾਦ ਨੂੰ ਇੱਕ ਨਾਮ ਦਿਓ।</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" ਨਾਮ ਦਾ ਅਨੁਵਾਦ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>ਕੱਚੀ ਫ਼ਾਈਲ ਦਿਖਾਓ</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>ਅਨੁਵਾਦ ਕਰੋ…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>ਸੈਟਿੰਗਾਂ…</value></data>
+  <data name="Installed" xml:space="preserve"><value>ਸਥਾਪਿਤ</value></data>
+  <data name="Install" xml:space="preserve"><value>ਸਥਾਪਿਤ ਕਰੋ</value></data>
+  <data name="Delete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>ਮਿਟਾਉਣਾ ਹੈ?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>ਸਥਾਪਿਤ ਬਾਈਬਲਾਂ ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>ਫ਼ਾਈਲ ਤੋਂ ਸਥਾਪਿਤ ਕਰੋ ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>ਭਾਸ਼ਾ…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>ਕਿਸਮ ਅਨੁਸਾਰ ਛਾਂਟੋ</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>ਦਿਖਾ ਰਹੇ ਹਾਂ: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>ਨਾਮ ਖੋਜੋ…</value></data>
+  <data name="Reload" xml:space="preserve"><value>ਮੁੜ ਲੋਡ ਕਰੋ</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>ਬਾਈਬਲ ਦਾ ਨਾਮ</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>ਫ਼ਾਈਲ ਤੋਂ ਬਾਈਬਲ ਸਥਾਪਿਤ ਕਰੋ</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>ਬਾਈਬਲ ਆਰਕਾਈਵ</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} ਸਥਾਪਿਤ ਹੋ ਰਹੀ ਹੈ…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>ਫ਼ਾਈਲ ਵਿੱਚੋਂ ਕੋਈ ਪੁਸਤਕ ਇੰਪੋਰਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} ਸਥਾਪਿਤ ਹੋ ਗਈ</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>ਫ਼ਾਈਲ ਤੋਂ ਸਥਾਪਨਾ ਅਸਫਲ ਰਹੀ: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਨਾਮ ਦਿਓ।</value></data>
+  <data name="NameExists" xml:space="preserve"><value>ਇਸ ਨਾਮ ਦੀ ਬਾਈਬਲ ਪਹਿਲਾਂ ਹੀ ਸਥਾਪਿਤ ਹੈ।</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>ebible.org, crosswire.org ਅਤੇ Biblia Libre ਤੋਂ ਬਾਈਬਲਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>ਆਨਲਾਈਨ ਬਾਈਬਲਾਂ ਦੀ ਸੂਚੀ ਦੇਖਣ ਲਈ, ਸੈਟਿੰਗਾਂ ਵਿੱਚ "{0}" ਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ।</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{1} ਵਿੱਚੋਂ {0} ਮੌਡਿਊਲ</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>ਮਿਟਾਉਣਾ ਅਸਫਲ ਰਿਹਾ: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>ਸਥਾਪਨਾ ਅਸਫਲ ਰਹੀ: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>ਬਾਈਬਲ</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>ਟਿੱਪਣੀ</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>ਡਿਕਸ਼ਨਰੀ</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>ਪੁਸਤਕ</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>ਨਕਸ਼ਾ</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>ਐਡ-ਆਨ</value></data>
+  <data name="Theme" xml:space="preserve"><value>ਥੀਮ:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>ਸਿਸਟਮ</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>ਹਲਕਾ</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>ਗੂੜ੍ਹਾ</value></data>
+  <data name="Language" xml:space="preserve"><value>ਭਾਸ਼ਾ:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>ਐਪ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ਤੇ ਭਾਸ਼ਾ ਬਦਲ ਜਾਵੇਗੀ।</value></data>
+  <data name="Font" xml:space="preserve"><value>ਫ਼ੌਂਟ:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>ਯੂਨਾਨੀ ਫ਼ੌਂਟ:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>ਇਬਰਾਨੀ ਫ਼ੌਂਟ:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>ਫ਼ੌਂਟ ਸਥਾਪਿਤ ਕਰੋ ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>ਫ਼ੌਂਟ ਦਾ ਆਕਾਰ:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>ਯਿਸੂ ਦੇ ਸ਼ਬਦ ਲਾਲ ਰੰਗ ਵਿੱਚ ਦਿਖਾਓ</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>ਆਇਤ ਨੰਬਰ ਹਰੇ ਰੰਗ ਵਿੱਚ ਦਿਖਾਓ</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>ਮੇਰੇ ਦੇਸ਼ ਵਿੱਚ ਕੋਈ ਸਤਾਓ ਨਹੀਂ ਹੈ</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>ਫਿਰ ਯਿਸੂ ਸਾਰੇ ਗਲੀਲ ਵਿੱਚ ਫਿਰਦਾ ਹੋਇਆ ਉਨ੍ਹਾਂ ਦੇ ਸਭਾ-ਘਰਾਂ ਵਿੱਚ ਉਪਦੇਸ਼ ਦਿੰਦਾ ਰਿਹਾ।</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>ਮੇਰੇ ਪਿੱਛੇ ਆਓ, ਮੈਂ ਤੁਹਾਨੂੰ ਮਨੁੱਖਾਂ ਦੇ ਮਛੇਰੇ ਬਣਾਵਾਂਗਾ।</value></data>
+  <data name="Storage" xml:space="preserve"><value>ਸਟੋਰੇਜ:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>ਫ਼ੌਂਟ ਸਥਾਪਿਤ ਕਰੋ</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>ਫ਼ੌਂਟ ਜਾਂ ਫ਼ੌਂਟਾਂ ਦੀ ਜ਼ਿਪ</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>{0} ਵਿੱਚ ਕੋਈ ਵਰਤਣਯੋਗ ਫ਼ੌਂਟ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>ਸਥਾਪਿਤ: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. {0} ਵਿੱਚ ਕੋਈ ਵਰਤਣਯੋਗ ਫ਼ੌਂਟ ਨਹੀਂ</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>ਫ਼ੌਂਟ ਸਥਾਪਿਤ ਨਹੀਂ ਹੋ ਸਕਿਆ: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 ਬਾਈਬਲ ਸਥਾਪਿਤ</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} ਬਾਈਬਲਾਂ ਸਥਾਪਿਤ</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0} ਲਈ ਕੋਈ ਐਂਟਰੀ ਨਹੀਂ। Strongs ਬਟਨ ਨਾਲ ਕੋਈ ਸਟ੍ਰੌਂਗ ਡਿਕਸ਼ਨਰੀ ਚਾਲੂ ਕਰੋ।</value></data>
+  <data name="UiSize" xml:space="preserve"><value>ਇੰਟਰਫੇਸ ਦਾ ਆਕਾਰ:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>ਪਾਠ ਦਾ ਰੰਗ</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>ਸਿਸਟਮ ਦੇ ਆਕਾਰ ਤੇ ਰੀਸੈੱਟ ਕਰੋ</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>ਪਿੱਛੇ</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>ਅੱਗੇ</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>ਅਜੇ ਕੋਈ ਇਤਿਹਾਸ ਨਹੀਂ</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>ਸਤਰ ਦੇ ਅੰਤ ਤੇ ਸ਼ਬਦ ਤੋੜੋ</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>ਕੀ ਤੁਹਾਡੇ ਦੇਸ਼ ਵਿੱਚ ਮਸੀਹੀਆਂ ਤੇ ਸਤਾਓ ਹੁੰਦਾ ਹੈ? ਆਨਲਾਈਨ ਬਾਈਬਲਾਂ ਸਿਰਫ਼ ਉੱਥੇ ਹੀ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜਿੱਥੇ ਸਤਾਓ ਨਹੀਂ ਹੈ, ਤਾਂ ਜੋ ਸਰਕਾਰ ਤੁਹਾਡੇ ਮਸੀਹੀ ਵੈੱਬਸਾਈਟ ਤੇ ਜਾਣ ਦਾ ਪਤਾ ਨਾ ਲਗਾ ਸਕੇ।</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>ਹਾਂ, ਸਤਾਓ ਹੈ</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>ਨਹੀਂ, ਕੋਈ ਸਤਾਓ ਨਹੀਂ</value></data>
+  <data name="Version" xml:space="preserve"><value>ਵਰਜਨ {0}</value></data>
+</root>

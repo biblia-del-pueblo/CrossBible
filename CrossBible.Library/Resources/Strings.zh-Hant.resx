@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>版本 {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>提交</value></data>
+  <data name="GitSync" xml:space="preserve"><value>同步</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>差異</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>提交訊息</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git 正在執行…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git 已完成。</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git 失敗（結束代碼 {0}）。</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX 檔案</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>執行 XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>建立 EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>無法建立 EPub（請先執行 bibmark）：{0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX 失敗：{0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>執行 bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>正在執行 bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark 已完成。輸出位於 {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark 失敗：{0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>標題</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>正規表示式</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>區分大小寫</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>取代</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>取代為</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>全部取代</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>已取代 {0} 處。</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>原文的詞（點擊以取用其編號）：</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strong 編號</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>套用</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>移除</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>編輯文字</value></data>
+  <data name="Translate" xml:space="preserve"><value>翻譯</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>新譯本</value></data>
+  <data name="TrName" xml:space="preserve"><value>名稱</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>英文名稱</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>語言</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>語言（英文）</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>語言代碼</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>國家代碼</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>國家</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>分節方式</value></data>
+  <data name="TrSave" xml:space="preserve"><value>儲存</value></data>
+  <data name="TrCover" xml:space="preserve"><value>封面圖片…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>刪除</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>確定刪除？</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>譯本已刪除。</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>封面圖片已設定。</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>該檔案不是可顯示的圖片。</value></data>
+  <data name="TrNew" xml:space="preserve"><value>新增</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>來源聖經</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>建立自</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>移除 Strong 編號</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>已儲存。</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>譯本已建立。</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>請先檢查授權</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>在以這本聖經為基礎進行翻譯之前，請檢查其授權：並非每本聖經都可以改編或翻譯。您可以在 ebible.org 或 crosswire.org 上找到聖經的授權。</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>我已檢查</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>取消</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>正在複製各卷…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>請先為譯本命名。</value></data>
+  <data name="TrExists" xml:space="preserve"><value>已存在名為「{0}」的譯本。</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>顯示原始檔案</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>翻譯…</value></data>
 </root>

@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>버전 {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>커밋</value></data>
+  <data name="GitSync" xml:space="preserve"><value>동기화</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>비교</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>커밋 메시지</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git 실행 중…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git이 완료되었습니다.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git이 실패했습니다(종료 코드 {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX 파일</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX 실행...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub 만들기...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub을 만들 수 없습니다(먼저 bibmark를 실행하세요): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX 실패: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark 실행…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark 실행 중…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark가 완료되었습니다. 출력은 {0}에 있습니다</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark 실패: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>제목</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>정규 표현식</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>대소문자 구분</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>바꾸기</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>바꿀 내용</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>모두 바꾸기</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0}개를 바꿨습니다.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>원문의 단어(클릭하여 번호 가져오기):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>스트롱 번호</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>적용</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>제거</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>텍스트 편집</value></data>
+  <data name="Translate" xml:space="preserve"><value>번역</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>새 번역</value></data>
+  <data name="TrName" xml:space="preserve"><value>이름</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>영어 이름</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>언어</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>언어(영어)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>언어 코드</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>국가 코드</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>국가</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>절 구분 체계</value></data>
+  <data name="TrSave" xml:space="preserve"><value>저장</value></data>
+  <data name="TrCover" xml:space="preserve"><value>표지 이미지…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>삭제</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>정말 삭제하시겠습니까?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>번역이 삭제되었습니다.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>표지 이미지가 설정되었습니다.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>해당 파일은 표시할 수 있는 이미지가 아닙니다.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>새로 만들기</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>원본 성경</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>다음에서 만들기</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>스트롱 번호 제거</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>저장되었습니다.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>번역이 만들어졌습니다.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>먼저 라이선스를 확인하세요</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>이 성경을 바탕으로 번역하기 전에 라이선스를 확인하세요. 모든 성경을 개작하거나 번역할 수 있는 것은 아닙니다. 성경의 라이선스는 ebible.org 또는 crosswire.org에서 확인할 수 있습니다.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>확인했습니다</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>취소</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>책을 복사하는 중…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>먼저 번역의 이름을 지정하세요.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}"(이)라는 이름의 번역이 이미 있습니다.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>원본 파일 표시</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>번역…</value></data>
 </root>

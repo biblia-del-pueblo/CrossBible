@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Versjon {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Synkroniser</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit-melding</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git kjører…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git er ferdig.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git mislyktes (avslutningskode {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fil</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Kjør XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Lag EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub-filen kunne ikke lages (kjør bibmark først): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX mislyktes: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Kjør bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Kjører bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark er ferdig. Resultatet ligger i {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark mislyktes: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Tittel</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regulært uttrykk</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Skill mellom store og små bokstaver</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Erstatt</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Erstatt med</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Erstatt alle</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} erstattet.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Ord fra grunnteksten (klikk for å ta med numrene deres):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongs numre</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Bruk</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Rediger tekst</value></data>
+  <data name="Translate" xml:space="preserve"><value>Oversett</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Ny oversettelse</value></data>
+  <data name="TrName" xml:space="preserve"><value>Navn</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Engelsk navn</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Språk</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Språk (engelsk)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Språkkode</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Landskode</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Land</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versifikasjon</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Lagre</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Omslagsbilde…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Slett</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Vil du virkelig slette?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Oversettelsen er slettet.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Omslagsbildet er satt.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Den filen er ikke et bilde som kan vises.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Kildebibel</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Lag fra</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Fjern Strongs numre</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Lagret.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Oversettelsen er opprettet.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Sjekk lisensen først</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Før du oversetter ut fra denne bibelen, sjekk lisensen: ikke alle bibler kan bearbeides eller oversettes. Du finner bibelens lisens på ebible.org eller crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Jeg har sjekket den</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kopierer bøkene…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Gi oversettelsen et navn først.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Det finnes allerede en oversettelse med navnet «{0}».</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Vis rå fil</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Oversett…</value></data>
 </root>

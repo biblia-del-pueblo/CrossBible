@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Έκδοση {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Συγχρονισμός</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Μήνυμα commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>Το Git εκτελείται…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>Το Git ολοκληρώθηκε.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>Το Git απέτυχε (κωδικός εξόδου {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Αρχείο LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Εκτέλεση XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Δημιουργία EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η δημιουργία του EPub (εκτελέστε πρώτα το bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>Το XeLaTeX απέτυχε: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Εκτέλεση bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Εκτελείται το bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>Το bibmark ολοκληρώθηκε. Η έξοδος βρίσκεται στο {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>Το bibmark απέτυχε: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Τίτλος</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Κανονική έκφραση</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Διάκριση πεζών-κεφαλαίων</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Αντικατάσταση</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Αντικατάσταση με</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Αντικατάσταση όλων</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Αντικαταστάθηκαν: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Λέξεις του πρωτοτύπου (κάντε κλικ για να πάρετε τους αριθμούς τους):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Αριθμοί Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Εφαρμογή</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Αφαίρεση</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Επεξεργασία κειμένου</value></data>
+  <data name="Translate" xml:space="preserve"><value>Μετάφραση</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Νέα μετάφραση</value></data>
+  <data name="TrName" xml:space="preserve"><value>Όνομα</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Αγγλικό όνομα</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Γλώσσα</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Γλώσσα (στα αγγλικά)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Κωδικός γλώσσας</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Κωδικός χώρας</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Χώρα</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Στιχοποίηση</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Αποθήκευση</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Εικόνα εξωφύλλου…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Να διαγραφεί πραγματικά;</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Η μετάφραση διαγράφηκε.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Η εικόνα εξωφύλλου ορίστηκε.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Αυτό το αρχείο δεν είναι εικόνα που μπορεί να εμφανιστεί.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Νέα</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Βίβλος πηγής</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Δημιουργία από</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Αφαίρεση των αριθμών Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Αποθηκεύτηκε.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Η μετάφραση δημιουργήθηκε.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Ελέγξτε πρώτα την άδεια χρήσης</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Πριν μεταφράσετε με βάση αυτή τη Βίβλο, ελέγξτε την άδεια χρήσης της: δεν επιτρέπεται η διασκευή ή η μετάφραση κάθε Βίβλου. Την άδεια χρήσης της Βίβλου θα τη βρείτε στο ebible.org ή στο crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Το έλεγξα</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Άκυρο</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Αντιγραφή των βιβλίων…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Δώστε πρώτα ένα όνομα στη μετάφραση.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Υπάρχει ήδη μετάφραση με το όνομα «{0}».</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Εμφάνιση ακατέργαστου αρχείου</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Μετάφραση…</value></data>
 </root>

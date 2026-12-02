@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>バージョン {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>コミット</value></data>
+  <data name="GitSync" xml:space="preserve"><value>同期</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>差分</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>コミットメッセージ</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git を実行中…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git が完了しました。</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git が失敗しました(終了コード {0})。</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ファイル</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX を実行...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub を作成...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub を作成できませんでした(先に bibmark を実行してください): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX が失敗しました: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark を実行…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark を実行中…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark が完了しました。出力先: {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark が失敗しました: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>タイトル</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>正規表現</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>大文字と小文字を区別</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>置換</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>置換後の文字列</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>すべて置換</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} 件を置換しました。</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>原文の単語(クリックして番号を取得):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>ストロング番号</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>適用</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>削除</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>テキストを編集</value></data>
+  <data name="Translate" xml:space="preserve"><value>翻訳</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>新しい翻訳</value></data>
+  <data name="TrName" xml:space="preserve"><value>名前</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>英語名</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>言語</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>言語(英語)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>言語コード</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>国コード</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>国</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>節区分体系</value></data>
+  <data name="TrSave" xml:space="preserve"><value>保存</value></data>
+  <data name="TrCover" xml:space="preserve"><value>カバー画像…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>削除</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>本当に削除しますか?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>翻訳を削除しました。</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>カバー画像を設定しました。</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>そのファイルは表示できる画像ではありません。</value></data>
+  <data name="TrNew" xml:space="preserve"><value>新規</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>元の聖書</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>作成元</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>ストロング番号を削除</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>保存しました。</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>翻訳を作成しました。</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>先にライセンスを確認してください</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>この聖書に基づいて翻訳する前に、そのライセンスを確認してください。すべての聖書が翻案や翻訳を許可されているわけではありません。聖書のライセンスは ebible.org または crosswire.org で確認できます。</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>確認しました</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>書を複製中…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>先に翻訳の名前を付けてください。</value></data>
+  <data name="TrExists" xml:space="preserve"><value>「{0}」という名前の翻訳はすでに存在します。</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>元のファイルを表示</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>翻訳…</value></data>
 </root>

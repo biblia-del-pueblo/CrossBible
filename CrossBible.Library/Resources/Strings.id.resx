@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Versi {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinkronkan</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Pesan commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git sedang berjalan…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git selesai.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git gagal (kode keluar {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Berkas LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Jalankan XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Buat EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub tidak dapat dibuat (jalankan bibmark terlebih dahulu): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX gagal: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Jalankan bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Menjalankan bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark selesai. Hasilnya ada di {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark gagal: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Judul</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Ekspresi reguler</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Cocokkan huruf besar/kecil</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Ganti</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Ganti dengan</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Ganti semua</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} diganti.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Kata-kata dari teks asli (klik untuk mengambil nomornya):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Nomor Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Terapkan</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Hapus</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Edit teks</value></data>
+  <data name="Translate" xml:space="preserve"><value>Terjemahkan</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Terjemahan Baru</value></data>
+  <data name="TrName" xml:space="preserve"><value>Nama</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Nama bahasa Inggris</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Bahasa (Inggris)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kode bahasa</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Kode negara</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Negara</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versifikasi</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Simpan</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Gambar sampul…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Yakin ingin menghapus?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Terjemahan dihapus.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Gambar sampul diatur.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Berkas itu bukan gambar yang dapat ditampilkan.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Baru</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Alkitab sumber</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Buat dari</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Hapus nomor Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Tersimpan.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Terjemahan dibuat.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Periksa lisensi terlebih dahulu</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Sebelum Anda menerjemahkan berdasarkan Alkitab ini, periksa lisensinya: tidak semua Alkitab boleh diadaptasi atau diterjemahkan. Lisensi Alkitab dapat Anda temukan di ebible.org atau di crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Saya sudah memeriksanya</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Menyalin kitab-kitab…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Beri nama terjemahan terlebih dahulu.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Terjemahan bernama "{0}" sudah ada.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Tampilkan berkas mentah</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Terjemahkan…</value></data>
 </root>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Semua</value></data>
+  <data name="Search" xml:space="preserve"><value>Cari</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Segerak</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Mesej commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git sedang berjalan…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git selesai.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git gagal (kod keluar {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Fail LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Jalankan XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Cipta EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub tidak dapat dicipta (jalankan bibmark dahulu): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX gagal: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Jalankan bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Menjalankan bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark selesai. Hasilnya ada dalam {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark gagal: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Tajuk</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Ungkapan nalar</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Padan huruf besar/kecil</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Ganti</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Ganti dengan</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Ganti semua</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} diganti.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Perkataan teks asal (klik untuk mengambil nombornya):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Nombor Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Guna</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Buang</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Sunting teks</value></data>
+  <data name="Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Settings" xml:space="preserve"><value>Tetapan</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Alkitab yang dipasang</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Kamus Strong</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Cari dalam Alkitab…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Kitab</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Interlinear</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Belum ada Alkitab dipasang</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Belum ada kamus Strong dipasang</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Buka Alkitab dahulu.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Mencari… (carian pertama dalam sesebuah Alkitab membina indeksnya, yang mengambil sedikit masa)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Carian gagal: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Tiada ayat ditemui.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} ayat, padanan terbaik dahulu</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Perihal Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Pasang Alkitab…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Kembali membaca</value></data>
+  <data name="Translate" xml:space="preserve"><value>Terjemah</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Terjemahan baharu</value></data>
+  <data name="TrName" xml:space="preserve"><value>Nama</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Nama Inggeris</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Bahasa (Inggeris)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kod bahasa</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Kod negara</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Negara</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Penomboran ayat</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Simpan</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Imej kulit…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Padam</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Betul-betul mahu padam?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Terjemahan dipadam.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Imej kulit ditetapkan.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Fail itu bukan imej yang boleh dipaparkan.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Baharu</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Alkitab sumber</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Cipta daripada</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Buang nombor Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Disimpan.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Terjemahan dicipta.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Semak lesen dahulu</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Sebelum anda menterjemah berdasarkan Alkitab ini, semak lesennya: tidak semua Alkitab boleh disesuaikan atau diterjemahkan. Anda boleh mendapati lesen Alkitab ini di ebible.org atau crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Saya telah menyemaknya</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Menyalin kitab…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Berikan nama kepada terjemahan dahulu.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Terjemahan bernama "{0}" sudah wujud.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Papar fail mentah</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Terjemah…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Tetapan…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Dipasang</value></data>
+  <data name="Install" xml:space="preserve"><value>Pasang</value></data>
+  <data name="Delete" xml:space="preserve"><value>Padam</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Padam?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Alkitab yang dipasang ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Pasang daripada fail ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Bahasa…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Semua bahasa</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Tapis mengikut jenis</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Dipaparkan: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Cari nama…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Muat semula</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Nama Alkitab</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Pasang Alkitab daripada fail</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Arkib Alkitab</value></data>
+  <data name="Installing" xml:space="preserve"><value>Memasang {0}…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Tiada kitab dapat diimport daripada fail itu.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} dipasang</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Pemasangan daripada fail gagal: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Sila masukkan nama.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Alkitab dengan nama ini sudah dipasang.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Memuatkan Alkitab daripada ebible.org, crosswire.org dan Biblia Libre…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Senarai tidak dapat dimuatkan: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Untuk menyenaraikan Alkitab dalam talian, tandakan "{0}" dalam tetapan.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} daripada {1} modul</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Pemadaman gagal: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Pemasangan gagal: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Alkitab</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Tafsiran</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Kamus</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Buku</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Peta</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Tambahan</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Cerah</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Gelap</value></data>
+  <data name="Language" xml:space="preserve"><value>Bahasa:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Bahasa akan berubah apabila aplikasi dimulakan semula.</value></data>
+  <data name="Font" xml:space="preserve"><value>Fon:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Fon Yunani:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Fon Ibrani:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Pasang fon ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Saiz fon:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Papar kata-kata Yesus dalam warna merah</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Papar nombor ayat dalam warna hijau</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Di negara saya tiada penganiayaan</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Lalu Yesus berjalan keliling seluruh Galilea, mengajar di rumah-rumah ibadat mereka.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Ikutlah Aku, dan kamu akan Kujadikan penjala manusia.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Storan:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Pasang fon</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Fon atau zip fon</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Tiada fon yang boleh digunakan ditemui dalam {0}</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Dipasang: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Tiada fon yang boleh digunakan dalam {0}</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Fon tidak dapat dipasang: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 Alkitab dipasang</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} Alkitab dipasang</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>Tiada entri untuk {0}. Hidupkan kamus Strong dengan butang Strongs.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Saiz antara muka:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Warna teks</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Set semula kepada saiz sistem</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Kembali</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Maju</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Belum ada sejarah</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Sempang perkataan di hujung baris</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Adakah terdapat penganiayaan terhadap orang Kristian di negara anda? Alkitab dalam talian hanya disenaraikan di tempat yang tiada penganiayaan, supaya kerajaan tidak dapat menjejaki anda melawat laman web Kristian.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Ya, ada penganiayaan</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Tidak, tiada penganiayaan</value></data>
+  <data name="Version" xml:space="preserve"><value>Versi {0}</value></data>
+</root>

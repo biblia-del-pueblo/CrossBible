@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Verze {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Synchronizovat</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Zpráva commitu</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>Git běží…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>Git dokončil práci.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>Git selhal (návratový kód {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Soubor LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Spustit XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Vytvořit EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub se nepodařilo vytvořit (nejprve spusťte bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX selhal: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Spustit bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Běží bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark dokončil práci. Výstup je v {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark selhal: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Název</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regulární výraz</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Rozlišovat velikost písmen</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Nahradit</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Nahradit čím</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Nahradit vše</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Nahrazeno: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Slova původního textu (kliknutím převezmete jejich čísla):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongova čísla</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Použít</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Upravit text</value></data>
+  <data name="Translate" xml:space="preserve"><value>Přeložit</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Nový překlad</value></data>
+  <data name="TrName" xml:space="preserve"><value>Název</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Anglický název</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Jazyk (anglicky)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kód jazyka</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Kód země</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Země</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versifikace</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Uložit</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Obrázek obálky…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Opravdu smazat?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Překlad byl smazán.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Obrázek obálky byl nastaven.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Tento soubor není obrázek, který lze zobrazit.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Nový</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Zdrojová Bible</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Vytvořit z</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Odebrat Strongova čísla</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Uloženo.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Překlad byl vytvořen.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Nejprve zkontrolujte licenci</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Než začnete překládat na základě této Bible, zkontrolujte její licenci: ne každou Bibli lze upravovat nebo překládat. Licenci Bible najdete na ebible.org nebo na crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Zkontroloval(a) jsem to</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kopírují se knihy…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Nejprve překladu dejte název.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Překlad s názvem „{0}“ již existuje.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Zobrazit surový soubor</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Přeložit…</value></data>
 </root>

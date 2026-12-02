@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Vse</value></data>
+  <data name="Search" xml:space="preserve"><value>Iskanje</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Potrdi</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinhroniziraj</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Razlike</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Sporočilo potrditve</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git se izvaja…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git je končan.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ni uspel (izhodna koda {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Datoteka LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Zaženi XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Ustvari EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub ni bilo mogoče ustvariti (najprej zaženite bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ni uspel: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Zaženi bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Izvajanje bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark je končan. Izhod je v {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ni uspel: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Naslov</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regularni izraz</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Razlikuj velike in male črke</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Zamenjaj</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Zamenjaj z</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Zamenjaj vse</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Zamenjano: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Besede izvirnega besedila (kliknite, da prevzamete njihove številke):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongove številke</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Uporabi</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Uredi besedilo</value></data>
+  <data name="Close" xml:space="preserve"><value>Zapri</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="Settings" xml:space="preserve"><value>Nastavitve</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Nameščene Biblije</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strongovi slovarji</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Išči po Bibliji…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Knjige</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Medvrstični prevod</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Nobena Biblija še ni nameščena</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Noben Strongov slovar še ni nameščen</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Najprej odprite Biblijo.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Iskanje… (pri prvem iskanju po Bibliji se ustvari indeks, kar traja trenutek)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Iskanje ni uspelo: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Ni najdenih verzov.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} verzov, najboljše ujemanje prvo</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>O programu Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Namesti Biblije…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Nazaj k branju</value></data>
+  <data name="Translate" xml:space="preserve"><value>Prevedi</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Nov prevod</value></data>
+  <data name="TrName" xml:space="preserve"><value>Ime</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Angleško ime</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Jezik</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Jezik (angleško)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Koda jezika</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Koda države</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Država</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Razdelitev na verze</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Shrani</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Naslovna slika…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Res izbrišem?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Prevod izbrisan.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Naslovna slika nastavljena.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Ta datoteka ni slika, ki bi jo bilo mogoče prikazati.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Novo</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Izvorna Biblija</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Ustvari iz</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Odstrani Strongove številke</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Shranjeno.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Prevod ustvarjen.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Najprej preverite licenco</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Preden začnete prevajati na podlagi te Biblije, preverite njeno licenco: vseh Biblij ni dovoljeno prirejati ali prevajati. Licenco Biblije najdete na ebible.org ali na crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Preveril sem</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kopiranje knjig…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Prevodu najprej dajte ime.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Prevod z imenom „{0}“ že obstaja.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Pokaži surovo datoteko</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Prevedi…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Nastavitve…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Nameščeno</value></data>
+  <data name="Install" xml:space="preserve"><value>Namesti</value></data>
+  <data name="Delete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Izbrišem?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Nameščene Biblije ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Namesti iz datoteke ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Jezik…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Vsi jeziki</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Filtriraj po vrsti</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Prikazano: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Išči ime…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Znova naloži</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Ime Biblije</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Namesti Biblijo iz datoteke</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Arhivi Biblij</value></data>
+  <data name="Installing" xml:space="preserve"><value>Nameščanje {0}…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Iz datoteke ni bilo mogoče uvoziti nobene knjige.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} nameščeno</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Namestitev iz datoteke ni uspela: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Vnesite ime.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Biblija s tem imenom je že nameščena.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Nalaganje Biblij z ebible.org, crosswire.org in Biblia Libre…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Seznama ni bilo mogoče naložiti: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Če želite prikazati spletne Biblije, v nastavitvah obkljukajte „{0}“.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} od {1} modulov</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Brisanje ni uspelo: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Namestitev ni uspela: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Biblija</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Komentar</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Slovar</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Knjiga</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Zemljevid</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Dodatek</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistemska</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Svetla</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Temna</value></data>
+  <data name="Language" xml:space="preserve"><value>Jezik:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Jezik se spremeni ob ponovnem zagonu aplikacije.</value></data>
+  <data name="Font" xml:space="preserve"><value>Pisava:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Grška pisava:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Hebrejska pisava:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Namesti pisavo ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Velikost pisave:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Jezusove besede prikaži rdeče</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Številke verzov prikaži zeleno</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>V moji državi ni preganjanja</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Jezus je potem hodil po vsej Galileji in učil v njihovih shodnicah.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Hodita za menoj in naredil vaju bom ribiča ljudi.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Shramba:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Namesti pisave</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Pisave ali zip pisav</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>V {0} ni najdena uporabna pisava</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Nameščeno: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. V {0} ni uporabne pisave</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Pisave ni bilo mogoče namestiti: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 nameščena Biblija</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Nameščenih Biblij: {0}</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>Ni vnosa za {0}. Strongov slovar vklopite z gumbom Strongs.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Velikost vmesnika:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Barva besedila</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Ponastavi na sistemsko velikost</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Nazaj</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Naprej</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Zgodovine še ni</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Deli besede na koncu vrstice</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Ali so kristjani v vaši državi preganjani? Spletne Biblije so prikazane le tam, kjer preganjanja ni, da vlada ne more spremljati, da obiskujete krščansko spletno stran.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Da, preganjanje obstaja</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Ne, preganjanja ni</value></data>
+  <data name="Version" xml:space="preserve"><value>Različica {0}</value></data>
+</root>

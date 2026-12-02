@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Versie {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Synchroniseren</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Verschillen</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commitbericht</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git wordt uitgevoerd…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git is klaar.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git is mislukt (afsluitcode {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-bestand</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX uitvoeren...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub maken...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>De EPub kon niet worden gemaakt (voer eerst bibmark uit): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX is mislukt: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark uitvoeren…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark wordt uitgevoerd…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark is klaar. De uitvoer staat in {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark is mislukt: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Titel</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Reguliere expressie</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Hoofdlettergevoelig</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Vervangen</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Vervangen door</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Alles vervangen</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} vervangen.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Woorden van de brontekst (klik om hun nummers over te nemen):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongnummers</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Toepassen</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Tekst bewerken</value></data>
+  <data name="Translate" xml:space="preserve"><value>Vertalen</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Nieuwe vertaling</value></data>
+  <data name="TrName" xml:space="preserve"><value>Naam</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Engelse naam</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Taal</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Taal (Engels)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Taalcode</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Landcode</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Land</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versificatie</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Omslagafbeelding…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Echt verwijderen?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Vertaling verwijderd.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Omslagafbeelding ingesteld.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Dat bestand is geen afbeelding die kan worden weergegeven.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Brontekst-Bijbel</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Maken van</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>De Strongnummers verwijderen</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Opgeslagen.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Vertaling gemaakt.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Controleer eerst de licentie</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Controleer voordat je op basis van deze Bijbel vertaalt de licentie: niet elke Bijbel mag worden bewerkt of vertaald. De licentie van de Bijbel vind je op ebible.org of op crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Ik heb het gecontroleerd</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>De boeken worden gekopieerd…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Geef de vertaling eerst een naam.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Er bestaat al een vertaling met de naam "{0}".</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Ruw bestand tonen</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Vertalen…</value></data>
 </root>

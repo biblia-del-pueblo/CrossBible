@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Versioni {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinkronizo</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Mesazhi i commit-it</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git po ekzekutohet…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git përfundoi.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git dështoi (kodi i daljes {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Skedar LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Ekzekuto XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Krijo EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub nuk mund të krijohej (ekzekutoni fillimisht bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX dështoi: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Ekzekuto bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Po ekzekutohet bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark përfundoi. Dalja është në {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark dështoi: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Titulli</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Shprehje e rregullt</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Dallo shkronjat e mëdha</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Zëvendëso</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Zëvendëso me</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Zëvendëso të gjitha</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} u zëvendësuan.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Fjalët e tekstit origjinal (klikoni për të marrë numrat e tyre):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Numrat Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Zbato</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Hiq</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Redakto tekstin</value></data>
+  <data name="Translate" xml:space="preserve"><value>Përkthe</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Përkthim i ri</value></data>
+  <data name="TrName" xml:space="preserve"><value>Emri</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Emri në anglisht</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Gjuha</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Gjuha (anglisht)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kodi i gjuhës</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Kodi i shtetit</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Shteti</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versifikimi</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Ruaj</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Imazhi i kopertinës…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Fshi</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Të fshihet vërtet?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Përkthimi u fshi.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Imazhi i kopertinës u caktua.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Ky skedar nuk është imazh që mund të shfaqet.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>I ri</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Bibla burim</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Krijo nga</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Hiq numrat Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>U ruajt.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Përkthimi u krijua.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Kontrolloni fillimisht licencën</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Përpara se të përktheni bazuar në këtë Bibël, kontrolloni licencën e saj: jo çdo Bibël mund të përshtatet ose përkthehet. Licencën e Biblës e gjeni në ebible.org ose në crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>E kam kontrolluar</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Anulo</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Po kopjohen librat…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Jepini fillimisht një emër përkthimit.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Një përkthim me emrin "{0}" ekziston tashmë.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Shfaq skedarin e papërpunuar</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Përkthe…</value></data>
 </root>

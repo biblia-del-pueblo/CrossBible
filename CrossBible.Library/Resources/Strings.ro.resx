@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Versiunea {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sincronizează</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diferențe</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Mesaj de commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git rulează…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git a terminat.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git a eșuat (cod de ieșire {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Fișier LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Rulează XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Creează EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub nu a putut fi creat (rulează mai întâi bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX a eșuat: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Rulează bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Se rulează bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark a terminat. Rezultatul se află în {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark a eșuat: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Titlu</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Expresie regulată</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Potrivește majusculele</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Înlocuiește</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Înlocuiește cu</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Înlocuiește tot</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} înlocuite.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Cuvintele textului original (clic pentru a prelua numerele lor):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Numere Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Aplică</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Elimină</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Editează textul</value></data>
+  <data name="Translate" xml:space="preserve"><value>Traduce</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Traducere nouă</value></data>
+  <data name="TrName" xml:space="preserve"><value>Nume</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Nume în engleză</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Limbă</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Limbă (engleză)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Codul limbii</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Codul țării</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Țară</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versificare</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Salvează</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Imagine de copertă…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Șterge</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Sigur ștergi?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Traducere ștearsă.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Imaginea de copertă a fost setată.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Acest fișier nu este o imagine care poate fi afișată.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Nou</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Biblia sursă</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Creează din</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Elimină numerele Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Salvat.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Traducere creată.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Verifică mai întâi licența</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Înainte de a traduce pe baza acestei Biblii, verifică licența ei: nu orice Biblie poate fi adaptată sau tradusă. Licența Bibliei o găsești pe ebible.org sau pe crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Am verificat</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Anulează</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Se copiază cărțile…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Dă mai întâi un nume traducerii.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Există deja o traducere numită "{0}".</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Arată fișierul brut</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Traduce…</value></data>
 </root>
