@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Տարբերակ {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Հաստատել</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Համաժամեցնել</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Տարբերություններ</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Հաստատման հաղորդագրություն</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git-ը աշխատում է…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git-ը ավարտվեց։</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git-ը ձախողվեց (ելքի կոդ՝ {0})։</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ֆայլ</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Գործարկել XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Ստեղծել EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub-ը չհաջողվեց ստեղծել (նախ գործարկեք bibmark-ը)՝ {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX-ը ձախողվեց՝ {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Գործարկել bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark-ը աշխատում է…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark-ը ավարտվեց։ Արդյունքը {0}-ում է</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark-ը ձախողվեց՝ {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Վերնագիր</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Կանոնավոր արտահայտություն</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Տարբերել մեծատառը</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Փոխարինել</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Փոխարինել սրանով</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Փոխարինել բոլորը</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Փոխարինվեց՝ {0}։</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Բնագրի բառերը (սեղմեք՝ դրանց համարները վերցնելու համար).</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Սթրոնգի համարներ</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Կիրառել</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Հեռացնել</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Խմբագրել տեքստը</value></data>
+  <data name="Translate" xml:space="preserve"><value>Թարգմանել</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Նոր թարգմանություն</value></data>
+  <data name="TrName" xml:space="preserve"><value>Անուն</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Անգլերեն անուն</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Լեզու</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Լեզու (անգլերեն)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Լեզվի կոդ</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Երկրի կոդ</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Երկիր</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Համարակալում</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Պահպանել</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Շապիկի պատկեր…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Ջնջել</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Իսկապե՞ս ջնջել։</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Թարգմանությունը ջնջվեց։</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Շապիկի պատկերը սահմանվեց։</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Այս ֆայլը ցուցադրվող պատկեր չէ։</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Նոր</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Սկզբնաղբյուր Աստվածաշունչ</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Ստեղծել սրանից</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Հեռացնել Սթրոնգի համարները</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Պահպանվեց։</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Թարգմանությունը ստեղծվեց։</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Նախ ստուգեք լիցենզիան</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Այս Աստվածաշնչի հիման վրա թարգմանելուց առաջ ստուգեք դրա լիցենզիան. ոչ բոլոր Աստվածաշնչերն են թույլատրվում հարմարեցնել կամ թարգմանել։ Աստվածաշնչի լիցենզիան կգտնեք ebible.org-ում կամ crosswire.org-ում։</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Ես ստուգել եմ</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Չեղարկել</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Գրքերը պատճենվում են…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Նախ թարգմանությանը անուն տվեք։</value></data>
+  <data name="TrExists" xml:space="preserve"><value>«{0}» անունով թարգմանություն արդեն կա։</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Ցուցադրել չմշակված ֆայլը</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Թարգմանել…</value></data>
 </root>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>ኩሉ</value></data>
+  <data name="Search" xml:space="preserve"><value>ድለይ</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>ኮሚት</value></data>
+  <data name="GitSync" xml:space="preserve"><value>ኣመሳስል</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>ፍልልይ</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>መልእኽቲ ኮሚት</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git ይሰርሕ ኣሎ…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git ተወዲኡ።</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ኣይተዓወተን (ኮድ ወጻኢ {0})።</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>ፋይል LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ኣሰልጥ...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub ፍጠር...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub ክፈጠር ኣይተኻኣለን (ቅድም bibmark ኣሰልጥ)፦ {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ኣይተዓወተን፦ {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark ኣሰልጥ…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ይሰርሕ ኣሎ…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark ተወዲኡ። ውጽኢቱ ኣብ {0} ኣሎ።</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ኣይተዓወተን፦ {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>ኣርእስቲ</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>ልሙድ ኣገላልጻ</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>ዓቐን ፊደል ፈላልይ</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>ተክእ</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>በዚ ተክእ</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>ኩሉ ተክእ</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} ተተኪኡ።</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>ናይ ቀዳማይ ጽሑፍ ቃላት (ቁጽሮም ንምውሳድ ጠውቕ)፦</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>ቁጽሪ Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>ተግብር</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>ኣወግድ</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>ጽሑፍ ኣርም</value></data>
+  <data name="Close" xml:space="preserve"><value>ዕጸው</value></data>
+  <data name="Cancel" xml:space="preserve"><value>ሕደግ</value></data>
+  <data name="Settings" xml:space="preserve"><value>ቅጥዕታት</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>ዝተጸዓኑ መጽሓፍ ቅዱሳት</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>መዝገበ ቃላት Strong</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>መጽሓፍ ቅዱስ ድለይ…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  መጻሕፍቲ</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>ኣብ ማእከል መስመር</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>ክሳብ ሕጂ ዝተጸዓነ መጽሓፍ ቅዱስ የለን</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>ክሳብ ሕጂ ዝተጸዓነ መዝገበ ቃላት Strong የለን</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>ቅድም መጽሓፍ ቅዱስ ክፈት።</value></data>
+  <data name="Searching" xml:space="preserve"><value>ይድለ ኣሎ… (ናይ መጽሓፍ ቅዱስ ቀዳማይ ድላይ ዝርዝሩ የዳልው፤ ሒደት ግዜ ይወስድ)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>ድላይ ኣይተዓወተን፦ {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>ዝተረኽበ ቁጽሪ የለን።</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} ቁጽርታት፣ ካብ ዝበለጸ ዝመሳሰል</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>ብዛዕባ Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>መጽሓፍ ቅዱሳት ጸዓን…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>ናብ ንባብ ተመለስ</value></data>
+  <data name="Translate" xml:space="preserve"><value>ተርጉም</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>ሓድሽ ትርጉም</value></data>
+  <data name="TrName" xml:space="preserve"><value>ስም</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>ስም ብእንግሊዝኛ</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>ቋንቋ</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>ቋንቋ (እንግሊዝኛ)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>ኮድ ቋንቋ</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>ኮድ ሃገር</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>ሃገር</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>ኣመዳድባ ቁጽሪ</value></data>
+  <data name="TrSave" xml:space="preserve"><value>ዕቀብ</value></data>
+  <data name="TrCover" xml:space="preserve"><value>ስእሊ ሽፋን…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>ብርግጽ ይሰረዝ?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>እቲ ትርጉም ተሰሪዙ።</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>ስእሊ ሽፋን ተዘጋጅዩ።</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>እዚ ፋይል ክረአ ዝኽእል ስእሊ ኣይኮነን።</value></data>
+  <data name="TrNew" xml:space="preserve"><value>ሓድሽ</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>ምንጪ መጽሓፍ ቅዱስ</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>ካብዚ ፍጠር</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>ቁጽሪ Strong ኣወግድ</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>ተዐቂቡ።</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>እቲ ትርጉም ተፈጢሩ።</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>ቅድም ፍቓድ ርአ</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>ኣብዚ መጽሓፍ ቅዱስ ተመስሪትካ ቅድሚ ምትርጓምካ ፍቓዱ ርአ፤ ኩሉ መጽሓፍ ቅዱስ ክልወጥ ወይ ክትርጎም ኣይክእልን። ፍቓድ መጽሓፍ ቅዱስ ኣብ ebible.org ወይ ኣብ crosswire.org ትረኽቦ።</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>ርእየዮ ኣለኹ</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>ሕደግ</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>መጻሕፍቲ ይቕዳሕ ኣሎ…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>ቅድም ንትርጉም ስም ሃብ።</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" ዝተባህለ ትርጉም ቀደም ሒዙ ኣሎ።</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>ጥረ ፋይል ኣርእይ</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>ተርጉም…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>ቅጥዕታት…</value></data>
+  <data name="Installed" xml:space="preserve"><value>ተጸዕኑ</value></data>
+  <data name="Install" xml:space="preserve"><value>ጸዓን</value></data>
+  <data name="Delete" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>ይሰረዝ?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>ዝተጸዓኑ መጽሓፍ ቅዱሳት ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>ካብ ፋይል ጸዓን ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>ቋንቋ…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>ኩሉ ቋንቋታት</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>ብዓይነት ጸረዪ</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>ይርኣይ ኣሎ፦ {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>ስም ድለይ…</value></data>
+  <data name="Reload" xml:space="preserve"><value>ከም ሓድሽ ጸዓን</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>ስም መጽሓፍ ቅዱስ</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>መጽሓፍ ቅዱስ ካብ ፋይል ጸዓን</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>መዝገብ መጽሓፍ ቅዱስ</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} ይጸዓን ኣሎ…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>ካብ እቲ ፋይል ዝኾነ መጽሓፍ ክኣቱ ኣይተኻኣለን።</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} ተጸዓነ</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>ካብ ፋይል ምጽዓን ኣይተዓወተን፦ {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>በጃኻ ስም ኣእቱ።</value></data>
+  <data name="NameExists" xml:space="preserve"><value>ብዚ ስም መጽሓፍ ቅዱስ ቀደም ተጸዒኑ ኣሎ።</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>መጽሓፍ ቅዱሳት ካብ ebible.org፣ crosswire.org ከምኡውን Biblia Libre ይጽዕን ኣሎ…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>እቲ ዝርዝር ክጽዓን ኣይተኻኣለን፦ {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>ኣብ መስመር ዘለዉ መጽሓፍ ቅዱሳት ንምዝርዛር ኣብ ቅጥዕታት "{0}" ምረጽ።</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} ካብ {1} ሞጁላት</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>ምሰራዝ ኣይተዓወተን፦ {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>ምጽዓን ኣይተዓወተን፦ {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>መጽሓፍ ቅዱስ</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>ሓሳብ</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>መዝገበ ቃላት</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>መጽሓፍ</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>ካርታ</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>ተወሳኺ</value></data>
+  <data name="Theme" xml:space="preserve"><value>ገጽታ፦</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>ሲስተም</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>ብርሃን</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>ጸልማት</value></data>
+  <data name="Language" xml:space="preserve"><value>ቋንቋ፦</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>እቲ መተግበሪ ከም ሓድሽ ክጅምር ከሎ ቋንቋ ይቕየር።</value></data>
+  <data name="Font" xml:space="preserve"><value>ፊደል፦</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>ናይ ግሪኽ ፊደል፦</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>ናይ ዕብራይስጥ ፊደል፦</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>ፊደል ጸዓን ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>ዓቐን ፊደል፦</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>ቃላት የሱስ ብቀይሕ ኣርእይ</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>ቁጽሪ ቁጽርታት ብቆጽላዊ ኣርእይ</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>ኣብ ሃገረይ ሕሰም የለን</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>የሱስውን ኣብ ምኵራባቶም እናምሃረ ኣብ ብዘላ ገሊላ ዞረ። </value></data>
+  <data name="SampleText2" xml:space="preserve"><value>ስዓቡኒ፣ መጸመድቲ ሰባት ክገብረኩም እየ።</value></data>
+  <data name="Storage" xml:space="preserve"><value>መኽዘኒ፦</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>ፊደላት ጸዓን</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>ፊደላት ወይ ዚፕ ፊደላት</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>ኣብ {0} ዝጥቀም ፊደል ኣይተረኽበን</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>ተጸዒኑ፦ {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. ኣብ {0} ዝጥቀም ፊደል የለን</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>እቲ ፊደል ክጽዓን ኣይተኻኣለን፦ {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 መጽሓፍ ቅዱስ ተጸዒኑ</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} መጽሓፍ ቅዱሳት ተጸዒኖም</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>ን{0} ዝኾነ እቶት የለን። መዝገበ ቃላት Strong ብመጠወቒ Strongs ኣንቀሎ።</value></data>
+  <data name="UiSize" xml:space="preserve"><value>ዓቐን ርክብ፦</value></data>
+  <data name="TextColor" xml:space="preserve"><value>ሕብሪ ጽሑፍ</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>ናብ ዓቐን ሲስተም መልስ</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>ተመለስ</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>ንቕድሚት</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>ክሳብ ሕጂ ታሪኽ የለን</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>ቃላት ኣብ መወዳእታ መስመር ብሰረዝ ኣፋልይ</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>ኣብ ሃገርካ ሕሰም ክርስትያናት ኣሎ ዶ? መንግስቲ ናይ ክርስትያን ድረ-ገጽ ክትበጽሕ ከለኻ ከይከታተለካ፣ ኣብ መስመር ዘለዉ መጽሓፍ ቅዱሳት ሕሰም ኣብ ዘየለ ጥራይ ይዝርዘሩ።</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>እወ፣ ሕሰም ኣሎ</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>ኣይፋል፣ ሕሰም የለን</value></data>
+  <data name="Version" xml:space="preserve"><value>ሕታም {0}</value></data>
+</root>

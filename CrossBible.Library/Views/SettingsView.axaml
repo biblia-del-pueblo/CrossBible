@@ -81,6 +81,26 @@
                         <ComboBoxItem Content="සිංහල" Tag="si" />
                         <ComboBoxItem Content="Filipino" Tag="fil" />
                         <ComboBoxItem Content="Монгол" Tag="mn" />
+                        <ComboBoxItem Content="ქართული" Tag="ka" />
+                        <ComboBoxItem Content="Azərbaycanca" Tag="az" />
+                        <ComboBoxItem Content="Türkmençe" Tag="tk" />
+                        <ComboBoxItem Content="Oʻzbekcha" Tag="uz" />
+                        <ComboBoxItem Content="Қазақша" Tag="kk" />
+                        <ComboBoxItem Content="Тоҷикӣ" Tag="tg" />
+                        <ComboBoxItem Content="Кыргызча" Tag="ky" />
+                        <ComboBoxItem Content="Македонски" Tag="mk" />
+                        <ComboBoxItem Content="Slovenščina" Tag="sl" />
+                        <ComboBoxItem Content="ਪੰਜਾਬੀ" Tag="pa" />
+                        <ComboBoxItem Content="سنڌي" Tag="sd" />
+                        <ComboBoxItem Content="தமிழ்" Tag="ta" />
+                        <ComboBoxItem Content="ລາວ" Tag="lo" />
+                        <ComboBoxItem Content="မြန်မာ" Tag="my" />
+                        <ComboBoxItem Content="Bahasa Melayu" Tag="ms" />
+                        <ComboBoxItem Content="Tok Pisin" Tag="tpi" />
+                        <ComboBoxItem Content="Hiri Motu" Tag="ho" />
+                        <ComboBoxItem Content="አማርኛ" Tag="am" />
+                        <ComboBoxItem Content="ትግርኛ" Tag="ti" />
+                        <ComboBoxItem Content="Afaan Oromoo" Tag="om" />
                         <ComboBoxItem Content="中文（繁體）" Tag="zh-Hant" />
                     </ComboBox>
                 </Grid>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>ყველა</value></data>
+  <data name="Search" xml:space="preserve"><value>ძიება</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>კომიტი</value></data>
+  <data name="GitSync" xml:space="preserve"><value>სინქრონიზაცია</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>განსხვავება</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>კომიტის შეტყობინება</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git მუშაობს…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git დასრულდა.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ვერ შესრულდა (კოდი {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ფაილი</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX-ის გაშვება...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub-ის შექმნა...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub-ის შექმნა ვერ მოხერხდა (ჯერ გაუშვით bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ვერ შესრულდა: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark-ის გაშვება…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark მუშაობს…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark დასრულდა. შედეგი არის აქ: {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ვერ შესრულდა: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>სათაური</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>რეგულარული გამოსახულება</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>რეგისტრის გათვალისწინება</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>ჩანაცვლება</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>ჩანაცვლება შემდეგით</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>ყველას ჩანაცვლება</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>ჩანაცვლდა: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>ორიგინალი ტექსტის სიტყვები (დააწკაპუნეთ ნომრების ასაღებად):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>სტრონგის ნომრები</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>მოცილება</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>ტექსტის რედაქტირება</value></data>
+  <data name="Close" xml:space="preserve"><value>დახურვა</value></data>
+  <data name="Cancel" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="Settings" xml:space="preserve"><value>პარამეტრები</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>დაინსტალირებული ბიბლიები</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>სტრონგის ლექსიკონები</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>ძიება ბიბლიაში…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  წიგნები</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>ინტერლინეარული</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>ბიბლიები ჯერ არ არის დაინსტალირებული</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>სტრონგის ლექსიკონები ჯერ არ არის დაინსტალირებული</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>ჯერ გახსენით ბიბლია.</value></data>
+  <data name="Searching" xml:space="preserve"><value>ძიება… (ბიბლიის პირველი ძიებისას იქმნება ინდექსი, რაც მცირე ხანს გრძელდება)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>ძიება ვერ შესრულდა: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>მუხლები ვერ მოიძებნა.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} მუხლი, საუკეთესო თანხვედრა პირველად</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible-ის შესახებ…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>ბიბლიების ინსტალაცია…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>კითხვაზე დაბრუნება</value></data>
+  <data name="Translate" xml:space="preserve"><value>თარგმნა</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>ახალი თარგმანი</value></data>
+  <data name="TrName" xml:space="preserve"><value>სახელი</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>ინგლისური სახელი</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>ენა</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>ენა (ინგლისურად)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>ენის კოდი</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>ქვეყნის კოდი</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>ქვეყანა</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>მუხლების დანომვრა</value></data>
+  <data name="TrSave" xml:space="preserve"><value>შენახვა</value></data>
+  <data name="TrCover" xml:space="preserve"><value>ყდის სურათი…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>წაშლა</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>ნამდვილად წაიშალოს?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>თარგმანი წაიშალა.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>ყდის სურათი დაყენებულია.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>ეს ფაილი არ არის გამოსაჩენად ვარგისი სურათი.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>ახალი</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>წყარო ბიბლია</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>შექმნა ამის საფუძველზე</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>სტრონგის ნომრების მოცილება</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>შენახულია.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>თარგმანი შეიქმნა.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>ჯერ შეამოწმეთ ლიცენზია</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>ამ ბიბლიის საფუძველზე თარგმნამდე შეამოწმეთ მისი ლიცენზია: ყველა ბიბლიის ადაპტირება ან თარგმნა დაშვებული არ არის. ბიბლიის ლიცენზიას იპოვით საიტზე ebible.org ან crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>შევამოწმე</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>წიგნების კოპირება…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>ჯერ მიანიჭეთ თარგმანს სახელი.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>თარგმანი სახელწოდებით "{0}" უკვე არსებობს.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>ნედლი ფაილის ჩვენება</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>თარგმნა…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>პარამეტრები…</value></data>
+  <data name="Installed" xml:space="preserve"><value>დაინსტალირებულია</value></data>
+  <data name="Install" xml:space="preserve"><value>ინსტალაცია</value></data>
+  <data name="Delete" xml:space="preserve"><value>წაშლა</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>წაიშალოს?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>დაინსტალირებული ბიბლიები ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>ფაილიდან ინსტალაცია ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>ენა…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>ყველა ენა</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>ფილტრი სახეობის მიხედვით</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>ნაჩვენებია: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>სახელით ძიება…</value></data>
+  <data name="Reload" xml:space="preserve"><value>გადატვირთვა</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>ბიბლიის სახელი</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>ბიბლიის ინსტალაცია ფაილიდან</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>ბიბლიის არქივები</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0}-ის ინსტალაცია…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>ფაილიდან წიგნების იმპორტი ვერ მოხერხდა.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} დაინსტალირდა</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>ფაილიდან ინსტალაცია ვერ მოხერხდა: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>გთხოვთ, შეიყვანეთ სახელი.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>ამ სახელის ბიბლია უკვე დაინსტალირებულია.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>ბიბლიების ჩატვირთვა ebible.org-დან, crosswire.org-დან და Biblia Libre-დან…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>სიის ჩატვირთვა ვერ მოხერხდა: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>ონლაინ ბიბლიების საჩვენებლად პარამეტრებში მონიშნეთ "{0}".</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} / {1} მოდული</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>წაშლა ვერ მოხერხდა: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>ინსტალაცია ვერ მოხერხდა: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>ბიბლია</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>კომენტარი</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>ლექსიკონი</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>წიგნი</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>რუკა</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>დამატება</value></data>
+  <data name="Theme" xml:space="preserve"><value>თემა:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>სისტემური</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>ღია</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>მუქი</value></data>
+  <data name="Language" xml:space="preserve"><value>ენა:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>ენა შეიცვლება აპლიკაციის ხელახლა გაშვებისას.</value></data>
+  <data name="Font" xml:space="preserve"><value>შრიფტი:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>ბერძნული შრიფტი:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>ებრაული შრიფტი:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>შრიფტის ინსტალაცია ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>შრიფტის ზომა:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>იესოს სიტყვების წითლად ჩვენება</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>მუხლების ნომრების მწვანედ ჩვენება</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>ჩემს ქვეყანაში დევნა არ არის</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>მოივლიდა იესო მთელ გალილეას და ასწავლიდა მათ სინაგოგებში. </value></data>
+  <data name="SampleText2" xml:space="preserve"><value>გამომყევით მე და გაგხდით კაცთა მეთევზეებად.</value></data>
+  <data name="Storage" xml:space="preserve"><value>საცავი:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>შრიფტების ინსტალაცია</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>შრიფტები ან შრიფტების zip</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>ვარგისი შრიფტი ვერ მოიძებნა: {0}</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>დაინსტალირდა: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. ვარგისი შრიფტი არ არის: {0}</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>შრიფტის ინსტალაცია ვერ მოხერხდა: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 ბიბლია დაინსტალირებულია</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} ბიბლია დაინსტალირებულია</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0}-ისთვის ჩანაწერი არ არის. ჩართეთ სტრონგის ლექსიკონი Strongs ღილაკით.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>ინტერფეისის ზომა:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>ტექსტის ფერი</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>სისტემურ ზომაზე დაბრუნება</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>უკან</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>წინ</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>ისტორია ჯერ ცარიელია</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>სიტყვების გადატანა სტრიქონის ბოლოს</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>არის თუ არა თქვენს ქვეყანაში ქრისტიანთა დევნა? ონლაინ ბიბლიები ნაჩვენებია მხოლოდ იქ, სადაც დევნა არ არის, რათა მთავრობამ ვერ აღრიცხოს თქვენი ვიზიტი ქრისტიანულ საიტზე.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>დიახ, დევნა არის</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>არა, დევნა არ არის</value></data>
+  <data name="Version" xml:space="preserve"><value>ვერსია {0}</value></data>
+</root>

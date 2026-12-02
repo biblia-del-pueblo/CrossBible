@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Ählisi</value></data>
+  <data name="Search" xml:space="preserve"><value>Gözleg</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinhronlaşdyr</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Tapawut</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit habary</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git işleýär…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git tamamlandy.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git şowsuz boldy (çykyş kody {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX faýly</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX işlet...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub döret...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub döredilip bilinmedi (ilki bilen bibmark işlediň): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX şowsuz boldy: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark işlet…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark işleýär…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark tamamlandy. Netije şu ýerde: {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark şowsuz boldy: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Ady</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Yzygiderli aňlatma</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Baş-kiçi harpy hasaba al</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Çalyş</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Çalyşmaly</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Hemmesini çalyş</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} çalşyldy.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Asyl tekstiň sözleri (nomerlerini almak üçin basyň):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strong nomerleri</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Ulan</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Aýyr</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Teksti redaktirle</value></data>
+  <data name="Close" xml:space="preserve"><value>Ýap</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ýatyr</value></data>
+  <data name="Settings" xml:space="preserve"><value>Sazlamalar</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Guralan Injiller</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strong sözlükleri</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Injilde gözle…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Kitaplar</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Setiraralyk</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Entek hiç hili Injil gurulmady</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Entek hiç hili Strong sözlügi gurulmady</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Ilki bilen Injili açyň.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Gözlenýär… (Injiliň ilkinji gözlegi onuň indeksini döredýär, bu birneme wagt alýar)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Gözleg şowsuz boldy: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Aýat tapylmady.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} aýat, iň gowy gabat gelýän ilki</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible barada…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Injilleri gur…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Okamaga gaýt</value></data>
+  <data name="Translate" xml:space="preserve"><value>Terjime et</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Täze terjime</value></data>
+  <data name="TrName" xml:space="preserve"><value>Ady</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Iňlisçe ady</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Dil</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Dil (iňlisçe)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Dil kody</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Ýurt kody</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Ýurt</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Aýat bölünişigi</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Ýatda sakla</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Daşlyk suraty…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Poz</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Hakykatdanam pozulsunmy?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Terjime pozuldy.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Daşlyk suraty bellendi.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Bu faýl görkezip boljak surat däl.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Täze</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Çeşme Injil</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Şundan döret</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Strong nomerlerini aýyr</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Ýatda saklandy.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Terjime döredildi.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Ilki bilen ygtyýarnamany barlaň</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Bu Injile esaslanyp terjime etmezden öň onuň ygtyýarnamasyny barlaň: her Injili uýgunlaşdyrmak ýa-da terjime etmek bolmaýar. Injiliň ygtyýarnamasyny ebible.org ýa-da crosswire.org saýtynda tapyp bilersiňiz.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Barladym</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Ýatyr</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kitaplar göçürilýär…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Ilki bilen terjimä at beriň.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" atly terjime eýýäm bar.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Çig faýly görkez</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Terjime et…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Sazlamalar…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Gurlan</value></data>
+  <data name="Install" xml:space="preserve"><value>Gur</value></data>
+  <data name="Delete" xml:space="preserve"><value>Poz</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Pozulsunmy?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Guralan Injiller ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Faýldan gur ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Dil…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Ähli diller</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Görnüş boýunça süz</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Görkezilýär: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Ady gözle…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Täzeden ýükle</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Injiliň ady</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Injili faýldan gur</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Injil arhiwleri</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} gurulýar…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Faýldan hiç hili kitap import edilip bilinmedi.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} guruldy</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Faýldan gurmak şowsuz boldy: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Haýyş, at giriziň.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Bu atly Injil eýýäm gurlan.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Injiller ebible.org, crosswire.org we Biblia Libre saýtlaryndan ýüklenýär…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Sanaw ýüklenip bilinmedi: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Onlaýn Injilleri sanamak üçin sazlamalarda "{0}" belläň.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} / {1} modul</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Pozmak şowsuz boldy: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Gurmak şowsuz boldy: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Injil</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Düşündiriş</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Sözlük</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Kitap</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Karta</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Goşmaça</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Ulgam</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açyk</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Gara</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Dil programma täzeden başlanda üýtgär.</value></data>
+  <data name="Font" xml:space="preserve"><value>Şrift:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Grek şrifti:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Ýewreý şrifti:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Şrift gur ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Şrift ölçegi:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Isanyň sözlerini gyzyl görkez</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Aýat nomerlerini ýaşyl görkez</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Meniň ýurdumda yzarlama ýok</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Isa bütin Galileýany aýlanyp, olaryň sinagogalarynda taglym berýärdi.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Meniň yzymdan geliň, men sizi adam tutujy balykçy ederin.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Ammar:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Şriftleri gur</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Şriftler ýa-da şriftleriň zip-i</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>{0} içinde ulanyp boljak şrift tapylmady</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Gurlan: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. {0} içinde ulanyp boljak şrift ýok</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Şrift gurulyp bilinmedi: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 Injil gurlan</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} Injil gurlan</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0} üçin ýazgy ýok. Strongs düwmesi bilen Strong sözlügini açyň.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Interfeýs ölçegi:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Tekst reňki</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Ulgam ölçegine gaýtar</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Yza</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Öňe</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Entek taryh ýok</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Setiriň ahyrynda sözleri defis bilen böl</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Ýurduňyzda hristianlar yzarlanýarmy? Onlaýn Injiller diňe yzarlama bolmadyk ýerlerde görkezilýär, şonuň üçin hökümet siziň hristian saýtyna girýändigiňizi yzarlap bilmez.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Hawa, yzarlama bar</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Ýok, yzarlama ýok</value></data>
+  <data name="Version" xml:space="preserve"><value>Wersiýa {0}</value></data>
+</root>

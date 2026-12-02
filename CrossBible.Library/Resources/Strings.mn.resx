@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Хувилбар {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Коммит</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Синк хийх</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Ялгаа</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Коммитын мессеж</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git ажиллаж байна…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git дууслаа.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git амжилтгүй боллоо (гарах код {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файл</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ажиллуулах...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub үүсгэх...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub үүсгэж чадсангүй (эхлээд bibmark ажиллуулна уу): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX амжилтгүй боллоо: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark ажиллуулах…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ажиллаж байна…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark дууслаа. Үр дүн {0} дотор байна</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark амжилтгүй боллоо: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Гарчиг</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Тогтмол илэрхийлэл</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Том жижиг үсгийг ялгах</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Солих</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Үүгээр солих</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Бүгдийг солих</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} солигдлоо.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Эх бичвэрийн үгс (дугаарыг нь авахын тулд дарна уу):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Стронгийн дугаарууд</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Хэрэглэх</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Устгах</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Текст засах</value></data>
+  <data name="Translate" xml:space="preserve"><value>Орчуулах</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Шинэ орчуулга</value></data>
+  <data name="TrName" xml:space="preserve"><value>Нэр</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Англи нэр</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Хэл</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Хэл (англиар)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Хэлний код</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Улсын код</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Улс</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Шүлэглэлт</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Хадгалах</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Хавтасны зураг…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Устгах</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Үнэхээр устгах уу?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Орчуулга устгагдлаа.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Хавтасны зураг тохируулагдлаа.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Энэ файл харуулах боломжтой зураг биш байна.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Шинэ</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Эх Библи</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Үүнээс үүсгэх</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Стронгийн дугааруудыг устгах</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Хадгалагдлаа.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Орчуулга үүслээ.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Эхлээд лицензийг шалгана уу</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Энэ Библи дээр үндэслэн орчуулахаасаа өмнө түүний лицензийг шалгана уу: бүх Библийг өөрчлөн найруулах эсвэл орчуулах боломжгүй. Библийн лицензийг ebible.org эсвэл crosswire.org сайтаас олж болно.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Би шалгасан</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Цуцлах</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Номуудыг хуулж байна…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Эхлээд орчуулгадаа нэр өгнө үү.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" нэртэй орчуулга аль хэдийн байна.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Түүхий файлыг харуулах</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Орчуулах…</value></data>
 </root>

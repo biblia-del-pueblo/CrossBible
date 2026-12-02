@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Verzija {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Sinhronizuj</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Razlike</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Poruka commit-a</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git se izvršava…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git je završen.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git nije uspeo (izlazni kod {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX datoteka</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Pokreni XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Napravi EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub nije mogao da bude napravljen (prvo pokrenite bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX nije uspeo: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Pokreni bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Pokreće se bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark je završen. Izlaz se nalazi u {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark nije uspeo: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Naslov</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regularni izraz</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Razlikuj velika i mala slova</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Zameni</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Zameni sa</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Zameni sve</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Zamenjeno: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Reči originalnog teksta (kliknite da preuzmete njihove brojeve):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongovi brojevi</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Primeni</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Ukloni</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Uredi tekst</value></data>
+  <data name="Translate" xml:space="preserve"><value>Prevedi</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Novi prevod</value></data>
+  <data name="TrName" xml:space="preserve"><value>Naziv</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Naziv na engleskom</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Jezik</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Jezik (engleski)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Kod jezika</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Kod države</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Država</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Podela na stihove</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Sačuvaj</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Slika korica…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Obriši</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Zaista obrisati?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Prevod je obrisan.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Slika korica je postavljena.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Ta datoteka nije slika koja može da se prikaže.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Novo</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Izvorna Biblija</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Napravi iz</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Ukloni Strongove brojeve</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Sačuvano.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Prevod je napravljen.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Prvo proverite licencu</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Pre nego što prevedete na osnovu ove Biblije, proverite njenu licencu: ne sme se svaka Biblija prilagođavati ili prevoditi. Licencu Biblije možete naći na ebible.org ili na crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Proverio sam</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Otkaži</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Kopiraju se knjige…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Prvo dajte prevodu naziv.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Prevod pod nazivom "{0}" već postoji.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Prikaži sirovu datoteku</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Prevedi…</value></data>
 </root>

@@ -16,7 +16,7 @@
         <Version>1.1.0</Version>
         <AssemblyVersion>$(Version).0</AssemblyVersion>
         <FileVersion>$(Version).0</FileVersion>
-        <ApplicationVersion>10<ApplicationVersion>
+        <ApplicationVersion>10</ApplicationVersion>
         <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
     </PropertyGroup>
     

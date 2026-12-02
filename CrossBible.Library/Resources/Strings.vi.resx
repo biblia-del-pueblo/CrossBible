@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Phiên bản {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Đồng bộ</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>So sánh</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Thông điệp commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git đang chạy…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git đã xong.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git thất bại (mã thoát {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>Tệp LaTeX</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Chạy XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Tạo EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Không thể tạo EPub (hãy chạy bibmark trước): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX thất bại: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Chạy bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>Đang chạy bibmark…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark đã xong. Kết quả nằm trong {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark thất bại: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Tiêu đề</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Biểu thức chính quy</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Phân biệt chữ hoa/thường</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Thay thế</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Thay thế bằng</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Thay thế tất cả</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Đã thay thế {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Các từ của văn bản gốc (nhấp để lấy số của chúng):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Số Strong</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Gỡ bỏ</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Sửa văn bản</value></data>
+  <data name="Translate" xml:space="preserve"><value>Dịch</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Bản dịch mới</value></data>
+  <data name="TrName" xml:space="preserve"><value>Tên</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Tên tiếng Anh</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Ngôn ngữ (tiếng Anh)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Mã ngôn ngữ</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Mã quốc gia</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Quốc gia</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Cách đánh số câu</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Lưu</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Ảnh bìa…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Thật sự xóa?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Đã xóa bản dịch.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Đã đặt ảnh bìa.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Tệp đó không phải là ảnh có thể hiển thị.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Mới</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Kinh Thánh nguồn</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Tạo từ</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Gỡ bỏ số Strong</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Đã lưu.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Đã tạo bản dịch.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Kiểm tra giấy phép trước</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Trước khi dịch dựa trên bản Kinh Thánh này, hãy kiểm tra giấy phép của nó: không phải bản Kinh Thánh nào cũng được phép chuyển thể hoặc dịch. Bạn có thể tìm giấy phép của bản Kinh Thánh trên ebible.org hoặc crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Tôi đã kiểm tra</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Đang sao chép các sách…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Hãy đặt tên cho bản dịch trước.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Đã có bản dịch tên "{0}".</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Hiển thị tệp thô</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Dịch…</value></data>
 </root>

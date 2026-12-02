@@ -28,14 +28,15 @@ public static class Hyphenation
     /// The patterns of a language are Assets/Hyphenation/hyph-&lt;code&gt;.pat.txt, and its exceptions hyph-&lt;code&gt;.hyp.txt, if there are.
     /// </summary>
     public static readonly string[] Languages = { "de", "en", "es", "fr", "pt", "ru", "tr", "el", "it", "nl", "pl", "da", "sv", "nb", "fi",
-        "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "th", "hy", "id", "mn", "ne", "sr-cyrl", "sh-latn", "sr" };
+        "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "th", "hy", "id", "mn", "ne", "sr-cyrl", "sh-latn", "sr",
+        "ka", "sq", "tk", "mk", "sl", "ms", "am", "ti" };
 
     /// <summary>
     /// The Indian languages, and Thai. Their words have combining vowel signs, which are not letters for NHyphenator, so they are
     /// hyphenated by <see cref="LiangPatterns"/>. They are not written with a hyphen at the end of a line: the line is
     /// broken at a zero width space (<see cref="BreakOpportunity"/>) and nothing is drawn.
     /// </summary>
-    public static readonly HashSet<string> IndicLanguages = new() { "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "th", "ne" };
+    public static readonly HashSet<string> IndicLanguages = new() { "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "th", "ne", "am", "ti" }; // Ethiopic (Amharic, Tigrinya) is broken between syllables, without a hyphen
 
     /// <summary>
     /// Languages that are hyphenated by <see cref="LiangPatterns"/> too, but with a soft hyphen, so a hyphen is written at the end of a line: Serbian in the Cyrillic script.
@@ -202,8 +203,8 @@ public static class Hyphenation
     /// <summary>Reads the patterns (and the exceptions, if there are) of a language from the assets of this assembly.</summary>
     private sealed class AssetPatternsLoader(string code) : IHyphenatePatternsLoader
     {
-        // Nepali is written in Devanagari like Hindi and uses its patterns.
-        internal static Uri UriOf(string code, string kind) => new($"avares://CrossBible.Library/Assets/Hyphenation/hyph-{(code == "ne" ? "hi" : code)}.{kind}.txt");
+        // Nepali is written in Devanagari like Hindi and uses its patterns; Malay is spelled like Indonesian; Amharic and Tigrinya share the patterns of the Ethiopic script.
+        internal static Uri UriOf(string code, string kind) => new($"avares://CrossBible.Library/Assets/Hyphenation/hyph-{code switch { "ne" => "hi", "ms" => "id", "am" or "ti" => "mul-ethi", _ => code }}.{kind}.txt");
 
         internal static string? Read(Uri uri)
         {

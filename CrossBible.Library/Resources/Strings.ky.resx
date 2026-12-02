@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Баары</value></data>
+  <data name="Search" xml:space="preserve"><value>Издөө</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Коммит</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Шайкештирүү</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Айырма</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Коммит билдирүүсү</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git аткарылууда…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git аяктады.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ийгиликсиз аяктады (чыгуу коду {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файлы</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX иштетүү...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub түзүү...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub түзүү мүмкүн болгон жок (адегенде bibmark иштетиңиз): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ийгиликсиз аяктады: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark иштетүү…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark аткарылууда…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark аяктады. Натыйжа бул жерде: {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ийгиликсиз аяктады: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Аталышы</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Регулярдуу туюнтма</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Регистрди эске алуу</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Алмаштыруу</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Муну менен алмаштыруу</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Баарын алмаштыруу</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} алмаштырылды.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Баштапкы текст сөздөрү (номерлерин алуу үчүн басыңыз):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Стронг номерлери</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Колдонуу</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Өчүрүү</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Текстти түзөтүү</value></data>
+  <data name="Close" xml:space="preserve"><value>Жабуу</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Жокко чыгаруу</value></data>
+  <data name="Settings" xml:space="preserve"><value>Жөндөөлөр</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Орнотулган Ыйык Китептер</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Стронг сөздүктөрү</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Ыйык Китептен издөө…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Китептер</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Саптар аралык</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Ыйык Китептер азырынча орнотула элек</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Стронг сөздүктөрү азырынча орнотула элек</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Адегенде Ыйык Китепти ачыңыз.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Издөө… (Ыйык Китептен биринчи издөөдө анын индекси түзүлөт, бул бир аз убакыт алат)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Издөө ийгиликсиз аяктады: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Аяттар табылган жок.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} аят, эң ылайыктуусу биринчи</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible жөнүндө…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Ыйык Китептерди орнотуу…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Окууга кайтуу</value></data>
+  <data name="Translate" xml:space="preserve"><value>Которуу</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Жаңы котормо</value></data>
+  <data name="TrName" xml:space="preserve"><value>Аты</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Англисче аты</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Тил</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Тил (англисче)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Тил коду</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Өлкө коду</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Өлкө</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Аяттарга бөлүү</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Сактоо</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Мукаба сүрөтү…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Өчүрүү</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Чын эле өчүрөсүзбү?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Котормо өчүрүлдү.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Мукаба сүрөтү коюлду.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Бул файл көрсөтүүгө боло турган сүрөт эмес.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Жаңы</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Баштапкы Ыйык Китеп</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Муну негизинде түзүү</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Стронг номерлерин өчүрүү</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Сакталды.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Котормо түзүлдү.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Адегенде уруксатты текшериңиз</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Бул Ыйык Китептин негизинде которуудан мурун анын лицензиясын текшериңиз: ар бир Ыйык Китепти ыңгайлаштырууга же которууга болбойт. Ыйык Китептин лицензиясын ebible.org же crosswire.org сайтынан таба аласыз.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Текшердим</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Жокко чыгаруу</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Китептер көчүрүлүүдө…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Адегенде котормого ат бериңиз.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>«{0}» деп аталган котормо мурунтан эле бар.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Баштапкы файлды көрсөтүү</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Которуу…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Жөндөөлөр…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Орнотулган</value></data>
+  <data name="Install" xml:space="preserve"><value>Орнотуу</value></data>
+  <data name="Delete" xml:space="preserve"><value>Өчүрүү</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Өчүрөсүзбү?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Орнотулган Ыйык Китептер ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Файлдан орнотуу ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Тил…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Бардык тилдер</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Түрү боюнча чыпкалоо</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Көрсөтүлүүдө: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Аты боюнча издөө…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Кайра жүктөө</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Ыйык Китептин аты</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Ыйык Китепти файлдан орнотуу</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Ыйык Китеп архивдери</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} орнотулууда…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Файлдан бир дагы китеп импорттолгон жок.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} орнотулду</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Файлдан орнотуу ийгиликсиз аяктады: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Сураныч, ат киргизиңиз.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Мындай аттагы Ыйык Китеп мурунтан эле орнотулган.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>ebible.org, crosswire.org жана Biblia Libre сайттарынан Ыйык Китептер жүктөлүүдө…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Тизмени жүктөө мүмкүн болгон жок: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Онлайн Ыйык Китептердин тизмесин көрүү үчүн жөндөөлөрдө «{0}» белгисин коюңуз.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{1} модулдун {0}-и</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Өчүрүү ийгиликсиз аяктады: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Орнотуу ийгиликсиз аяктады: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Ыйык Китеп</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Комментарий</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Сөздүк</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Китеп</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Карта</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Кошумча</value></data>
+  <data name="Theme" xml:space="preserve"><value>Тема:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Системалык</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Жарык</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Караңгы</value></data>
+  <data name="Language" xml:space="preserve"><value>Тил:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Тил колдонмо кайра ишке киргизилгенде өзгөрөт.</value></data>
+  <data name="Font" xml:space="preserve"><value>Шрифт:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Грек шрифти:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Жөөт шрифти:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Шрифт орнотуу ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Шрифт өлчөмү:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Исанын сөздөрүн кызыл менен көрсөтүү</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Аят номерлерин жашыл менен көрсөтүү</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Менин өлкөмдө куугунтук жок</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Ошондо Иса бүт Галилеяны кыдырып, алардын синагогаларында үйрөттү.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Артымдан ээрчигиле, Мен силерди адам кармоочу кылам.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Сактоочу жай:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Шрифттерди орнотуу</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Шрифттер же шрифттердин zip-и</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>{0} ичинен жарактуу шрифт табылган жок</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Орнотулду: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. {0} ичинде жарактуу шрифт жок</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Шрифтти орнотуу мүмкүн болгон жок: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 Ыйык Китеп орнотулган</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} Ыйык Китеп орнотулган</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0} үчүн макала жок. Стронг сөздүгүн Strongs баскычы менен күйгүзүңүз.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Интерфейс өлчөмү:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Текст түсү</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Системалык өлчөмгө кайтаруу</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Артка</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Алдыга</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Тарых азырынча жок</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Саптын аягында сөздөрдү ташуу</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Өлкөңүздө христиандарды куугунтуктоо барбы? Онлайн Ыйык Китептер куугунтук жок жерде гана көрсөтүлөт, ошондо өкмөт сиздин христиан сайтына киргениңизди байкай албайт.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Ооба, куугунтук бар</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Жок, куугунтук жок</value></data>
+  <data name="Version" xml:space="preserve"><value>Версия {0}</value></data>
+</root>

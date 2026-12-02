@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>Версия {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Синхронизиране</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Diff</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Съобщение за commit</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>Git работи…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>Git приключи.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>Git завърши с грешка (код {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файл</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Стартиране на XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Създаване на EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub не можа да бъде създаден (първо стартирайте bibmark): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX завърши с грешка: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Стартиране на bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark работи…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark приключи. Резултатът е в {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark завърши с грешка: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Заглавие</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Регулярен израз</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Съвпадение на главни и малки букви</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Замяна</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Замяна с</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Замяна на всички</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>Заменени: {0}.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Думи от оригиналния текст (щракнете, за да вземете номерата им):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Номера по Стронг</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Прилагане</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Премахване</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Редактиране на текста</value></data>
+  <data name="Translate" xml:space="preserve"><value>Превод</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Нов превод</value></data>
+  <data name="TrName" xml:space="preserve"><value>Име</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Английско име</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Език</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Език (на английски)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Код на езика</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Код на държавата</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Държава</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Версификация</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Запис</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Корица…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Изтриване</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Наистина ли да се изтрие?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Преводът е изтрит.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Корицата е зададена.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Този файл не е изображение, което може да се покаже.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Нов</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Изходна Библия</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Създаване от</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Премахване на номерата по Стронг</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Записано.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Преводът е създаден.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Първо проверете лиценза</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Преди да преведете въз основа на тази Библия, проверете нейния лиценз: не всяка Библия може да се адаптира или превежда. Лиценза на Библията ще намерите на ebible.org или на crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Проверих го</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Отказ</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Копират се книгите…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Първо дайте име на превода.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Превод с име „{0}“ вече съществува.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Показване на суровия файл</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Превод…</value></data>
 </root>

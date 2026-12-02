@@ -390,4 +390,65 @@
   <data name="Version" xml:space="preserve">
     <value>संस्करण {0}</value>
   </data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>कमिट करें</value></data>
+  <data name="GitSync" xml:space="preserve"><value>सिंक करें</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>अंतर</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>कमिट संदेश</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git चल रहा है…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git पूरा हुआ।</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git विफल रहा (एग्ज़िट कोड {0})।</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX फ़ाइल</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX चलाएँ...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub बनाएँ...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub नहीं बनाया जा सका (पहले bibmark चलाएँ): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX विफल रहा: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark चलाएँ…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark चल रहा है…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark पूरा हुआ। आउटपुट {0} में है</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark विफल रहा: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>शीर्षक</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>रेगुलर एक्सप्रेशन</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>अक्षर-भेद मिलाएँ</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>बदलें</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>इससे बदलें</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>सभी बदलें</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} बदले गए।</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>मूल पाठ के शब्द (उनके नंबर लेने के लिए क्लिक करें):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>स्ट्रॉन्ग नंबर</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>लागू करें</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>पाठ संपादित करें</value></data>
+  <data name="Translate" xml:space="preserve"><value>अनुवाद करें</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>नया अनुवाद</value></data>
+  <data name="TrName" xml:space="preserve"><value>नाम</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>अंग्रेज़ी नाम</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>भाषा</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>भाषा (अंग्रेज़ी)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>भाषा कोड</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>देश कोड</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>देश</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>वर्सिफ़िकेशन</value></data>
+  <data name="TrSave" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="TrCover" xml:space="preserve"><value>आवरण चित्र…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>क्या सच में हटाएँ?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>अनुवाद हटा दिया गया।</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>आवरण चित्र सेट किया गया।</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>यह फ़ाइल दिखाया जा सकने वाला चित्र नहीं है।</value></data>
+  <data name="TrNew" xml:space="preserve"><value>नया</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>स्रोत बाइबिल</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>इससे बनाएँ</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>स्ट्रॉन्ग नंबर हटाएँ</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>सहेजा गया।</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>अनुवाद बनाया गया।</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>पहले लाइसेंस जाँचें</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>इस बाइबिल के आधार पर अनुवाद करने से पहले उसका लाइसेंस जाँचें: हर बाइबिल को रूपांतरित या अनूदित नहीं किया जा सकता। बाइबिल का लाइसेंस आपको ebible.org या crosswire.org पर मिलेगा।</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>मैंने जाँच लिया है</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>पुस्तकें कॉपी हो रही हैं…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>पहले अनुवाद को एक नाम दें।</value></data>
+  <data name="TrExists" xml:space="preserve"><value>"{0}" नाम का अनुवाद पहले से मौजूद है।</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>रॉ फ़ाइल दिखाएँ</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>अनुवाद करें…</value></data>
 </root>

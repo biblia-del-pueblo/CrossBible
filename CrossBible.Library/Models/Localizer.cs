@@ -51,7 +51,12 @@ public static class Localizer
     public static void Apply(string? language)
     {
         try { Culture = string.IsNullOrWhiteSpace(language) || language == "System" ? CultureInfo.CurrentUICulture : CultureInfo.GetCultureInfo(language); }
-        catch (CultureNotFoundException) { Culture = CultureInfo.CurrentUICulture; }
+        catch (CultureNotFoundException)
+        {
+            // a language that the system does not know (Tok Pisin, Hiri Motu): its texts are still found by the name
+            try { Culture = CultureInfo.GetCultureInfo(language!, predefinedOnly: false); }
+            catch (CultureNotFoundException) { Culture = CultureInfo.CurrentUICulture; }
+        }
     }
 
     /// <summary>
