@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -56,6 +57,22 @@ public partial class BibleToolbar : UserControl
     public static readonly StyledProperty<bool> ShowTextProperty =
         AvaloniaProperty.Register<BibleToolbar, bool>(nameof(ShowText), true);
 
+    /// <summary>True while the translations page is shown instead of the text. Set by the "Translate…" menu entry.</summary>
+    public static readonly StyledProperty<bool> ShowTranslationsProperty =
+        AvaloniaProperty.Register<BibleToolbar, bool>(nameof(ShowTranslations));
+
+    /// <summary>True while the raw markdown file of the book is shown instead of the text (the popup of the pen button).</summary>
+    public static readonly StyledProperty<bool> ShowRawFileProperty =
+        AvaloniaProperty.Register<BibleToolbar, bool>(nameof(ShowRawFile));
+
+    public bool ShowRawFile { get => GetValue(ShowRawFileProperty); set => SetValue(ShowRawFileProperty, value); }
+
+    /// <summary>The book that the raw file view shows: the same book of the first Bible translation (an editable text) of what is read, set when "Show raw file" is chosen.</summary>
+    public static readonly StyledProperty<BookText.Book?> RawBookProperty =
+        AvaloniaProperty.Register<BibleToolbar, BookText.Book?>(nameof(RawBook));
+
+    public BookText.Book? RawBook { get => GetValue(RawBookProperty); set => SetValue(RawBookProperty, value); }
+    public bool ShowTranslations { get => GetValue(ShowTranslationsProperty); set => SetValue(ShowTranslationsProperty, value); }
     public bool ShowOnlineBibles { get => GetValue(ShowOnlineBiblesProperty); set => SetValue(ShowOnlineBiblesProperty, value); }
     public bool ShowSettings { get => GetValue(ShowSettingsProperty); set => SetValue(ShowSettingsProperty, value); }
     public bool ShowText { get => GetValue(ShowTextProperty); private set => SetValue(ShowTextProperty, value); }
@@ -92,12 +109,22 @@ public partial class BibleToolbar : UserControl
         // The online Bibles and the settings replace the text, one at a time.
         ShowOnlineBiblesProperty.Changed.AddClassHandler<BibleToolbar>((bar, e) =>
         {
-            if (e.NewValue is true) bar.ShowSettings = false;
+            if (e.NewValue is true) { bar.ShowSettings = false; bar.ShowTranslations = false; bar.ShowRawFile = false; }
             bar.ShowWhatIsThere();
         });
         ShowSettingsProperty.Changed.AddClassHandler<BibleToolbar>((bar, e) =>
         {
-            if (e.NewValue is true) bar.ShowOnlineBibles = false;
+            if (e.NewValue is true) { bar.ShowOnlineBibles = false; bar.ShowTranslations = false; bar.ShowRawFile = false; }
+            bar.ShowWhatIsThere();
+        });
+        ShowTranslationsProperty.Changed.AddClassHandler<BibleToolbar>((bar, e) =>
+        {
+            if (e.NewValue is true) { bar.ShowOnlineBibles = false; bar.ShowSettings = false; bar.ShowRawFile = false; }
+            bar.ShowWhatIsThere();
+        });
+        ShowRawFileProperty.Changed.AddClassHandler<BibleToolbar>((bar, e) =>
+        {
+            if (e.NewValue is true) { bar.ShowOnlineBibles = false; bar.ShowSettings = false; bar.ShowTranslations = false; }
             bar.ShowWhatIsThere();
         });
         IsWideProperty.Changed.AddClassHandler<BibleToolbar>((bar, e) => bar.UpdateIsWide());
@@ -115,8 +142,10 @@ public partial class BibleToolbar : UserControl
     /// </summary>
     public void ShowWhatIsThere()
     {
-        if (!ShowOnlineBibles && !ShowSettings && OnlineBiblesView.NoneInstalled) { ShowOnlineBibles = true; return; }
-        ShowText = !ShowOnlineBibles && !ShowSettings;
+        if (!ShowOnlineBibles && !ShowSettings && !ShowTranslations && !ShowRawFile && OnlineBiblesView.NoneInstalled) { ShowOnlineBibles = true; return; }
+        ShowText = !ShowOnlineBibles && !ShowSettings && !ShowTranslations && !ShowRawFile;
+        UpdateEditButton();
+        if (!ShowText && Target?.IsEditing == true) Target.IsEditing = false;
         MenuStateChanged?.Invoke(null, EventArgs.Empty);
     }
 
@@ -197,6 +226,7 @@ public partial class BibleToolbar : UserControl
         UpdateStrongsSelected();
         UpdateText();
         UpdateIsWide();
+        UpdateEditButton();
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -253,11 +283,481 @@ public partial class BibleToolbar : UserControl
     }
 
     // The books of another Bible were loaded and shown: the names of the bar follow them (Position is kept as it is).
-    private void OnTargetBookChanged(object? sender, EventArgs e) => UpdateText();
+    private void OnTargetBookChanged(object? sender, EventArgs e) { UpdateText(); UpdateEditButton(); }
 
     private void OnTargetPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.Property == BibleTextBlock.PositionProperty) Position = Target?.Position;
+        if (e.Property == BibleTextBlock.PositionProperty)
+        {
+            Position = Target?.Position;
+            UpdateEditButton();
+        }
+        else if (e.Property == BibleTextBlock.IsEditingProperty) UpdateEditButton();
+    }
+
+    /// <summary>Whether a Bible that is shown (one of the Bibles of a combined text) is editable (<see cref="BookText.IsEditable"/>).</summary>
+    private bool ShownBiblesEditable()
+    {
+        var shown = Position?.Book?.BookText ?? BookText;
+        if (shown is null) return false;
+        return shown.HasEditableText;
+    }
+
+    /// <summary>The pen button is there only while the text is shown and a Bible that is read is editable; it looks selected while the text is edited.</summary>
+    private void UpdateEditButton()
+    {
+        EditButton.IsVisible = ShowText && ShownBiblesEditable();
+        EditButton.Classes.Set("selected", Target?.IsEditing == true);
+        EditButton.IsEnabled = Target is { } t && (t.IsEditing || t.CanEdit);
+        UpdateReplaceRow();
+    }
+
+    /// <summary>
+    /// Replaces in the source file that is shown (see <see cref="ShowRawFile"/>), in the text box and not in the file; set by the view that has it. The verse is
+    /// null to replace in all of them. Returns the number of replacements.
+    /// </summary>
+    public Func<System.Text.RegularExpressions.Regex, string, (int Chapter, int Verse)?, int>? RawReplace { get; set; }
+
+    /// <summary>Takes the caret of the source file that is shown (see <see cref="ShowRawFile"/>) to a verse; set by the view that has it.</summary>
+    public Action<int, int>? RawGoTo { get; set; }
+
+    /// <summary>Whether the source file that is shown has changes that are not saved; set by the view that has it.</summary>
+    public Func<bool>? RawHasChanges { get; set; }
+
+    /// <summary>
+    /// The verse chooser while the source file is shown: the file of the chosen book is shown (the book of the editable Bible, as "Show raw file" picks it) and its text scrolls to
+    /// the chapter or verse. Returns false when it is not the source that should change (no editable Bible has the book, or changes that are not saved would be lost by another book):
+    /// the chooser then does what it does for the text.
+    /// </summary>
+    private bool GoToRaw(BookText.VersePosition place)
+    {
+        if (RawGoTo is null || RawBook is not { } shown) return false;
+        if (place.Book.Index != shown.Index)
+        {
+            var texts = place.Book.BookText?.Sources is { Count: > 0 } sources ? sources.ToList() : new List<BookText?> { place.Book.BookText }.OfType<BookText>().ToList();
+            var book = texts.Where(t => t.IsEditable).Select(t => t.Books.FirstOrDefault(b => b.Index == place.Book.Index)).FirstOrDefault(b => b is not null);
+            if (book is null || RawHasChanges?.Invoke() == true) return false;
+            RawBook = book; // the view loads the file of the book (it is bound to RawBook)
+        }
+        PushHistory(place);
+        if (Target is not null) Target.Position = place; // the indicator and the text behind follow
+        RawGoTo(place.Chapter, place.Verse);
+        return true;
+    }
+
+    /// <summary>Replacing is offered in the search only while a Bible is edited, or its source file is shown (which is edited too).</summary>
+    private void UpdateReplaceRow()
+    {
+        bool editing = (ShowRawFile || Target?.IsEditing == true) && ShownBiblesEditable();
+        ReplaceToggle.IsVisible = RegexBox.IsVisible = editing; // the options are for edit mode only
+        MatchCaseBox.IsVisible = editing && RegexBox.IsChecked == true; // and "Match case" only goes with a regular expression
+        if (RegexBox.IsChecked != true && MatchCaseBox.IsChecked == true) MatchCaseBox.IsChecked = false;
+        if (!editing) RegexBox.IsChecked = MatchCaseBox.IsChecked = ReplaceToggle.IsChecked = false; // a normal search is never a regular expression
+        ReplaceRow.IsVisible = editing && ReplaceToggle.IsChecked == true;
+        foreach (var entry in SearchResults.Children.OfType<Grid>()) // the buttons to replace in a verse: only with the replace row
+            foreach (var button in entry.Children.OfType<Button>().Where(b => b.Tag as string == VerseReplaceTag)) button.IsVisible = ReplaceRow.IsVisible;
+    }
+
+    private const string VerseReplaceTag = "verse-replace";
+
+    /// <summary>Replaces the matches of the search box in one verse that the search found (see <see cref="BibleTextBlock.ReplaceAllAsync"/>), and searches again.</summary>
+    private async Task ReplaceInVerseAsync(SearchHit hit, string phrase)
+    {
+        if (ShowRawFile)
+        {
+            try
+            {
+                var raw = ReplaceBox.Text ?? "";
+                if (RegexBox.IsChecked != true) raw = raw.Replace("$", "$$");
+                var at = hit.Result.Position;
+                // only the source that is shown can be changed here; the search lists the verses of the files as they were saved
+                int done = RawBook is { } shownRaw && shownRaw.Index == at.Book.Index ? RawReplace?.Invoke(SearchPattern(phrase), raw, (at.Chapter, at.Verse)) ?? 0 : 0;
+                SearchStatus.IsVisible = true;
+                SearchStatus.Text = Localizer.Format("SearchReplaced", done);
+            }
+            catch (Exception ex)
+            {
+                SearchStatus.IsVisible = true;
+                SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+            }
+            return;
+        }
+        if (Target is not { IsEditing: true } target) return;
+        try
+        {
+            var replacement = ReplaceBox.Text ?? "";
+            if (RegexBox.IsChecked != true) replacement = replacement.Replace("$", "$$"); // as typed: $ is not a group there
+            var position = hit.Result.Position;
+            int count = await target.ReplaceAllAsync(SearchPattern(phrase), replacement, hit.Bible, position.Book.Index, position.Chapter, position.Verse);
+            if (count > 0) await SearchAsync(false);
+            SearchStatus.IsVisible = true;
+            SearchStatus.Text = Localizer.Format("SearchReplaced", count);
+        }
+        catch (Exception ex)
+        {
+            SearchStatus.IsVisible = true;
+            SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+        }
+    }
+
+    private void OnReplaceToggled(object? sender, RoutedEventArgs e)
+    {
+        UpdateReplaceRow();
+    }
+
+    private DateTime _editMenuOpenedAt = DateTime.MinValue;
+
+    /// <summary>A right click or a long tap on the pen button opens its menu (the entry "Show raw file").</summary>
+    private void OnEditContextRequested(object? sender, ContextRequestedEventArgs e)
+    {
+        e.Handled = true;
+        if (Position?.Book is null) return;
+        EditPopup.PlacementTarget = EditButton;
+        var translation = ShownTranslation();
+        RunBibmarkButton.IsVisible = translation is not null && PandocInPath(); // bibmark needs pandoc, which is found in the PATH
+        CreateEPubButton.IsVisible = translation is not null && PandocInPath(); // pandoc makes the EPUB from the files of bibmark
+        RunXeTeXButton.IsVisible = translation?.LaTeXFilePath is not null && XeTeXCommand() is not null; // XeTeX runs on the LaTeX file of the translation
+        GitButton.IsVisible = translation is not null && GitRunner.IsInstalled(); // git is found in the PATH
+        EditPopup.IsOpen = true;
+        _editMenuOpenedAt = DateTime.UtcNow;
+    }
+
+    /// <summary>Whether the program pandoc is in one of the folders of the PATH (where Windows also looks, the PATH of the machine and of the user).</summary>
+    private static bool PandocInPath()
+    {
+        if (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() || OperatingSystem.IsBrowser()) return false;
+        try
+        {
+            var exe = OperatingSystem.IsWindows() ? "pandoc.exe" : "pandoc";
+            var paths = new List<string?> { Environment.GetEnvironmentVariable("PATH") };
+            if (OperatingSystem.IsWindows())
+            {
+                paths.Add(Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.Machine));
+                paths.Add(Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.User));
+            }
+            return paths.Where(p => !string.IsNullOrEmpty(p)).SelectMany(p => p!.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+                .Select(p => p.Trim().Trim('"')).Where(p => p.Length > 0)
+                .Any(p => { try { return File.Exists(Path.Combine(p, exe)); } catch (Exception) { return false; } });
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>The Bible translation that is read (in an interlinear text the first one) whose folder exists; null when there is none.</summary>
+    private BookTranslation? ShownTranslation()
+    {
+        var shown = Position?.Book?.BookText;
+        if (shown is null) return null;
+        var texts = shown.Sources is { Count: > 0 } sources ? sources.ToList() : new List<BookText> { shown };
+        return texts.OfType<BookTranslation>().FirstOrDefault(t => Directory.Exists(t.ConfigPath));
+    }
+
+    /// <summary>The folder of the Bible translation that is read (see <see cref="ShownTranslation"/>); null when there is none.</summary>
+    private string? TranslationFolder() => ShownTranslation()?.ConfigPath;
+
+    /// <summary>
+    /// The program that runs XeTeX when it is in the PATH: <c>xelatex</c> (XeTeX with the LaTeX format, which the LaTeX files of Bible Markdown are for), else <c>xetex</c>; null when
+    /// neither is there.
+    /// </summary>
+    private static string? XeTeXCommand()
+    {
+        if (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() || OperatingSystem.IsBrowser()) return null;
+        try
+        {
+            foreach (var command in new[] { "xelatex", "xetex" })
+                if (global::CrossBible.Shell.Standard.Find(command) is not null) return command;
+        }
+        catch (Exception)
+        {
+            // a PATH that cannot be read: as if XeTeX were not there
+        }
+        return null;
+    }
+
+    /// <summary>Passes the log of bibmark on to its own logger (the file <c>out\bibmark.log</c>) and to a function that shows the lines.</summary>
+    private sealed class TeeLogger(BibleMarkdown.ISimpleLogger inner, Action<string> show) : BibleMarkdown.ISimpleLogger
+    {
+        private static readonly Regex Progress = new(@"^\.$|^[0-9.]+\s?%$", RegexOptions.Compiled); // the dots and percentages of a long job are not lines
+
+        public void Log(string message)
+        {
+            inner.Log(message);
+            if (!string.IsNullOrWhiteSpace(message) && !Progress.IsMatch(message)) show(message);
+        }
+
+        public void LogFile(string file) => LogFile(file, "Created");
+
+        public void LogFile(string file, string label)
+        {
+            inner.LogFile(file, label);
+            show($"{label} {file}");
+        }
+    }
+
+    /// <summary>
+    /// "Run bibmark…": what was edited is written, then the folder of the translation is transformed (<see cref="BibleMarkdown.Transform.TransformAsync"/>: the outputs and the log in
+    /// its <c>out</c> folder). A popup shows the lines of the log as they come, and how it ended.
+    /// </summary>
+    private async void OnRunBibmarkClick(object? sender, RoutedEventArgs e)
+    {
+        if (TranslationFolder() is not { } folder) return;
+        EditPopup.IsOpen = false;
+        OpenOutputPopup(Localizer.Get("BibmarkRunning"));
+        RunBibmarkButton.IsEnabled = false;
+        void Show(string line) => AppendOutput(line);
+        try
+        {
+            if (Target is not null) await Target.SaveEditsAsync();
+            await Task.Run(async () =>
+            {
+                var transform = new BibleMarkdown.Transform(folder);
+                transform.Logger = new TeeLogger(transform.Logger, Show);
+                await transform.TransformAsync();
+            });
+            if (ShownTranslation() is { } made && !LaTeXProject.HasLaTeXFile(made))
+                foreach (var line in LaTeXProject.Create(made)) AppendOutput(line); // preamble.tex, bible.tex, Bible11ptB5.tex: what XeTeX runs on
+            BibmarkTitle.Text = Localizer.Format("BibmarkDone", Path.Combine(folder, "out"));
+        }
+        catch (Exception ex)
+        {
+            BibmarkOutput.Text += ex + Environment.NewLine;
+            BibmarkTitle.Text = Localizer.Format("BibmarkFailed", ex.Message);
+        }
+        finally
+        {
+            RunBibmarkButton.IsEnabled = true;
+        }
+    }
+
+    /// <summary>Opens the popup for the output of a program (bibmark, XeTeX) under the edit button, empty, with the title.</summary>
+    private void OpenOutputPopup(string title)
+    {
+        BibmarkOutput.Text = "";
+        BibmarkTitle.Text = title;
+        BibmarkPopup.PlacementTarget = EditButton;
+        BibmarkPopup.IsOpen = true;
+    }
+
+    /// <summary>Adds a line to the popup of the output (from any thread).</summary>
+    private void AppendOutput(string line) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+    {
+        BibmarkOutput.Text += line + Environment.NewLine;
+        BibmarkOutput.CaretIndex = BibmarkOutput.Text.Length; // the last line is the one that is shown
+    });
+
+    /// <summary>
+    /// "Create EPub...": what was edited is written, then pandoc runs on the files that bibmark wrote for the EPUB (see <see cref="EPubProject"/>: a table of contents is made, the
+    /// style and fonts are put next to it) and writes the EPUB to the <c>out/epub</c> folder of the translation. Like XeTeX it runs in a console window of its own.
+    /// </summary>
+    private async void OnCreateEPubClick(object? sender, RoutedEventArgs e)
+    {
+        if (ShownTranslation() is not { } translation) return;
+        EditPopup.IsOpen = false;
+        try
+        {
+            if (Target is not null) await Target.SaveEditsAsync();
+            var (folder, args, epub) = await Task.Run(() => EPubProject.Prepare(translation));
+            var shell = new global::CrossBible.StandardShell
+            {
+                WorkingDirectory = folder,
+                RedirectOutput = false,
+                CreateNoWindow = false,
+                WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
+            };
+            var run = shell.ExecAsync(OperatingSystem.IsWindows() ? $"cmd /c \"pandoc {args} & pause\"" : $"pandoc {args}");
+            if (run.NotFound) throw new FileNotFoundException("pandoc");
+        }
+        catch (Exception ex)
+        {
+            OpenOutputPopup(Localizer.Format("EPubFailed", ex.Message));
+        }
+    }
+
+    /// <summary>
+    /// "Run XeTeX": what was edited is written, then XeTeX runs on the LaTeX file of the translation (<see cref="BookTranslation.LaTeXFile"/>), in the folder of that file, by a
+    /// <see cref="global::CrossBible.Shell"/>, in a console window of its own (on Windows the window stays open behind it until a key is pressed, to read what it says). Nothing
+    /// is shown here: the popup is only for what keeps it from starting (no file, no program).
+    /// </summary>
+    private async void OnRunXeTeXClick(object? sender, RoutedEventArgs e)
+    {
+        if (ShownTranslation()?.LaTeXFilePath is not { } file || XeTeXCommand() is not { } command) return;
+        EditPopup.IsOpen = false;
+        try
+        {
+            if (Target is not null) await Target.SaveEditsAsync();
+            if (!File.Exists(file) && ShownTranslation() is { } translation)
+            {
+                LaTeXProject.Create(translation); // it is not there: the files are made from what bibmark wrote (and LaTeXFile is the new document)
+                file = translation.LaTeXFilePath ?? file;
+            }
+            if (!File.Exists(file)) throw new FileNotFoundException(file);
+            await Task.Run(FontInstaller.EnsureInstalled); // the fonts of the assets (Cardo, Frank Ruehl CLM...) must be in the OS before XeTeX looks for them
+            var shell = new global::CrossBible.StandardShell
+            {
+                WorkingDirectory = Path.GetDirectoryName(file),
+                RedirectOutput = false,   // the program writes to its own console, not to this program
+                CreateNoWindow = false,   // and that console is a window of its own
+                WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
+            };
+            var args = $"{command} -interaction=nonstopmode -halt-on-error \"{Path.GetFileName(file)}\"";
+            // The pdf that XeTeX makes (next to the LaTeX file) goes to out\pdf of the translation, once XeTeX succeeded.
+            var pdf = Path.ChangeExtension(file, ".pdf");
+            var pdfFolder = Path.Combine(ShownTranslation()?.ConfigPath ?? Path.GetDirectoryName(file)!, "out", "pdf");
+            var moved = Path.Combine(pdfFolder, Path.GetFileName(pdf));
+            Directory.CreateDirectory(pdfFolder);
+            var started = DateTime.Now;
+            // cmd keeps the window open (pause) once XeTeX has ended; the quotes around all of it are the ones cmd takes off (/c with more than two quotes).
+            var run = shell.ExecAsync(OperatingSystem.IsWindows()
+                ? $"cmd /c \"{args} && move /Y \"{Path.GetFileName(pdf)}\" \"{moved}\" & pause\"" // the move is part of the command, so this program does not wait for the key; a failed run moves nothing
+                : args);
+            if (run.NotFound) throw new FileNotFoundException(command);
+            if (!OperatingSystem.IsWindows())
+            {
+                await run;
+                if (File.Exists(pdf) && File.GetLastWriteTime(pdf) >= started) File.Move(pdf, moved, true); // a failed run wrote no new pdf: nothing is moved
+            }
+        }
+        catch (Exception ex)
+        {
+            OpenOutputPopup(Localizer.Format("XeTeXFailed", ex.Message)); // it did not start: there is no output, only the reason
+        }
+    }
+
+    private void OnBibmarkCloseClick(object? sender, RoutedEventArgs e) => BibmarkPopup.IsOpen = false;
+
+    // ---- git ----------------------------------------------------------------------------------------------
+
+    /// <summary>"Git…" in the menu of the edit button: the popup for a commit and a sync of the folder of the translation.</summary>
+    private void OnGitClick(object? sender, RoutedEventArgs e)
+    {
+        EditPopup.IsOpen = false;
+        if (TranslationFolder() is not { } folder) return;
+        ClearGitOutput(scrollToEnd: true);
+        GitTitle.Text = $"git: {folder}";
+        GitPopup.PlacementTarget = EditButton;
+        GitPopup.IsOpen = true;
+        GitMessageBox.Focus();
+    }
+
+    private void OnGitCloseClick(object? sender, RoutedEventArgs e) => GitPopup.IsOpen = false;
+
+    // The lines of git come in bursts (a diff is thousands of them): they are collected and put in the text together, not one by one.
+    private readonly List<string> _gitBuffer = new();
+    private bool _gitFlushPending;
+    private GitOutputFormatter.Section _gitSection;  // where in a diff the lines are (for the colours)
+    private bool _gitScrollToEnd = true;              // a job shows its last line; a diff is read from its top
+
+    private void AppendGit(string line)
+    {
+        lock (_gitBuffer)
+        {
+            _gitBuffer.Add(line);
+            if (_gitFlushPending) return;
+            _gitFlushPending = true;
+        }
+        Avalonia.Threading.Dispatcher.UIThread.Post(FlushGit, Avalonia.Threading.DispatcherPriority.Background);
+    }
+
+    private void FlushGit()
+    {
+        string[] lines;
+        lock (_gitBuffer)
+        {
+            lines = _gitBuffer.ToArray();
+            _gitBuffer.Clear();
+            _gitFlushPending = false;
+        }
+        if (lines.Length == 0) return;
+        var inlines = GitOutput.Inlines ??= new Avalonia.Controls.Documents.InlineCollection();
+        foreach (var line in lines) _gitSection = GitOutputFormatter.AddLine(inlines, line, _gitSection);
+        if (_gitScrollToEnd) GitScroll.ScrollToEnd();
+    }
+
+    /// <summary>Empties the text of the git popup (and what waited to be put in it).</summary>
+    private void ClearGitOutput(bool scrollToEnd)
+    {
+        lock (_gitBuffer) _gitBuffer.Clear();
+        GitOutput.Inlines?.Clear();
+        _gitSection = GitOutputFormatter.Section.Plain;
+        _gitScrollToEnd = scrollToEnd;
+        GitScroll.ScrollToHome();
+    }
+
+    private void OnGitMessageKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        OnGitCommitClick(sender, e);
+    }
+
+    /// <summary>Runs a git job on the folder of the translation: the buttons wait, what git writes is shown, the title says how it ended.</summary>
+    private async Task<bool> RunGitAsync(Func<string, Task<int>> job)
+    {
+        if (TranslationFolder() is not { } folder) return false;
+        GitCommitButton.IsEnabled = GitSyncButton.IsEnabled = GitDiffButton.IsEnabled = false;
+        GitTitle.Text = Localizer.Get("GitRunning");
+        try
+        {
+            if (Target is not null) await Target.SaveEditsAsync(); // what was edited is in the files before git looks at them
+            int code = await job(folder);
+            GitTitle.Text = code == 0 ? Localizer.Get("GitDone") : Localizer.Format("GitFailed", code);
+            return code == 0;
+        }
+        catch (Exception ex)
+        {
+            AppendGit(ex.Message);
+            GitTitle.Text = Localizer.Format("GitFailed", ex.Message);
+            return false;
+        }
+        finally
+        {
+            GitCommitButton.IsEnabled = GitSyncButton.IsEnabled = GitDiffButton.IsEnabled = true;
+        }
+    }
+
+    private async void OnGitCommitClick(object? sender, RoutedEventArgs e)
+    {
+        var message = GitMessageBox.Text ?? "";
+        _gitScrollToEnd = true;
+        if (await RunGitAsync(folder => GitRunner.CommitAsync(folder, message, AppendGit))) GitMessageBox.Text = ""; // committed: the next commit has a message of its own
+    }
+
+    /// <summary>"Diff": what has changed since the last commit, in the box (the output of an earlier job is replaced).</summary>
+    private async void OnGitDiffClick(object? sender, RoutedEventArgs e)
+    {
+        ClearGitOutput(scrollToEnd: false); // a diff is read from its top
+        await RunGitAsync(folder => GitRunner.DiffAsync(folder, AppendGit));
+    }
+
+    private async void OnGitSyncClick(object? sender, RoutedEventArgs e)
+    {
+        _gitScrollToEnd = true;
+        await RunGitAsync(folder => GitRunner.SyncAsync(folder, AppendGit));
+    }
+
+    private void OnShowRawFileClick(object? sender, RoutedEventArgs e)
+    {
+        EditPopup.IsOpen = false;
+        if (Position?.Book is not { } shownBook) return;
+        // Only a Bible translation (an editable text) has a raw file to show; in an interlinear text it is the first one.
+        var shown = shownBook.BookText;
+        var texts = shown?.Sources is { Count: > 0 } sources ? sources.ToList() : new List<BookText?> { shown }.OfType<BookText>().ToList();
+        var book = texts.Where(t => t.IsEditable).Select(t => t.Books.FirstOrDefault(b => b.Index == shownBook.Index)).FirstOrDefault(b => b is not null);
+        if (book is null) return;
+        if (Target?.IsEditing == true) Target.IsEditing = false; // the edits are saved first
+        RawBook = book;
+        ShowRawFile = true;
+    }
+
+    private void OnEditClick(object? sender, RoutedEventArgs e)
+    {
+        // The release of the long tap that opened the menu is no click on the button.
+        if ((DateTime.UtcNow - _editMenuOpenedAt).TotalMilliseconds < 800) return;
+        if (Target is null) return;
+        Target.IsEditing = !Target.IsEditing;
+        UpdateEditButton();
     }
 
     private void OnPositionClick(object? sender, RoutedEventArgs e)
@@ -294,6 +794,11 @@ public partial class BibleToolbar : UserControl
                 ShowOnlineBibles = !ShowOnlineBibles;
                 return Task.CompletedTask;
             });
+        AddMenuEntry(ShowTranslations ? null : "language.svg", ShowTranslations ? Localizer.Get("MenuBackToReading") : Localizer.Get("MenuTranslate"), () =>
+        {
+            ShowTranslations = !ShowTranslations;
+            return Task.CompletedTask;
+        }); 
         AddMenuEntry(ShowSettings ? null : "gear.svg", ShowSettings ? Localizer.Get("MenuBackToReading") : Localizer.Get("MenuSettings"), () =>
         {
             ShowSettings = !ShowSettings;
@@ -380,6 +885,8 @@ public partial class BibleToolbar : UserControl
         _historyIndex = _history.IndexOf(entry);
         ShowOnlineBibles = false;
         ShowSettings = false;
+        ShowTranslations = false;
+        ShowRawFile = false;
         Target.Position = new BookText.VersePosition { Book = book, Chapter = entry.Chapter, Verse = entry.Verse };
         UpdateHistoryButtons();
         SaveHistory();
@@ -492,7 +999,7 @@ public partial class BibleToolbar : UserControl
     private void OnTextSwipePressed(object? sender, PointerPressedEventArgs e)
     {
         OnSwipePressed(sender, e);
-        if (e.Pointer.Type == PointerType.Mouse || Target?.IsSingleColumn != true) _swipeTracked = false;
+        if (e.Pointer.Type == PointerType.Mouse || Target?.IsSingleColumn != true || Target.IsEditing) _swipeTracked = false;
     }
 
     /// <summary>A swipe is mostly horizontal and long enough; <paramref name="dx"/> is how far the pointer went from the press.</summary>
@@ -588,11 +1095,7 @@ public partial class BibleToolbar : UserControl
     }
 
     /// <summary>The installed Bibles in the order of the list. Strong's dictionaries are not read like a Bible: they are switched on and off in the Strongs list.</summary>
-    private static List<BookText> InstalledBibles() =>
-        (Settings.Current.Books ?? new List<BookText>()).Where(b => !string.IsNullOrEmpty(b.EnglishName) && b is not IStrongDictionary)
-            .OrderBy(b => b is InstallableBook ibook ? ibook.LanguageCode : "")
-            .ThenBy(b => b.Name ?? b.EnglishName ?? "")
-            .ToList();
+    private static List<BookText> InstalledBibles() => Settings.Current.BooksAndTranslations.ToList();
 
     /// <summary>Fills the list of Bibles: buttons, or check boxes while <see cref="MultipleBibles"/>.</summary>
     private void FillBibles()
@@ -636,6 +1139,8 @@ public partial class BibleToolbar : UserControl
                 BiblesPopup.IsOpen = false;
                 ShowOnlineBibles = false;
                 ShowSettings = false;
+                ShowTranslations = false;
+                ShowRawFile = false;
                 if (BookText != chosen) BookText = chosen;
             };
             BiblesItems.Children.Add(button);
@@ -669,6 +1174,8 @@ public partial class BibleToolbar : UserControl
         var token = _applyingSelection = new object();
         ShowOnlineBibles = false;
         ShowSettings = false;
+        ShowTranslations = false;
+        ShowRawFile = false;
         try
         {
             BookText target = selection[0];
@@ -877,7 +1384,70 @@ public partial class BibleToolbar : UserControl
         SearchPopup.IsOpen = true;
     }
 
-    private void OnSearchPopupOpened(object? sender, EventArgs e) => SearchBox.Focus();
+    private void OnSearchPopupOpened(object? sender, EventArgs e)
+    {
+        UpdateReplaceRow();
+        SearchBox.Focus();
+    }
+
+    /// <summary>"Regular expression" or "Match case" was switched: the search is made again.</summary>
+    private void OnSearchOptionChanged(object? sender, RoutedEventArgs e)
+    {
+        UpdateReplaceRow(); // "Match case" shows with "Regular expression"
+        if (!string.IsNullOrWhiteSpace(SearchBox.Text)) _ = SearchAsync(false);
+    }
+
+    /// <summary>The pattern of the search box: a regular expression, or the typed text as it is. Case is ignored unless "Match case" is on. A pattern that takes more than two seconds fails.</summary>
+    private System.Text.RegularExpressions.Regex SearchPattern(string phrase)
+    {
+        var options = RegexOptions.CultureInvariant | RegexOptions.Multiline;
+        if (MatchCaseBox.IsChecked != true) options |= RegexOptions.IgnoreCase;
+        return new System.Text.RegularExpressions.Regex(RegexBox.IsChecked == true ? phrase : System.Text.RegularExpressions.Regex.Escape(phrase), options, TimeSpan.FromSeconds(2));
+    }
+
+    private void OnReplaceKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        OnReplaceAllClick(sender, e);
+    }
+
+    /// <summary>Replaces the matches of the search box in the verses of the Bible that is edited (see <see cref="BibleTextBlock.ReplaceAllAsync"/>).</summary>
+    private async void OnReplaceAllClick(object? sender, RoutedEventArgs e)
+    {
+        var phrase = (SearchBox.Text ?? "").Trim();
+        if (phrase.Length == 0) return;
+        SearchStatus.IsVisible = true;
+        if (ShowRawFile)
+        {
+            try
+            {
+                var raw = ReplaceBox.Text ?? "";
+                if (RegexBox.IsChecked != true) raw = raw.Replace("$", "$$");
+                SearchStatus.Text = Localizer.Format("SearchReplaced", RawReplace?.Invoke(SearchPattern(phrase), raw, null) ?? 0); // in the source that is shown; save it to keep it
+            }
+            catch (Exception ex)
+            {
+                SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+            }
+            return;
+        }
+        if (Target is not { IsEditing: true } target) return;
+        try
+        {
+            var replacement = ReplaceBox.Text ?? "";
+            if (RegexBox.IsChecked != true) replacement = replacement.Replace("$", "$$"); // as typed: $ is not a group there
+            SearchStatus.Text = Localizer.Get("Searching");
+            int count = await target.ReplaceAllAsync(SearchPattern(phrase), replacement);
+            SearchStatus.Text = Localizer.Format("SearchReplaced", count);
+            if (count > 0) await SearchAsync(false);
+            else SearchStatus.Text = Localizer.Format("SearchReplaced", 0);
+        }
+        catch (Exception ex)
+        {
+            SearchStatus.Text = Localizer.Format("SearchFailed", ex.Message);
+        }
+    }
 
     private void OnSearchPopupClosed(object? sender, EventArgs e) => _searchClosedAt = DateTime.UtcNow;
 
@@ -970,8 +1540,10 @@ public partial class BibleToolbar : UserControl
         try
         {
             var lastWord = typed.Length > 0 && !char.IsWhiteSpace(typed[^1]) ? LastWordRx.Match(typed).Value : "";
-            var wordsTasks = searchables.Select(s => showWords && lastWord.Length > 0 ? s.WordsContaining(lastWord) : Task.FromResult(new List<(string Word, int Count)>())).ToList();
-            var found = await Task.WhenAll(searchables.Select(s => s.Search(phrase)));
+            bool regex = RegexBox.IsChecked == true;
+            var pattern = regex ? SearchPattern(phrase) : null; // an invalid one fails here, with the reason in the status
+            var wordsTasks = searchables.Select(s => !regex && showWords && lastWord.Length > 0 ? s.WordsContaining(lastWord) : Task.FromResult(new List<(string Word, int Count)>())).ToList();
+            var found = await Task.WhenAll(searchables.Select(s => pattern is null ? s.Search(phrase) : s.SearchRegex(pattern)));
             // The best match first, whichever Bible it is in; on equal scores the Bibles in the order they were chosen, then the order of the Bible.
             var order = texts.Select((text, i) => (text, i)).ToDictionary(x => x.text, x => x.i);
             results = found.SelectMany((list, bible) => list.Select(result => new SearchHit(texts[bible], result)))
@@ -1013,16 +1585,27 @@ public partial class BibleToolbar : UserControl
                     verse,
                 },
             };
-            var button = new Button { Content = content };
+            var button = new Button { Content = content, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
             button.Classes.Add("entry");
             button.Click += (_, _) => GoToSearchResult(found);
-            SearchResults.Children.Add(button);
+            var entry = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 4 };
+            entry.Children.Add(button);
+            if (source.IsEditable)
+            {
+                // Replace in this verse only; shown only while the replace row is open (not in a normal search).
+                var replace = new Button { Tag = VerseReplaceTag, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center, Padding = new Thickness(8, 6), IsVisible = ReplaceRow.IsVisible, Content = new ThemedSvg { Path = "/Assets/replace.svg", Size = 16 } };
+                ToolTip.SetTip(replace, Localizer.Get("SearchReplace"));
+                Grid.SetColumn(replace, 1);
+                replace.Click += async (_, _) => await ReplaceInVerseAsync(found, phrase);
+                entry.Children.Add(replace);
+            }
+            SearchResults.Children.Add(entry);
         }
     }
 
     /// <summary>The Bible that is read is a plain Bible; the installed one of the same folder does the search.</summary>
     private static InstallableBook SearchableFor(BookText text) =>
-        (Settings.Current.Books ?? new List<BookText>()).OfType<InstallableBook>()
+        (Settings.Current.BooksAndTranslations ?? new List<BookText>()).OfType<InstallableBook>()
             .FirstOrDefault(b => b.EnglishName == text.EnglishName || b.EnglishName == text.Name)
         ?? new InstallableBook { EnglishName = text.EnglishName ?? text.Name, Name = text.Name };
 
@@ -1043,6 +1626,8 @@ public partial class BibleToolbar : UserControl
         SearchPopup.IsOpen = false;
         ShowOnlineBibles = false;
         ShowSettings = false;
+        ShowTranslations = false;
+        ShowRawFile = false;
 
         int chapter = result.Position.Chapter, verse = result.Position.Verse;
         var shown = Position?.Book?.BookText ?? BookText;
@@ -1198,8 +1783,11 @@ public partial class BibleToolbar : UserControl
     /// </summary>
     public void GoTo(BookText.VersePosition place)
     {
+        if (ShowRawFile && GoToRaw(place)) return; // the source stays shown: the chooser takes its caret to the verse
         ShowOnlineBibles = false; // a place is read in the text, not in the online list
         ShowSettings = false;
+        ShowTranslations = false;
+        ShowRawFile = false;
         if (Target is null) return;
         PushHistory(place);
         Target.Position = place;

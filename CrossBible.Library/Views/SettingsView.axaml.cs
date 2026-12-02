@@ -274,7 +274,7 @@ public partial class SettingsView : UserControl
             NoPersecutionBox.IsChecked = settings.InMyCountryThereIsNoPersecution == true; // unanswered (null) shows as not checked
             UpdateSample();
             PathText.Text = settings.ConfigPath;
-            int count = settings.Books?.Count ?? 0;
+            int count = settings.BooksAndTranslations?.Count ?? 0;
             BiblesText.Text = count == 1 ? Localizer.Get("OneBibleInstalled") : Localizer.Format("BiblesInstalled", count);
         }
         finally { _loading = false; }

@@ -304,9 +304,31 @@ jobs:
           if-no-files-found: error
           retention-days: 1 # only to hand the packages to the release job; the cleanup job deletes them (the day is for when that cannot)
 
+  # The fonts of the app (CrossBible.Library/Assets) in one zip, without a version in its name: the fonts do not change with the version.
+  fonts:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip the fonts
+        run: |
+          mkdir -p publish
+          zip -j publish/crossbible-fonts.zip CrossBible.Library/Assets/*.ttf CrossBible.Library/Assets/*.otf CrossBible.Library/Assets/*.ttc 2>/dev/null || true
+          if [ ! -f publish/crossbible-fonts.zip ]; then
+            echo "::error::No fonts were found in CrossBible.Library/Assets."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-fonts
+          path: publish/crossbible-fonts.zip
+          if-no-files-found: error
+          retention-days: 1 # only to hand the file to the release job; the cleanup job deletes it (the day is for when that cannot)
+
   release:
     runs-on: ubuntu-22.04
-    needs: [version, windows, msix, macos, linux, alpine, android]
+    needs: [version, windows, msix, macos, linux, alpine, android, fonts]
     permissions:
       contents: write # the release and its files
     steps:
@@ -337,6 +359,7 @@ jobs:
           pattern="(^|[-_])${VERSION//./\\.}([-_.]|$)"
           wrong=()
           for f in "${files[@]}"; do
+            if [ "${f##*/}" = "crossbible-fonts.zip" ]; then continue; fi # the fonts have no version
             if ! [[ "${f##*/}" =~ $pattern ]]; then wrong+=("${f##*/}"); fi
           done
           if [ ${#wrong[@]} -gt 0 ]; then
@@ -361,7 +384,7 @@ jobs:
   # so they are deleted whatever the result was, a cancelled run too (always() is true when the run is cancelled; !cancelled() would be the one that is not). A failed run is run again from the start, which builds them again.
   cleanup:
     runs-on: ubuntu-22.04
-    needs: [version, windows, msix, macos, linux, alpine, android, release]
+    needs: [version, windows, msix, macos, linux, alpine, android, fonts, release]
     if: ${{ always() }}
     permissions:
       actions: write # to delete the artifacts of this run

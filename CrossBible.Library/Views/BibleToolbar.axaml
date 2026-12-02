@@ -67,7 +67,7 @@
             <DynamicResource ResourceKey="ToolbarBackgroundBrush" />
         </Border.Background>
         <Grid>
-            <Grid x:Name="ToolbarGrid" ColumnDefinitions ="Auto,Auto,Auto,*,Auto,Auto,Auto" ColumnSpacing="0">
+            <Grid x:Name="ToolbarGrid" ColumnDefinitions ="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="0">
                 <Button x:Name="MenuButton"
                         Grid.Column="0"
                         HorizontalAlignment="Left"
@@ -166,7 +166,99 @@
                     <!-- Two Greek or Hebrew letters, after the testament of the position (see UpdateText). -->
                     <TextBlock x:Name="StrongsLetters" FontSize="{loc:Size 20}" VerticalAlignment="Center" />
                 </Button>
+                <!-- Edit mode: the markdown of the book that is read is edited in place; a second click saves it. -->
+                <Button x:Name="EditButton"
+                        Grid.Column="7"
+                        Classes="strongs"
+                        VerticalAlignment="Center"
+                        Padding="2,4"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        ToolTip.Tip="{loc:Loc EditMarkdown}"
+                        Click="OnEditClick"
+                        ContextRequested="OnEditContextRequested">
+                    <loc:ThemedSvg Path="/Assets/pen.svg" Size="20" />
+                </Button>
             </Grid>
+
+            <!-- The menu of the pen button (right click, long tap). -->
+            <Popup x:Name="EditPopup"
+                   Placement="BottomEdgeAlignedRight"
+                   IsLightDismissEnabled="True">
+                <Border MinWidth="200"
+                        Padding="4"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                    <StackPanel>
+                        <Button Classes="entry" Content="{loc:Loc ShowRawFile}" Click="OnShowRawFileClick" />
+                        <!-- Only when pandoc can be found in the PATH. -->
+                        <Button x:Name="RunBibmarkButton" Classes="entry" Content="{loc:Loc RunBibmark}" IsVisible="False" Click="OnRunBibmarkClick" />
+                        <!-- Only when the translation has a LaTeXFile and XeTeX can be found in the PATH. -->
+                        <Button x:Name="RunXeTeXButton" Classes="entry" Content="{loc:Loc RunXeTeX}" IsVisible="False" Click="OnRunXeTeXClick" />
+                        <!-- Only when pandoc can be found in the PATH. -->
+                        <Button x:Name="CreateEPubButton" Classes="entry" Content="{loc:Loc CreateEPub}" IsVisible="False" Click="OnCreateEPubClick" />
+                        <!-- Only when git can be found in the PATH. -->
+                        <Button x:Name="GitButton" Classes="entry" Content="{loc:Loc GitMenu}" IsVisible="False" Click="OnGitClick" />
+                    </StackPanel>
+                </Border>
+            </Popup>
+
+            <!-- The output of "Run bibmark…": the lines of its log as they come, and how it ended. -->
+            <Popup x:Name="BibmarkPopup"
+                   Placement="BottomEdgeAlignedRight"
+                   IsLightDismissEnabled="False">
+                <Border MinWidth="360" MaxWidth="680" Padding="8"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock x:Name="BibmarkTitle" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Padding="6,4" Background="Transparent" BorderThickness="0" ToolTip.Tip="{loc:Loc Close}" Click="OnBibmarkCloseClick">
+                                <loc:ThemedSvg Path="/Assets/close.svg" Size="14" />
+                            </Button>
+                        </Grid>
+                        <TextBox x:Name="BibmarkOutput" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                                 Height="320" MinWidth="560" FontFamily="Consolas, Menlo, monospace" FontSize="{loc:Size 12}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </Border>
+            </Popup>
+
+            <!-- git for the translation: a commit (with its message) and a sync, and what git writes. -->
+            <Popup x:Name="GitPopup"
+                   Placement="BottomEdgeAlignedRight"
+                   IsLightDismissEnabled="False">
+                <Border MinWidth="360" MaxWidth="680" Padding="8"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock x:Name="GitTitle" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Padding="6,4" Background="Transparent" BorderThickness="0" ToolTip.Tip="{loc:Loc Close}" Click="OnGitCloseClick">
+                                <loc:ThemedSvg Path="/Assets/close.svg" Size="14" />
+                            </Button>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                            <TextBox x:Name="GitMessageBox" PlaceholderText="{loc:Loc GitMessage}" AcceptsReturn="False" KeyDown="OnGitMessageKeyDown" />
+                            <Button Grid.Column="1" x:Name="GitDiffButton" Content="{loc:Loc GitDiff}" Click="OnGitDiffClick" />
+                            <Button Grid.Column="2" x:Name="GitCommitButton" Content="{loc:Loc GitCommit}" Click="OnGitCommitClick" />
+                            <Button Grid.Column="3" x:Name="GitSyncButton" Content="{loc:Loc GitSync}" Click="OnGitSyncClick" />
+                        </Grid>
+                        <!-- What git writes, coloured line by line (see GitOutputFormatter); it can be selected and copied. -->
+                        <Border BorderThickness="1" CornerRadius="4" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                            <ScrollViewer x:Name="GitScroll" Height="260" MinWidth="560" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <SelectableTextBlock x:Name="GitOutput" FontFamily="Consolas, Menlo, monospace" FontSize="{loc:Size 12}" TextWrapping="NoWrap" Margin="8,6" />
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Popup>
 
             <!-- The menu: opened by the menu button, its entries are added in code. -->
             <Popup x:Name="MenuPopup"
@@ -233,10 +325,22 @@
                         Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
                         BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
                     <StackPanel Spacing="6">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                            <TextBox x:Name="SearchBox" PlaceholderText="{loc:Loc SearchBible}" KeyDown="OnSearchKeyDown" TextChanged="OnSearchTextChanged" />
-                            <Button Grid.Column="1" Click="OnSearchGoClick" ToolTip.Tip="{loc:Loc Search}">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6">
+                            <!-- Only while a Bible is edited: shows the row to replace what is found. -->
+                            <ToggleButton x:Name="ReplaceToggle" Padding="8,6" IsVisible="False" ToolTip.Tip="{loc:Loc SearchReplace}" IsCheckedChanged="OnReplaceToggled">
+                                <loc:ThemedSvg Path="/Assets/replace.svg" Size="16" />
+                            </ToggleButton>
+                            <TextBox Grid.Column="1" x:Name="SearchBox" PlaceholderText="{loc:Loc SearchBible}" KeyDown="OnSearchKeyDown" TextChanged="OnSearchTextChanged" />
+                            <ToggleButton Grid.Column="2" x:Name="RegexBox" IsVisible="False" Content=".*" Padding="8,6" ToolTip.Tip="{loc:Loc SearchRegex}" IsCheckedChanged="OnSearchOptionChanged" />
+                            <ToggleButton Grid.Column="3" x:Name="MatchCaseBox" IsVisible="False" Content="Aa" Padding="8,6" ToolTip.Tip="{loc:Loc SearchMatchCase}" IsCheckedChanged="OnSearchOptionChanged" />
+                            <Button Grid.Column="4" Click="OnSearchGoClick" ToolTip.Tip="{loc:Loc Search}">
                                 <loc:ThemedSvg Path="/Assets/magnifying-glass.svg" Size="16" />
+                            </Button>
+                        </Grid>
+                        <Grid x:Name="ReplaceRow" ColumnDefinitions="*,Auto" ColumnSpacing="6" IsVisible="False">
+                            <TextBox x:Name="ReplaceBox" PlaceholderText="{loc:Loc SearchReplaceWith}" KeyDown="OnReplaceKeyDown" />
+                            <Button Grid.Column="1" Click="OnReplaceAllClick" ToolTip.Tip="{loc:Loc SearchReplaceAll}">
+                                <loc:ThemedSvg Path="/Assets/replace-all.svg" Size="16" />
                             </Button>
                         </Grid>
                         <TextBlock x:Name="SearchStatus" Opacity="0.7" FontSize="{loc:Size 12}" IsVisible="False" />
