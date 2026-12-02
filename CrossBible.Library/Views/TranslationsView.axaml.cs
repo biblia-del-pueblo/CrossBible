@@ -285,7 +285,7 @@ public partial class TranslationsView : UserControl
         try
         {
             var path = new BookTranslation { FolderName = folder }.ConfigPath;
-            if (Directory.Exists(path)) Directory.Delete(path, true);
+            if (Directory.Exists(path)) DeleteFolder(path);
             Reload(null);
             SetStatus(Localizer.Get("TrDeleted"));
         }
@@ -294,6 +294,29 @@ public partial class TranslationsView : UserControl
             _deleteArmed = false;
             DeleteButton.Content = Localizer.Get("TrDelete");
             SetStatus(ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Deletes a folder with all in it. A folder in OneDrive (or one that a virus scanner or the search index has just looked into) can refuse it for a moment, and a read only
+    /// file or folder always: the attributes are cleared first, and a refusal is tried again a few times.
+    /// </summary>
+    private static void DeleteFolder(string path)
+    {
+        for (int attempt = 1; ; attempt++)
+        {
+            try
+            {
+                foreach (var entry in new DirectoryInfo(path).EnumerateFileSystemInfos("*", SearchOption.AllDirectories))
+                    if ((entry.Attributes & FileAttributes.ReadOnly) != 0) entry.Attributes &= ~FileAttributes.ReadOnly;
+                Directory.Delete(path, true);
+                return;
+            }
+            catch (Exception ex) when (attempt < 5 && ex is IOException or UnauthorizedAccessException)
+            {
+                System.Threading.Thread.Sleep(300 * attempt);
+            }
+            if (!Directory.Exists(path)) return;
         }
     }
 

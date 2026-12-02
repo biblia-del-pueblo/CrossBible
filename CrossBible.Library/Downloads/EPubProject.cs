@@ -66,9 +66,11 @@ public static class EPubProject
         var fonts = new List<string>();
         foreach (var font in new[] { "BibleRoman", "BibleRomanBold", "BibleRomanItalic" })
         {
-            var path = Path.Combine(out_, "fonts", font + ".ttf");
+            // in the temporary folder, not in the translation: a font file in its folder (which may be in OneDrive) is one more thing that can keep the folder from being deleted
+            var path = Path.Combine(Path.GetTempPath(), "CrossBible", "epub-fonts", font + ".ttf");
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllBytes(path, AssetBytes(font + ".ttf"));
+            var bytes = AssetBytes(font + ".ttf");
+            if (!File.Exists(path) || new FileInfo(path).Length != bytes.Length) File.WriteAllBytes(path, bytes);
             fonts.Add(path);
         }
 
