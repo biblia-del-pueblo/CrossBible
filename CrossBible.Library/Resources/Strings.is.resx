@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Allt</value></data>
+  <data name="Search" xml:space="preserve"><value>Leita</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Samstilla</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Mismunur</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit-skilaboð</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git er í gangi…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git er búið.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git mistókst (skilakóði {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-skrá</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>Keyra XeLaTeX...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Búa til EPub...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Ekki var hægt að búa til EPub (keyrðu bibmark fyrst): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX mistókst: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>Keyra bibmark…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark er í gangi…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark er búið. Úttakið er í {0}</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark mistókst: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Titill</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Reglulegt segðarmynstur</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Gera greinarmun á há- og lágstöfum</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Skipta út</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Skipta út fyrir</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Skipta öllu út</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} skipt út.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Orð úr frumtextanum (smelltu til að taka númer þeirra):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strong-númer</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Virkja</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Fjarlægja</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Breyta texta</value></data>
+  <data name="Close" xml:space="preserve"><value>Loka</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Hætta við</value></data>
+  <data name="Settings" xml:space="preserve"><value>Stillingar</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Uppsettar biblíur</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strong-orðabækur</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Leita í Biblíunni…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Bækur</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Línu fyrir línu</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Engar biblíur uppsettar enn</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Engar Strong-orðabækur uppsettar enn</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Opnaðu biblíu fyrst.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Leita… (fyrsta leitin í biblíu býr til vísi, sem tekur smástund)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Leit mistókst: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Engin vers fundust.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} vers, besta samsvörun fyrst</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Um Cross Bible…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Setja upp biblíur…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Aftur í lestur</value></data>
+  <data name="Translate" xml:space="preserve"><value>Þýða</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Ný þýðing</value></data>
+  <data name="TrName" xml:space="preserve"><value>Heiti</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Enskt heiti</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Tungumál</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Tungumál (á ensku)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Tungumálskóði</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Landskóði</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Land</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versaskipting</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Vista</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Forsíðumynd…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Eyða</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Eyða í alvöru?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Þýðingu eytt.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Forsíðumynd valin.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Þessi skrá er ekki mynd sem hægt er að sýna.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Ný</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Upprunabiblía</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Búa til úr</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Fjarlægja Strong-númerin</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Vistað.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Þýðing búin til.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Athugaðu leyfið fyrst</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Áður en þú þýðir út frá þessari biblíu skaltu athuga leyfi hennar: ekki má aðlaga eða þýða allar biblíur. Leyfi biblíunnar má finna á ebible.org eða crosswire.org.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Ég hef athugað það</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Hætta við</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Afrita bækurnar…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Gefðu þýðingunni nafn fyrst.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Þýðing sem heitir „{0}“ er þegar til.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Sýna hráa skrá</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Þýða…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Stillingar…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Uppsett</value></data>
+  <data name="Install" xml:space="preserve"><value>Setja upp</value></data>
+  <data name="Delete" xml:space="preserve"><value>Eyða</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Eyða?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Uppsettar biblíur ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Setja upp úr skrá ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Tungumál…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Öll tungumál</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Sía eftir gerð</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Sýni: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Leita að heiti…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Endurhlaða</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Heiti biblíunnar</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Setja upp biblíu úr skrá</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Biblíusöfn</value></data>
+  <data name="Installing" xml:space="preserve"><value>Set upp {0}…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Ekki var hægt að flytja inn neinar bækur úr skránni.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} uppsett</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Uppsetning úr skrá mistókst: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Sláðu inn heiti.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Biblía með þessu heiti er þegar uppsett.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Hleð biblíum frá ebible.org, crosswire.org og Biblia Libre…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Ekki var hægt að hlaða listann: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Til að sjá biblíur á netinu skaltu haka við „{0}“ í stillingunum.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} af {1} einingum</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Eyðing mistókst: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Uppsetning mistókst: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Biblía</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Skýring</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Orðabók</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Bók</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Kort</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Viðbót</value></data>
+  <data name="Theme" xml:space="preserve"><value>Þema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Kerfi</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Ljóst</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dökkt</value></data>
+  <data name="Language" xml:space="preserve"><value>Tungumál:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Tungumálinu er breytt þegar forritið er ræst aftur.</value></data>
+  <data name="Font" xml:space="preserve"><value>Letur:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Grískt letur:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Hebreskt letur:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Setja upp letur ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Leturstærð:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Sýna orð Jesú með rauðu</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Sýna versanúmer með grænu</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Í mínu landi eru engar ofsóknir</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Og Jesús fór um alla Galíleu, kenndi í samkundum þeirra.</value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Fylgið mér, og ég mun gera yður að mannaveiðurum.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Geymsla:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Setja upp letur</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Letur eða zip með letri</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Ekkert nothæft letur fannst í {0}</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Uppsett: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Ekkert nothæft letur í {0}</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Ekki var hægt að setja upp letrið: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>1 biblía uppsett</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>{0} biblíur uppsettar</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>Engin færsla fyrir {0}. Kveiktu á Strong-orðabók með Strongs-hnappnum.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Stærð viðmóts:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Textalitur</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Endurstilla á kerfisstærð</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Til baka</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Áfram</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Engin saga enn</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Orðskipting í enda línu</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Eru kristnir menn ofsóttir í þínu landi? Biblíur á netinu eru aðeins sýndar þar sem engar ofsóknir eru, svo að stjórnvöld geti ekki fylgst með því að þú heimsækir kristna vefsíðu.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Já, það eru ofsóknir</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Nei, það eru engar ofsóknir</value></data>
+  <data name="Version" xml:space="preserve"><value>Útgáfa {0}</value></data>
+</root>

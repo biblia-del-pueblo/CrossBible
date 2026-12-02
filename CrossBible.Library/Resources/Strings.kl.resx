@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name=".\" xml:space="preserve"><value>Tamarmik</value></data>
+  <data name="Search" xml:space="preserve"><value>Ujaasineq</value></data>
+  <data name="GitMenu" xml:space="preserve"><value>Git…</value></data>
+  <data name="GitCommit" xml:space="preserve"><value>Commit</value></data>
+  <data name="GitSync" xml:space="preserve"><value>Synkroniseruk</value></data>
+  <data name="GitDiff" xml:space="preserve"><value>Assigiinngissutit</value></data>
+  <data name="GitMessage" xml:space="preserve"><value>Commit-imi oqaasertaq</value></data>
+  <data name="GitRunning" xml:space="preserve"><value>git ingerlavoq…</value></data>
+  <data name="GitDone" xml:space="preserve"><value>git naammassivoq.</value></data>
+  <data name="GitFailed" xml:space="preserve"><value>git ajorpoq (kode {0}).</value></data>
+  <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fili</value></data>
+  <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ingerlatiguk...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPub pilersiguk...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPub pilersinneqarsinnaanngilaq (bibmark siullemik ingerlatiguk): {0}</value></data>
+  <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ajorpoq: {0}</value></data>
+  <data name="RunBibmark" xml:space="preserve"><value>bibmark ingerlatiguk…</value></data>
+  <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ingerlavoq…</value></data>
+  <data name="BibmarkDone" xml:space="preserve"><value>bibmark naammassivoq. Inerniliussat {0}-imiipput</value></data>
+  <data name="BibmarkFailed" xml:space="preserve"><value>bibmark ajorpoq: {0}</value></data>
+  <data name="NewTitle" xml:space="preserve"><value>Taaguut</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regulær udtryk</value></data>
+  <data name="SearchMatchCase" xml:space="preserve"><value>Naqinnerit assigiinngitsut</value></data>
+  <data name="SearchReplace" xml:space="preserve"><value>Taarsiguk</value></data>
+  <data name="SearchReplaceWith" xml:space="preserve"><value>Taarsiguk una:</value></data>
+  <data name="SearchReplaceAll" xml:space="preserve"><value>Tamaasa taarsiguk</value></data>
+  <data name="SearchReplaced" xml:space="preserve"><value>{0} taarsigaq.</value></data>
+  <data name="StrongsOriginalWords" xml:space="preserve"><value>Allaaserisap tunngavianit oqaaseqatigiit (tooruk normui tigusiumallugit):</value></data>
+  <data name="StrongsNumbers" xml:space="preserve"><value>Strongip normui</value></data>
+  <data name="StrongsApply" xml:space="preserve"><value>Atoruk</value></data>
+  <data name="StrongsRemove" xml:space="preserve"><value>Peeruk</value></data>
+  <data name="EditMarkdown" xml:space="preserve"><value>Allaaserisaq aaqqiguk</value></data>
+  <data name="Close" xml:space="preserve"><value>Matuguk</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Atorunnaarsiguk</value></data>
+  <data name="Settings" xml:space="preserve"><value>Indstillingit</value></data>
+  <data name="InstalledBibles" xml:space="preserve"><value>Biibilit installeriigaasut</value></data>
+  <data name="StrongsDictionaries" xml:space="preserve"><value>Strongip oqaasilerinera</value></data>
+  <data name="SearchBible" xml:space="preserve"><value>Biibilimi ujaasineq…</value></data>
+  <data name="BackToBooks" xml:space="preserve"><value>‹  Atuagaatit</value></data>
+  <data name="Interlinear" xml:space="preserve"><value>Interlineær</value></data>
+  <data name="NoBiblesInstalled" xml:space="preserve"><value>Biibilit installerneqarsimanngillat suli</value></data>
+  <data name="NoStrongsInstalled" xml:space="preserve"><value>Strongip oqaasilerinera installerneqarsimanngilaq suli</value></data>
+  <data name="OpenBibleFirst" xml:space="preserve"><value>Biibili siullermik ammaruk.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Ujaasivoq… (Biibilimi siullermik ujaasinermi indeksi pilersinneqartarpoq, tamannalu piffissaqartitsisarpoq)</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Ujaasineq ajorpoq: {0}</value></data>
+  <data name="NoVersesFound" xml:space="preserve"><value>Vers nassaarineqanngilaq.</value></data>
+  <data name="VersesFound" xml:space="preserve"><value>{0} vers, assingusut pitsaanerit siullertut</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Cross Bible pillugu…</value></data>
+  <data name="MenuInstallBibles" xml:space="preserve"><value>Biibilit installeruk…</value></data>
+  <data name="MenuBackToReading" xml:space="preserve"><value>Atuinermut uterit</value></data>
+  <data name="Translate" xml:space="preserve"><value>Nutserguk</value></data>
+  <data name="TrNewTranslation" xml:space="preserve"><value>Nutaaq nutsernerit</value></data>
+  <data name="TrName" xml:space="preserve"><value>Atia</value></data>
+  <data name="TrEnglishName" xml:space="preserve"><value>Tuluttut atia</value></data>
+  <data name="TrLanguage" xml:space="preserve"><value>Oqaatsit</value></data>
+  <data name="TrLanguageEnglishName" xml:space="preserve"><value>Oqaatsit (tuluttut)</value></data>
+  <data name="TrLanguageCode" xml:space="preserve"><value>Oqaatsit kodiat</value></data>
+  <data name="TrCountryCode" xml:space="preserve"><value>Nunap kodia</value></data>
+  <data name="TrCountryName" xml:space="preserve"><value>Nuna</value></data>
+  <data name="TrVersification" xml:space="preserve"><value>Versinngortitsineq</value></data>
+  <data name="TrSave" xml:space="preserve"><value>Toqqoruk</value></data>
+  <data name="TrCover" xml:space="preserve"><value>Qaratsamut assit…</value></data>
+  <data name="TrDelete" xml:space="preserve"><value>Peeruk</value></data>
+  <data name="TrConfirmDelete" xml:space="preserve"><value>Peerumaarpiuk?</value></data>
+  <data name="TrDeleted" xml:space="preserve"><value>Nutsernerit peerneqarpoq.</value></data>
+  <data name="TrCoverSet" xml:space="preserve"><value>Qaratsamut assit toqqarneqarpoq.</value></data>
+  <data name="TrNotImage" xml:space="preserve"><value>Fili taanna assiusinnaanngilaq.</value></data>
+  <data name="TrNew" xml:space="preserve"><value>Nutaaq</value></data>
+  <data name="TrSourceBible" xml:space="preserve"><value>Biibili tunngaviusoq</value></data>
+  <data name="TrCreateFrom" xml:space="preserve"><value>Pilersiguk una atorlugu</value></data>
+  <data name="TrStripStrongs" xml:space="preserve"><value>Strongip normui peeruk</value></data>
+  <data name="TrSaved" xml:space="preserve"><value>Toqqorneqarpoq.</value></data>
+  <data name="TrCreated" xml:space="preserve"><value>Nutsernerit pilersinneqarpoq.</value></data>
+  <data name="TrLicenseTitle" xml:space="preserve"><value>Licensi siullermik misissuguk</value></data>
+  <data name="TrLicenseText" xml:space="preserve"><value>Biibili una tunngavigalugu nutsernerup siornagut licensia misissuguk: Biibilit tamarmik naleqqussarneqarsinnaanngillat imaluunniit nutserneqarsinnaanngillat. Biibilip licensia ebible.org-imi imaluunniit crosswire.org-imi nassaarineqarsinnaavoq.</value></data>
+  <data name="TrLicenseContinue" xml:space="preserve"><value>Misissorpara</value></data>
+  <data name="TrLicenseCancel" xml:space="preserve"><value>Atorunnaarsiguk</value></data>
+  <data name="TrCopying" xml:space="preserve"><value>Atuagaatit kopiaarineqarput…</value></data>
+  <data name="TrNameRequired" xml:space="preserve"><value>Nutsernerup siullermik atia taaguk.</value></data>
+  <data name="TrExists" xml:space="preserve"><value>Nutsernerit „{0}“ atilik pigineqareersoq.</value></data>
+  <data name="ShowRawFile" xml:space="preserve"><value>Fili pilersaarutaannaq takutiguk</value></data>
+  <data name="MenuTranslate" xml:space="preserve"><value>Nutserguk…</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Indstillingit…</value></data>
+  <data name="Installed" xml:space="preserve"><value>Installerneqarpoq</value></data>
+  <data name="Install" xml:space="preserve"><value>Installeruk</value></data>
+  <data name="Delete" xml:space="preserve"><value>Peeruk</value></data>
+  <data name="DeleteQuestion" xml:space="preserve"><value>Peerneqassaa?</value></data>
+  <data name="InstalledBiblesCount" xml:space="preserve"><value>Biibilit installeriigaasut ({0})</value></data>
+  <data name="InstallFromFile" xml:space="preserve"><value>Filimit installeruk ...</value></data>
+  <data name="LanguagePlaceholder" xml:space="preserve"><value>Oqaatsit…</value></data>
+  <data name="AllLanguages" xml:space="preserve"><value>Oqaatsit tamarmik</value></data>
+  <data name="FilterByKind" xml:space="preserve"><value>Suussusaannik filteruk</value></data>
+  <data name="ShowingKind" xml:space="preserve"><value>Takutinneqarpoq: {0}</value></data>
+  <data name="SearchNamePlaceholder" xml:space="preserve"><value>Atiliorluni ujaasiguk…</value></data>
+  <data name="Reload" xml:space="preserve"><value>Nutaamik ilanngutiguk</value></data>
+  <data name="NameOfBible" xml:space="preserve"><value>Biibilip atia</value></data>
+  <data name="InstallBibleFromFileTitle" xml:space="preserve"><value>Biibili filimit installeruk</value></data>
+  <data name="BibleArchives" xml:space="preserve"><value>Biibilinik arkivit</value></data>
+  <data name="Installing" xml:space="preserve"><value>{0} installerneqarpoq…</value></data>
+  <data name="NoBooksImported" xml:space="preserve"><value>Filimit atuagaatit importerneqarsinnaanngillat.</value></data>
+  <data name="NameInstalled" xml:space="preserve"><value>{0} installerneqarpoq</value></data>
+  <data name="InstallFromFileFailed" xml:space="preserve"><value>Filimit installerineq ajorpoq: {0}</value></data>
+  <data name="EnterName" xml:space="preserve"><value>Ateq allaguk.</value></data>
+  <data name="NameExists" xml:space="preserve"><value>Biibili ateqartoq una installerneqareerpoq.</value></data>
+  <data name="LoadingModules" xml:space="preserve"><value>Biibilit ebible.org-imit, crosswire.org-imit Biblia Libre-millu ilanngunneqarput…</value></data>
+  <data name="CouldNotLoadList" xml:space="preserve"><value>Allattorsimaffik ilanngunneqarsinnaanngilaq: {0}</value></data>
+  <data name="PersecutionHint" xml:space="preserve"><value>Biibilit internetimiittut takuniarlugit indstillingini „{0}“ toqqaruk.</value></data>
+  <data name="ModulesCount" xml:space="preserve"><value>{0} / {1} modulit</value></data>
+  <data name="DeleteFailed" xml:space="preserve"><value>Peerineq ajorpoq: {0}</value></data>
+  <data name="InstallFailed" xml:space="preserve"><value>Installerineq ajorpoq: {0}</value></data>
+  <data name="Class_Bible" xml:space="preserve"><value>Biibili</value></data>
+  <data name="Class_Comment" xml:space="preserve"><value>Oqaaseqaat</value></data>
+  <data name="Class_Dictionary" xml:space="preserve"><value>Oqaasilerineq</value></data>
+  <data name="Class_Book" xml:space="preserve"><value>Atuagaq</value></data>
+  <data name="Class_Map" xml:space="preserve"><value>Nunap assingi</value></data>
+  <data name="Class_AddOn" xml:space="preserve"><value>Ilassutit</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema:</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Systemi</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Qaamasoq</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Taamaassoq</value></data>
+  <data name="Language" xml:space="preserve"><value>Oqaatsit:</value></data>
+  <data name="RestartForLanguage" xml:space="preserve"><value>Oqaatsit programmi nutaamik aallartinnerani allanngortinneqassapput.</value></data>
+  <data name="Font" xml:space="preserve"><value>Allaaserineq:</value></data>
+  <data name="GreekFont" xml:space="preserve"><value>Kriikkit allaaserineri:</value></data>
+  <data name="HebrewFont" xml:space="preserve"><value>Hebraerit allaaserineri:</value></data>
+  <data name="InstallFont" xml:space="preserve"><value>Font installeruk ...</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Fontip annertussusia:</value></data>
+  <data name="ShowJesusRed" xml:space="preserve"><value>Jesusip oqaasii aappaluttumik takutiguk</value></data>
+  <data name="ShowVersesGreen" xml:space="preserve"><value>Versit normui tungujortumik takutiguk</value></data>
+  <data name="NoPersecution" xml:space="preserve"><value>Nunannni kristumiunik tigooraasoqanngilaq</value></data>
+  <data name="SampleText1" xml:space="preserve"><value>Jesusilu Galilæa tamakkerlugu ingerlavoq, katersuuffiini ilinniartitsilluni. </value></data>
+  <data name="SampleText2" xml:space="preserve"><value>Maliinnga, inuillu aalisartuutittussavassi.</value></data>
+  <data name="Storage" xml:space="preserve"><value>Toqqorsivik:</value></data>
+  <data name="InstallFonts" xml:space="preserve"><value>Fontit installeruk</value></data>
+  <data name="FontFiles" xml:space="preserve"><value>Fontit imaluunniit fontinik zip</value></data>
+  <data name="NoUsableFont" xml:space="preserve"><value>Font atorsinnaasoq {0}-mi nassaarineqanngilaq</value></data>
+  <data name="FontsInstalled" xml:space="preserve"><value>Installerneqarpoq: {0}</value></data>
+  <data name="NoUsableFontIn" xml:space="preserve"><value>. Font atorsinnaasoq {0}-mi nassaarineqanngilaq</value></data>
+  <data name="CouldNotInstallFont" xml:space="preserve"><value>Font installerneqarsinnaanngilaq: {0}</value></data>
+  <data name="OneBibleInstalled" xml:space="preserve"><value>Biibili 1 installerneqarpoq</value></data>
+  <data name="BiblesInstalled" xml:space="preserve"><value>Biibilit {0} installerneqarput</value></data>
+  <data name="NoStrongsEntry" xml:space="preserve"><value>{0}-mut allattaat naqitsinngilaq. Strongip oqaasilerinera Strongs-ip tikkuaataanik aallarteruk.</value></data>
+  <data name="UiSize" xml:space="preserve"><value>Interfacep annertussusia:</value></data>
+  <data name="TextColor" xml:space="preserve"><value>Allaaserisap kulooria</value></data>
+  <data name="UiSizeReset" xml:space="preserve"><value>Systemip annertussusianut uteqqiguk</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Utimut</value></data>
+  <data name="HistoryForward" xml:space="preserve"><value>Siumut</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Historia suli peqanngilaq</value></data>
+  <data name="Hyphenation" xml:space="preserve"><value>Sanneq naqqani oqaasit avissaartiguk</value></data>
+  <data name="PersecutionQuestion" xml:space="preserve"><value>Nunavissini kristumiut tigooraaffigineqartarpat? Biibilit internetimiittut tigooraasoqanngitsoq kisimi takutinneqartarput, naalakkersuisut kristumiut internetsiaannut ornigussinnaanerit malinnaaffigisinnaanngippassuk.</value></data>
+  <data name="PersecutionYes" xml:space="preserve"><value>Aap, tigooraasarpoq</value></data>
+  <data name="PersecutionNo" xml:space="preserve"><value>Naamik, tigooraasoqanngilaq</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0}</value></data>
+</root>

@@ -29,7 +29,7 @@ public static class Hyphenation
     /// </summary>
     public static readonly string[] Languages = { "de", "en", "es", "fr", "pt", "ru", "tr", "el", "it", "nl", "pl", "da", "sv", "nb", "fi",
         "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "th", "hy", "id", "mn", "ne", "sr-cyrl", "sh-latn", "sr",
-        "ka", "sq", "tk", "mk", "sl", "ms", "am", "ti", "be", "uk", "lt", "et", "lv" };
+        "ka", "sq", "tk", "mk", "sl", "ms", "am", "ti", "be", "uk", "lt", "et", "lv", "is" };
 
     /// <summary>
     /// The Indian languages, and Thai. Their words have combining vowel signs, which are not letters for NHyphenator, so they are

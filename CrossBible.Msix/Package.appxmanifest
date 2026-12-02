@@ -98,6 +98,8 @@
     <Resource Language="lt" />
     <Resource Language="et" />
     <Resource Language="lv" />
+    <Resource Language="is" />
+    <Resource Language="kl" />
   </Resources>
 
   <Applications>

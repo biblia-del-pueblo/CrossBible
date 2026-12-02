@@ -95,6 +95,8 @@
                         <ComboBoxItem Content="Lietuvių" Tag="lt" />
                         <ComboBoxItem Content="Eesti" Tag="et" />
                         <ComboBoxItem Content="Latviešu" Tag="lv" />
+                        <ComboBoxItem Content="Íslenska" Tag="is" />
+                        <ComboBoxItem Content="Kalaallisut" Tag="kl" />
                         <ComboBoxItem Content="ਪੰਜਾਬੀ" Tag="pa" />
                         <ComboBoxItem Content="سنڌي" Tag="sd" />
                         <ComboBoxItem Content="தமிழ்" Tag="ta" />
