@@ -53,7 +53,8 @@ public class BookTranslation: InstallableBook
         }
     }
     public override bool IsEditable => true;
-    public static IEnumerable<BookTranslation> Translations => Directory.EnumerateDirectories(RootPath, "*.*", SearchOption.TopDirectoryOnly)
+    // The folder does not exist before the first translation is created (e.g. on a fresh Android install), so there are no translations then.
+    public static IEnumerable<BookTranslation> Translations => !Directory.Exists(RootPath) ? [] : Directory.EnumerateDirectories(RootPath, "*.*", SearchOption.TopDirectoryOnly)
         .Select(dir =>
         {
             var folder = Path.GetFileName(dir);
