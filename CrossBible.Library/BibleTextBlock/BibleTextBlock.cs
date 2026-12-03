@@ -1893,6 +1893,11 @@ public partial class BibleTextBlock : Panel
         {
             e.Handled = true;
         }
+        else if (IsEditing)
+        {
+            // In edit mode a tap on the text puts the caret there and opens the keyboard (a word with Strong's numbers is edited with the menu of a right click, not opened).
+            if (IndexAt(ToContent(position)) is { } index) { PlaceCaretByTap(index); e.Handled = true; }
+        }
         else if (HitStrongs(ToContent(position), out var wordBounds) is { } strong)
         {
             wordBounds = wordBounds.Translate(new Vector(-_offsetX, -_offsetY));
@@ -3643,6 +3648,7 @@ public partial class BibleTextBlock : Panel
         AddHandler(PointerCaptureLostEvent, (s, e) => { if (_touchSelecting && e.Pointer.Type == PointerType.Touch) { _touchSelecting = false; _touchSelectionEnded = Environment.TickCount64; } },
             Avalonia.Interactivity.RoutingStrategies.Tunnel | Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         Tapped += OnTapped;
+        TextInputMethodClientRequested += OnTextInputMethodClientRequested;
         ClipToBounds = true;
         Focusable = true;
         ContextMenu = new ContextMenu

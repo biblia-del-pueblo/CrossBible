@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
+using Avalonia.Input.TextInput;
 using Avalonia.Media;
 using Avalonia.Threading;
 
@@ -1708,6 +1709,66 @@ public partial class BibleTextBlock
             if (column < _firstColumn || column >= _firstColumn + Math.Max(1, _visibleColumns)) ScrollToColumn(column);
         }
         _layer.InvalidateVisual();
+    }
+
+    // ---- The soft keyboard ----------------------------------------------------------------------------
+    // A control gets the on-screen keyboard (and the input methods of the desktop) from the client that it answers TextInputMethodClientRequested with, when it has the focus. The
+    // client only tells where the caret is: what is typed comes as TextInput (OnTextInput), Backspace and Enter as keys (EditKey), as with a hardware keyboard.
+
+    /// <summary>Tells the input method where the caret is; it does not offer the text around it, so the keyboard sends characters and keys.</summary>
+    private sealed class EditInputClient(BibleTextBlock owner) : TextInputMethodClient
+    {
+        public override Visual TextViewVisual => owner;
+        public override bool SupportsPreedit => false;
+        public override bool SupportsSurroundingText => false;
+        public override string SurroundingText => "";
+        public override Rect CursorRectangle => owner.CaretRectangle();
+        public override TextSelection Selection { get => default; set { } }
+        public void CursorMoved() => RaiseCursorRectangleChanged();
+        public void ShowInputPane() => RaiseInputPaneActivationRequested();
+    }
+
+    private EditInputClient? _inputClient;
+    private bool _inputClientRequested; // the input method has the client (asked for when the control got the focus)
+
+    protected override void OnLostFocus(FocusChangedEventArgs e)
+    {
+        base.OnLostFocus(e);
+        _inputClientRequested = false; // the input method let the client go with the focus
+    }
+
+    private void OnTextInputMethodClientRequested(object? sender, TextInputMethodClientRequestedEventArgs e)
+    {
+        // Not before the reader has tapped or typed: switching to edit mode does not open the keyboard by itself.
+        if (!IsEditing || !_caretActive) { _inputClientRequested = false; return; }
+        e.Client = _inputClient ??= new EditInputClient(this);
+        _inputClientRequested = true;
+    }
+
+    /// <summary>The caret in the coordinates of the control (where the keyboard looks for it, to keep it in view); empty when it is not on a line.</summary>
+    private Rect CaretRectangle()
+    {
+        if (CaretPlace(_caret) is not var (index, x)) return default;
+        var pl = _lines[index];
+        return new Rect(pl.Origin.X + x - _offsetX, pl.Origin.Y - _offsetY, 1, pl.Line.Height);
+    }
+
+    /// <summary>A tap on the text in edit mode: the caret is where the finger is, and the keyboard is open.</summary>
+    private void PlaceCaretByTap(int index)
+    {
+        _caretActive = true;
+        SetSelection(index, index);
+        if (_inputClientRequested && IsFocused) _inputClient?.ShowInputPane(); // the keyboard may have been put away: it comes back
+        else
+        {
+            // The input method asks for the client when the control gets the focus: if the control has it already, the focus goes to the next control and comes back.
+            if (IsFocused && TopLevel.GetTopLevel(this)?.FocusManager is { } focusManager
+                && (focusManager.FindNextElement(NavigationDirection.Next) ?? focusManager.FindNextElement(NavigationDirection.Previous)) is { } other && !ReferenceEquals(other, this))
+                focusManager.Focus(other);
+            Focus();
+        }
+        _inputClient?.CursorMoved();
+        EnsureCaretVisible();
     }
 
     private static readonly Pen CaretPen = new(Brushes.DodgerBlue, 1.5);
