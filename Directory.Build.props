@@ -8,7 +8,6 @@
     <!-- BibleMarkdown is a library here, not the bibmark tool (an Exe, its default): a self-contained app such as the
          Android app cannot reference an Exe (NETSDK1150). -->
     <PropertyGroup>
-        <Features>$(Features);runtime-async=on</Features>
         <PackAsTool>false</PackAsTool>
     </PropertyGroup>
 
