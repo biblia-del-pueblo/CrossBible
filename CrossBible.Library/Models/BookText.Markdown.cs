@@ -61,7 +61,7 @@ public partial class BookText
         public void Flush(StringBuilder sb)
         {
             if (_pending.Count == 0) return;
-            while (sb.Length > 0 && sb[^1] == '\n') sb.Length--;
+            while (sb.Length > 0 && sb[^1] is '\n' or '\r' or ' ') sb.Length--;
             sb.Append('\n');
             sb.Append(string.Join(' ', _pending.Select(p =>
             {
