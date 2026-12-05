@@ -40,4 +40,10 @@
     <!-- Also directly: the browser app takes bibmark.dll from its own reference to it (through the library), which would not have the property. -->
     <ProjectReference Include="..\BibleMarkdown\BibleMarkdown\BibleMarkdown.csproj" AdditionalProperties="DisableRuntimeAsync=true" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\favicon.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>
