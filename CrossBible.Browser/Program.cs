@@ -11,6 +11,7 @@ internal sealed partial class Program
         // Before the app starts: the files that were saved in the browser are put back, and ConfigPath points at them.
         try
         {
+            BrowserPlatform.Register();
             System.Console.WriteLine("Main: restoring files (build 3)");
             await BrowserStorage.RestoreAsync();
             System.Console.WriteLine("Main: files restored, starting Avalonia");

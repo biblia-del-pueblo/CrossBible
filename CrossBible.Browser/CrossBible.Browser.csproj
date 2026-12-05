@@ -1,25 +1,43 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
   <PropertyGroup>
-    <TargetFramework>net10.0-browser</TargetFramework>
+    <TargetFramework>net11.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
+    <!-- The Mono interpreter cannot run runtime-async methods (see Directory.Build.targets); passed on to the projects below. -->
+    <DisableRuntimeAsync>true</DisableRuntimeAsync>
+    <!-- Compile the IL to WebAssembly when publishing (needs the wasm-tools workload): the interpreter makes the import of a Bible very slow. -->
+    <RunAOTCompilation>true</RunAOTCompilation>
   </PropertyGroup>
+  <!--
+    Only the assemblies that the import of a Bible spends its time in are compiled; everything else stays interpreted. Compiling all of them
+    (Roslyn, Avalonia, Svg, SkiaSharp...) takes very long, makes the download huge, and crashed the AOT compiler (sgen assertion) on SkiaSharp.
+  -->
+  <PropertyGroup>
+    <CrossBibleAotAssemblies>|System.Private.CoreLib|bibmark|CrossBible.Library|LiteDB|System.Text.RegularExpressions|System.Linq|System.Collections|</CrossBibleAotAssemblies>
+  </PropertyGroup>
+  <Target Name="_CrossBibleSkipAotOfTheRest" AfterTargets="_GetDefaultWasmAssembliesToBundle">
+    <ItemGroup>
+      <WasmAssembliesToBundle Condition="!$(CrossBibleAotAssemblies.Contains('|%(Filename)|'))" AOT_InternalForceToInterpret="true" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
-    <Content Remove="wwwroot\logo.svg" />
-  </ItemGroup>
-  <ItemGroup>
+    <!-- logo.svg is both a resource of the app and a file of the site: index.html shows it on the splash screen before the app has started. -->
     <AvaloniaResource Include="wwwroot\logo.svg" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Browser" />
     <!-- Native WebAssembly builds matching the managed SkiaSharp / HarfBuzzSharp (see Directory.Packages.props). -->
+    <PackageReference Include="SkiaSharp" />
     <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CrossBible.Library\CrossBible.Library.csproj" />
+    <ProjectReference Include="..\CrossBible.Library\CrossBible.Library.csproj" AdditionalProperties="DisableRuntimeAsync=true" />
+    <!-- Also directly: the browser app takes bibmark.dll from its own reference to it (through the library), which would not have the property. -->
+    <ProjectReference Include="..\BibleMarkdown\BibleMarkdown\BibleMarkdown.csproj" AdditionalProperties="DisableRuntimeAsync=true" />
   </ItemGroup>
 </Project>

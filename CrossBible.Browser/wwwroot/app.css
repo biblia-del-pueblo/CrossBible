@@ -18,7 +18,7 @@
     }
 
     .avalonia-splash h2 {
-        color: #1b2a4e;
+        color: #1b4e1b;
     }
 
     .avalonia-splash a {
@@ -28,7 +28,7 @@
 
 @media (prefers-color-scheme: dark) {
     .avalonia-splash {
-        background: #1b2a4e;
+        background: #1b4e1f;
     }
 
     .avalonia-splash h2 {

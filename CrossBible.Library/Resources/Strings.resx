@@ -211,6 +211,9 @@
   <data name="MenuInstallBibles" xml:space="preserve">
     <value>Install Bibles…</value>
   </data>
+  <data name="MenuInstallApp" xml:space="preserve">
+    <value>Install local app…</value>
+  </data>
   <data name="MenuBackToReading" xml:space="preserve">
     <value>Back to reading</value>
   </data>

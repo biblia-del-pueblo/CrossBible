@@ -804,7 +804,75 @@ public partial class BibleToolbar : UserControl
             ShowSettings = !ShowSettings;
             return Task.CompletedTask;
         });
+        // The web version is a convenience: the app of the system is faster (no download of the program, no limits of the browser) and keeps the Bibles on the disk.
+        if (OperatingSystem.IsBrowser())
+            AddMenuEntry("download.svg", Localizer.Get("MenuInstallApp"), InstallLocalAppAsync);
         MenuPopup.IsOpen = true;
+    }
+
+    // ---- The local app (web version only) ---------------------------------------------------------------
+
+    /// <summary>
+    /// Windows: opens the app in the Microsoft Store. macOS, Linux and Android: downloads its package from the latest release on GitHub. The browser does not tell the
+    /// Linux distribution, so there the reader chooses the kind of package; likewise on a Mac when the browser does not tell the processor.
+    /// </summary>
+    private async Task InstallLocalAppAsync()
+    {
+        var target = await LocalApp.DetectAsync();
+        switch (target.Platform)
+        {
+            case LocalApp.Platform.Windows:
+                await OpenUrlAsync(LocalApp.StoreUrl);
+                break;
+
+            case LocalApp.Platform.MacOS when target.Cpu is LocalApp.Cpu.Arm64 or LocalApp.Cpu.X64:
+                await DownloadLocalAppAsync(LocalApp.Package.Dmg, target.Cpu);
+                break;
+            case LocalApp.Platform.MacOS:
+                ShowLocalAppChoices(
+                    ("macOS, Apple silicon (.dmg)", LocalApp.Package.Dmg, LocalApp.Cpu.Arm64),
+                    ("macOS, Intel (.dmg)", LocalApp.Package.Dmg, LocalApp.Cpu.X64));
+                break;
+
+            case LocalApp.Platform.Linux:
+                var cpu = target.Cpu == LocalApp.Cpu.Unknown ? LocalApp.Cpu.X64 : target.Cpu;
+                ShowLocalAppChoices(
+                    ("Debian, Ubuntu (.deb)", LocalApp.Package.Deb, cpu),
+                    ("Fedora, openSUSE (.rpm)", LocalApp.Package.Rpm, cpu),
+                    ("Arch Linux (.pkg.tar.zst)", LocalApp.Package.Arch, cpu),
+                    ("Alpine Linux (.apk)", LocalApp.Package.Alpine, cpu));
+                break;
+
+            case LocalApp.Platform.Android:
+                // nearly all phones of the last years are 64 bit ARM
+                await DownloadLocalAppAsync(LocalApp.Package.AndroidApk, target.Cpu == LocalApp.Cpu.Unknown ? LocalApp.Cpu.Arm64 : target.Cpu);
+                break;
+
+            default: // a system that has no app of its own (iOS), or one that was not recognized: the page of the releases shows what there is
+                await OpenUrlAsync(LocalApp.ReleasesUrl);
+                break;
+        }
+    }
+
+    /// <summary>Shows the menu again with a choice of packages, one entry for each.</summary>
+    private void ShowLocalAppChoices(params (string Caption, LocalApp.Package Package, LocalApp.Cpu Cpu)[] choices)
+    {
+        MenuItems.Children.Clear();
+        foreach (var (caption, package, cpu) in choices)
+            AddMenuEntry(null, caption, () => DownloadLocalAppAsync(package, cpu));
+        MenuPopup.IsOpen = true;
+    }
+
+    private async Task DownloadLocalAppAsync(LocalApp.Package package, LocalApp.Cpu cpu) =>
+        await OpenUrlAsync(await LocalApp.PackageUrlAsync(package, cpu));
+
+    private async Task OpenUrlAsync(string url)
+    {
+        try
+        {
+            if (TopLevel.GetTopLevel(this)?.Launcher is { } launcher) await launcher.LaunchUriAsync(new Uri(url));
+        }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Could not open {url}: {ex}"); }
     }
 
     // ---- History ---------------------------------------------------------------------------------------

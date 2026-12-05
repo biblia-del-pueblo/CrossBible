@@ -34,8 +34,14 @@
         <!-- Browser (WebAssembly): Avalonia 12.1.5 brings SkiaSharp 3.119.4 and its native WebAssembly library, but the SVG
              package (Svg.Skia 5.2.3) needs SkiaSharp 4.148.0 / HarfBuzzSharp 14.2.0. The managed code then calls native
              functions the old library lacks ("undefined symbol: sk_..." when linking). Keep the native WebAssembly
-             packages at the same versions as the managed ones. -->
-        <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.148.0" />
+             packages at the same versions as the managed ones.
+             Exception: .NET 11 links with Emscripten 6.0.2 (-fwasm-exceptions); the 4.148.0 library was built with 3.1.56 and fails to
+             link there ("undefined symbol: saveSetjmp / testSetjmp"). SkiaSharp.NativeAssets.WebAssembly 4.159.0 ships a 6.0.2 build.
+             HarfBuzzSharp's 14.2.0 library still links fine.
+             SkiaSharp checks the version of the native library at start (it accepts only the same minor version), so CrossBible.Browser also references
+             the managed SkiaSharp 4.159.0 directly, which is newer than what Svg.Skia asks for. -->
+        <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0" />
+        <PackageVersion Include="SkiaSharp" Version="4.159.0" />
         <PackageVersion Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.2.0" />
         <!-- For CrossBible.Msix, which packages the desktop app for the Microsoft Store. -->
         <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7705" />

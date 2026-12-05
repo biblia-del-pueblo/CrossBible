@@ -31,6 +31,24 @@ globalThis.bibleStorage = {
     deleteFile: key => store('readwrite', s => s.delete(key)),
 };
 
+// What the browser tells about the device, for the menu entry that installs the local app (see BrowserPlatform.cs). The client hints (Chrome, Edge) say which
+// processor it is; Firefox and Safari have none, and the user agent of a Mac says Intel on Apple silicon too.
+globalThis.bibleBrowser = {
+    info: async () => {
+        const data = navigator.userAgentData;
+        let architecture = '', bitness = '', platform = data?.platform ?? navigator.platform ?? '';
+        if (data?.getHighEntropyValues) {
+            try {
+                const high = await data.getHighEntropyValues(['architecture', 'bitness', 'platform']);
+                architecture = high.architecture ?? '';
+                bitness = high.bitness ?? '';
+                platform = high.platform || platform;
+            } catch { }
+        }
+        return [navigator.userAgent, architecture, bitness, platform].join('\n');
+    },
+};
+
 // The percentage of the files of the app that are downloaded (the splash screen shows it, see index.html).
 const percent = document.getElementById('loading-percent');
 const showProgress = (loaded, total) => { if (percent && total > 0) percent.textContent = `${Math.round(100 * loaded / total)}%`; };

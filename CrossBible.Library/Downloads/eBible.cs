@@ -79,13 +79,14 @@ public class eBible : InstallableBook
         var srcpath = Path.Combine(path, "src");
         await Download.DownloadAndUnzip(swordUrl, srcpath);
         // ImportFromSWORD(mdpath, srcpath) writes the markdown books to mdpath, and does nothing unless FromSource is set.
-        await Task.Run(() => {
+        // In the browser Task.Run runs on the one thread of the page, so the steps pause now and then to let it repaint (see Download.Pause).
+        await Task.Run(async () => {
             var transform = new BibleMarkdown.Transform(path, srcpath);
             transform.Import.Postprocess = BookArchive.PostprocessMarkdownSmallCaps;
-            transform.Import.FromSWORD(true);
+            await transform.Import.FromSWORDAsync(true, Download.Pause);
             transform.Import.ImportBookNames();
-            transform.Import.PostprocessMarkdown();
-            transform.Index.Create(LanguageCode);
+            await transform.Import.PostprocessMarkdownAsync(Download.Pause);
+            await transform.Index.CreateAsync(LanguageCode, Download.Pause);
 
             Directory.Delete(srcpath, true);
         });

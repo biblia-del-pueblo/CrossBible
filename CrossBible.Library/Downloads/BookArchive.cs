@@ -110,7 +110,7 @@ public class BookArchive: InstallableBook
         else IO.File.Copy(File, IO.Path.Combine(src, IO.Path.GetFileName(File)), true);
         
         try {
-            await Task.Run(() => {
+            await Task.Run(async () => {
                 var transform = new Transform(path, src);
                 transform.Import.Postprocess = PostprocessMarkdownSmallCaps;
                 transform.Import.All();
@@ -151,7 +151,7 @@ public class BookArchive: InstallableBook
                 {
                     Debug.WriteLine($"Cannot read info.json: {ex}");
                 }
-                transform.Index.Create(LanguageCode);
+                await transform.Index.CreateAsync(LanguageCode, Download.Pause);
                 Directory.Delete(src, true);
             });
         }

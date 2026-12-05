@@ -124,7 +124,8 @@ public class BibliaLibreBible : InstallableBook
                         var fileToCopy = Path.Combine(coversPath, relativePath);
                         Directory.CreateDirectory(Path.GetDirectoryName(fileToCopy)!);
                         File.Copy(file, fileToCopy, true);
-                        File.SetLastWriteTimeUtc(fileToCopy, zip.Time);
+                        // Setting the time of a file aborts the whole .NET runtime in the browser (see Zip.UnzipZipFile).
+                        if (!OperatingSystem.IsBrowser()) File.SetLastWriteTimeUtc(fileToCopy, zip.Time);
                     }
                 }
             }
@@ -230,7 +231,7 @@ public class BibliaLibreBible : InstallableBook
             if (!Directory.EnumerateFiles(ConfigPath, "*.md").Any() &&
                 !Directory.EnumerateFiles(ConfigPath, "*.db").Any())
                 throw new InvalidDataException("The Bible was downloaded, but it has no books.");
-            transform.Index.Create(LanguageCode);
+            await transform.Index.CreateAsync(LanguageCode, Download.Pause);
             Directory.Delete(srcpath, true);
         });
     }

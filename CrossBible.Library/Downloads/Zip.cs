@@ -54,7 +54,14 @@ public class Zip
                             var filename = Path.Combine(destFolder, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
                             var dir = Path.GetDirectoryName(filename);
                             if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
-                            entry.ExtractToFile(filename, true);
+                            if (OperatingSystem.IsBrowser())
+                            {
+                                // ExtractToFile also sets the time of the file, which aborts the whole .NET runtime in the browser
+                                // (Aborted(Assertion failed) in the file system of emscripten), so the file is just written there.
+                                using (var source = entry.Open())
+                                using (var target = new FileStream(filename, FileMode.Create, FileAccess.Write)) source.CopyTo(target);
+                            }
+                            else entry.ExtractToFile(filename, true);
                             files++;
                         }
                     }

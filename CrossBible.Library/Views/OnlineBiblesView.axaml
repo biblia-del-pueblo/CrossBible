@@ -51,7 +51,7 @@
                 <StackPanel Grid.Column="1" VerticalAlignment="Top">
                     <TextBlock Text="{Binding Bible.Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Description}" FontSize="{loc:Size 12}" Opacity="0.7" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding Error}" FontSize="{loc:Size 12}" Foreground="OrangeRed"
+                    <SelectableTextBlock Text="{Binding Error}" FontSize="{loc:Size 12}" Foreground="OrangeRed"
                                IsVisible="{Binding HasError}" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"

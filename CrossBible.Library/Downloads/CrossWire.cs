@@ -141,14 +141,14 @@ namespace CrossBible.Library
             var srcpath = Path.Combine(path, "src");
             await Download.DownloadAndUnzip(Absolute(zip, "/sword/servlet/"), srcpath);
 
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
                 var transform = new Transform(path, srcpath);
                 transform.Import.Postprocess = BookArchive.PostprocessMarkdownSmallCaps;
-                transform.Import.FromSWORD(true);
+                await transform.Import.FromSWORDAsync(true, Download.Pause);
                 transform.Import.ImportBookNames();
-                transform.Import.PostprocessMarkdown();
-                transform.Index.Create(LanguageCode);
+                await transform.Import.PostprocessMarkdownAsync(Download.Pause);
+                await transform.Index.CreateAsync(LanguageCode, Download.Pause);
                 Directory.Delete(srcpath, true);
             });
             if (!IsImported)
