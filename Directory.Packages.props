@@ -42,10 +42,10 @@
              the managed SkiaSharp 4.159.0 directly, which is newer than what Svg.Skia asks for. -->
         <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0" />
         <PackageVersion Include="SkiaSharp" Version="4.159.0" />
-        <PackageVersion Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.2.0" />
+        <PackageVersion Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.2.1.200" />
         <!-- For CrossBible.Msix, which packages the desktop app for the Microsoft Store. -->
         <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7705" />
-        <PackageVersion Include="EstrellasDeEsperanza.AsyncLock" Version="4.2.1" />
+        <PackageVersion Include="EstrellasDeEsperanza.AsyncLock" Version="4.3.1" />
         <PackageVersion Include="NHyphenator" Version="2.0.0" />
         <PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />
         <PackageVersion Include="System.Linq.AsyncEnumerable" Version="11.0.0" />
