@@ -78,6 +78,15 @@ dotnet build-server shutdown >nul 2>&1
 dotnet publish "%PROJECT%" -c Release -f net11.0-android -p:UseSharedCompilation=false -p:AndroidAbis=%2 -p:AndroidPackageFormat=apk %SIGN% -o "%OUT%\build-%1" || exit /b 1
 for %%f in ("%OUT%\build-%1\*-Signed.apk") do copy /y "%%f" "%PUBLISH%\crossbible-%VERSION%-android-%1.apk" >nul
 rmdir /s /q "%OUT%\build-%1"
+call :freespace
+exit /b 0
+
+rem On GitHub the disk of the runner is small: every ABI leaves a native AOT build in obj\Release (the object file, and the dependency graph of ILC that the Android SDK
+rem writes to trim the Java code: together over a gigabyte for each ABI). It is deleted when the package is made, the next build makes what it needs again. bin\Release stays:
+rem the native debug symbols come from there. Not done on a developer's machine, where the next build would start from nothing.
+:freespace
+if not defined GITHUB_ACTIONS exit /b 0
+if exist "%HERE%obj\Release" rmdir /s /q "%HERE%obj\Release"
 exit /b 0
 
 rem The native debug symbols for the Play Console (App bundle explorer > Downloads > Native debug symbols > Upload; it silences the warning "contains native code and

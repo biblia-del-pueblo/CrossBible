@@ -286,11 +286,22 @@ jobs:
         shell: pwsh
         run: dotnet build CrossBible.Android\CrossBible.Android.csproj -t:InstallAndroidDependencies -f net11.0-android "-p:AndroidSdkDirectory=$env:ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
 
+      # The native AOT build writes gigabytes for each ABI (the object file, and the dependency graph of ILC that the Android SDK uses to trim the Java code). The free disk
+      # space is in the log before and after, to see how much room there is; make.bat deletes obj\Release after each APK (on GitHub only).
+      - name: Free disk space before the build
+        shell: pwsh
+        run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}, @{n='UsedGB';e={[math]::Round($_.Used/1GB,1)}}
+
       - name: Build the Android packages
         shell: cmd
         env:
           CB_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: call CrossBible.Android\make.bat
+
+      - name: Free disk space after the build
+        if: always()
+        shell: pwsh
+        run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}, @{n='UsedGB';e={[math]::Round($_.Used/1GB,1)}}
 
       - name: Remove the upload key
         if: always()
