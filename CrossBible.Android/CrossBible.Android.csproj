@@ -20,6 +20,11 @@
         <RuntimeIdentifiers>$(AndroidAbis)</RuntimeIdentifiers>
         <RuntimeIdentifiers Condition="'$(AndroidAbis)' == 'all'">android-arm64;android-arm;android-x64</RuntimeIdentifiers>
         <PublishAot>true</PublishAot>
+        <!-- With the default, the Android SDK has ILC write its dependency graph as XML (the scandgmllog option) to find the Java wrapper classes that R8 can remove from
+             classes.dex. Avalonia 12.2.1 generates members with control characters in their names (U+0001, in XamlIlHelpers), which XML cannot hold: the write fails
+             with "The Writer is closed or in error state" (https://github.com/AvaloniaUI/Avalonia/issues/23117). Without the graph nothing is removed from the dex
+             (a few MB more in the APK). Remove this line when Avalonia has fixed it, to have the trimming again. -->
+        <_AndroidTrimmableTypemapTrimJavaCode Condition="'$(_AndroidTrimmableTypemapTrimJavaCode)' == ''">false</_AndroidTrimmableTypemapTrimJavaCode>
     </PropertyGroup>
 
     <ItemGroup>
