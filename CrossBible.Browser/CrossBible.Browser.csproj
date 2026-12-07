@@ -28,6 +28,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- WebAssembly cannot see the system fonts, so the fonts for the scripts that Inter and Bible Roman lack travel with the app (Noto, SIL OFL). -->
+    <AvaloniaResource Include="Fonts\*.*" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia.Browser" />
     <!-- Native WebAssembly builds matching the managed SkiaSharp / HarfBuzzSharp (see Directory.Packages.props). -->
     <PackageReference Include="SkiaSharp" />
