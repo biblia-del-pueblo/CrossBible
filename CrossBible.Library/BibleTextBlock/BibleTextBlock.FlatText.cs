@@ -265,6 +265,9 @@ public partial class BibleTextBlock
             var top = new Top();
             EmitHeader(book, leadingBreak, ref top);
             EmitRuns(book.Runs, _root, _root.Size, false, true, ref top);
+            // Like a chapter, the text ends with a line break: the blank line that sets off the title of the next book (see EmitHeader) then
+            // comes on top of it, instead of replacing it.
+            if (top.Tail == 0) AppendBreak(_root);
             return Finish();
         }
 
