@@ -15,7 +15,7 @@
   do not get wide gaps.
 - **Study tools**: search the words of a Bible, footnote popups, history with back and forward, the words of Jesus (optionally marked) and verse numbers
   (optionally in green).
-- **43 languages for the app** itself, including right-to-left languages (Arabic, Hebrew, Persian, Urdu, Pashto).
+- **71 languages for the app** itself, including right-to-left languages (Arabic, Hebrew, Persian, Urdu, Pashto).
 - **Readable**: dark and light theme, your choice of font and font size for the text, and separate fonts for Greek and Hebrew, interface scaling.
 
 ## Download and install
