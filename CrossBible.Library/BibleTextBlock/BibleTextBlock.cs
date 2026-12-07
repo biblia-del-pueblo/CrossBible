@@ -3794,15 +3794,16 @@ public partial class BibleTextBlock : Panel
     /// <summary>
     /// The inlines of the chapters <paramref name="first"/> to <paramref name="last"/> of a book: the first chapter of the book comes with its
     /// title (and its start mark), the others are the chapters alone. A text that is not a Bible book, and has no chapters, is shown whole,
-    /// with its title.
+    /// with its title. <paramref name="follows"/>: text of another book comes before, so a blank line sets the title apart (as in the flat text).
     /// </summary>
-    private static IEnumerable<Inline> ToInlines(BookText.Book book, int first, int last, double size, bool upperCase)
+    private static IEnumerable<Inline> ToInlines(BookText.Book book, int first, int last, double size, bool upperCase, bool follows = false)
     {
         var chapters = ChaptersOf(book);
         if (first <= 0 || chapters.Count == 0)
         {
             // Mark the book start (chapter 0), so Position names the new book as soon as its heading is in view.
             yield return new VerseRun { Position = new BookText.VersePosition { Book = book, Chapter = 0, Verse = 0 } };
+            if (follows) yield return new LineBreak();
             yield return new Run(book.Name)
             {
                 FontSize = size * BookTitleScale,
@@ -3813,7 +3814,10 @@ public partial class BibleTextBlock : Panel
         }
         if (chapters.Count == 0)
         {
-            foreach (var inline in ToInlines(book.Runs, size, upperCase)) yield return inline;
+            // Ends with a line break, like a chapter (see below), so that a title that follows has its blank line.
+            Inline? lastInline = null;
+            foreach (var inline in ToInlines(book.Runs, size, upperCase)) { lastInline = inline; yield return inline; }
+            if (lastInline is not LineBreak) yield return new LineBreak();
             yield break;
         }
         first = Math.Clamp(first, 0, chapters.Count - 1);
