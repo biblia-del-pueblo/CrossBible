@@ -37,7 +37,8 @@ internal sealed partial class Program
     private static readonly FontFallback[] Fallbacks = new[]
     {
         "Noto Sans", "Noto Sans Hebrew", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Thai",
-        "Noto Sans Armenian", "Noto Sans Georgian", "Noto Sans Ethiopic", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR",
+        "Noto Sans Armenian", "Noto Sans Georgian", "Noto Sans Ethiopic", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam",
+        "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Khmer", "Noto Sans Sinhala", "Noto Sans Lao", "Noto Sans Myanmar", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR",
         "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Sans Math",
     }.Select(name => new FontFallback { FontFamily = new FontFamily("fonts:Noto#" + name) }).ToArray();
 
