@@ -1,8 +1,8 @@
 # Cross Bible
 
-**Cross Bible** is a free, open source, cross platform Bible reader. It runs on Windows, Linux, macOS, Android and iOS, downloads free Bibles in many languages, and shows the text in columns, like a printed Bible.
+Cross Bible is a free, open source, cross platform Bible reader/translator. It runs on Windows, Linux, macOS, Android and iOS. It downloads free Bibles in many languages from ebible.org and crosswire.org, and shows the text in columns, like a printed Bible. It can also download Strongs Dictionaries and show strongs comments if you click on a word. You can also use it to translate the bible to another language. You can also run [Cross Bible in the Browser](https://biblia-del-pueblo.github.io/BibliaLibre/onlinebible) without installing it.
 
-Website: [www.crossbible.org](https://www.crossbible.org)
+<img alt="Cross Bible" src="https://github.com/biblia-del-pueblo/CrossBible/blob/v1.0.6/Assets/Screenshot.png?raw=true" width="48%" />&nbsp;<img alt="Cross Bible" src="https://github.com/biblia-del-pueblo/CrossBible/blob/v1.0.6/Assets/Screenshot2.png?raw=true" width="48%" />
 
 ## Features
 
