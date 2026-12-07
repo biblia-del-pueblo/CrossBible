@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Já, það eru ofsóknir</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>Nei, það eru engar ofsóknir</value></data>
   <data name="Version" xml:space="preserve"><value>Útgáfa {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Setja upp staðbundið forrit…</value></data>
 </root>

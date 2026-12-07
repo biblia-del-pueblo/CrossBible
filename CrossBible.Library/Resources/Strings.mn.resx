@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>"{0}" нэртэй орчуулга аль хэдийн байна.</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Түүхий файлыг харуулах</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Орчуулах…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Локал аппыг суулгах…</value></data>
 </root>

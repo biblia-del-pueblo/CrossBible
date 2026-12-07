@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>ແມ່ນ, ມີການຂົ່ມເຫັງ</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>ບໍ່, ບໍ່ມີການຂົ່ມເຫັງ</value></data>
   <data name="Version" xml:space="preserve"><value>ເວີຊັນ {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>ຕິດຕັ້ງແອັບໃນເຄື່ອງ…</value></data>
 </root>

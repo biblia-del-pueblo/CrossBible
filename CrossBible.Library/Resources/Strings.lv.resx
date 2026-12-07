@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Jā, vajāšanas ir</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>Nē, vajāšanu nav</value></data>
   <data name="Version" xml:space="preserve"><value>Versija {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Instalēt lokālo lietotni…</value></data>
 </root>

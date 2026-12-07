@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>አዎ፣ ስደት አለ</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>አይ፣ ስደት የለም</value></data>
   <data name="Version" xml:space="preserve"><value>ስሪት {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>የአካባቢውን መተግበሪያ ጫን…</value></data>
 </root>

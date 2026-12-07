@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>Preklad s názvom "{0}" už existuje.</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Zobraziť surový súbor</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Preložiť…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Nainštalovať lokálnu aplikáciu…</value></data>
 </root>

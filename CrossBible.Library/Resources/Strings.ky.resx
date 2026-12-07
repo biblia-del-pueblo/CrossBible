@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Ооба, куугунтук бар</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>Жок, куугунтук жок</value></data>
   <data name="Version" xml:space="preserve"><value>Версия {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Жергиликтүү колдонмону орнотуу…</value></data>
 </root>

@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>May salin nang pinangalanang "{0}".</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Ipakita ang raw file</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Isalin…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>I-install ang lokal na app…</value></data>
 </root>

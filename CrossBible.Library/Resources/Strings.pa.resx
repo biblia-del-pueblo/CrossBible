@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>ਹਾਂ, ਸਤਾਓ ਹੈ</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>ਨਹੀਂ, ਕੋਈ ਸਤਾਓ ਨਹੀਂ</value></data>
   <data name="Version" xml:space="preserve"><value>ਵਰਜਨ {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>ਲੋਕਲ ਐਪ ਇੰਸਟਾਲ ਕਰੋ…</value></data>
 </root>

@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>Перевод с названием "{0}" уже существует.</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Показать исходный файл</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Перевести…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Установить локальное приложение…</value></data>
 </root>

@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Eeyyee, ari'atamni jira</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>Lakki, ari'atamni hin jiru</value></data>
   <data name="Version" xml:space="preserve"><value>Gosa {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Appii naannoo fe’i…</value></data>
 </root>

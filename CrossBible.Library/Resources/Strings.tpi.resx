@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Yes, i gat birua</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>No, i no gat birua</value></data>
   <data name="Version" xml:space="preserve"><value>Veson {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Putim lokal app…</value></data>
 </root>

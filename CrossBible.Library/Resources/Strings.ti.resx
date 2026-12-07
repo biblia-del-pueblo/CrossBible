@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>እወ፣ ሕሰም ኣሎ</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>ኣይፋል፣ ሕሰም የለን</value></data>
   <data name="Version" xml:space="preserve"><value>ሕታም {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>ናይ ከባቢ መተግበሪ ጸዓን…</value></data>
 </root>

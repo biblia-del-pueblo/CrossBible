@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>Një përkthim me emrin "{0}" ekziston tashmë.</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Shfaq skedarin e papërpunuar</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Përkthe…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Instalo aplikacionin lokal…</value></data>
 </root>

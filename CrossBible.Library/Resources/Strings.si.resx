@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>"{0}" නමින් පරිවර්තනයක් දැනටමත් ඇත.</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>අමු ගොනුව පෙන්වන්න</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>පරිවර්තනය කරන්න…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>ස්ථානීය යෙදුම ස්ථාපනය කරන්න…</value></data>
 </root>

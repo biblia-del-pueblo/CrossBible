@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>名为“{0}”的译本已存在。</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>显示原始文件</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>翻译…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>安装本地应用…</value></data>
 </root>

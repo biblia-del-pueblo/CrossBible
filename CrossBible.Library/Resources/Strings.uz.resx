@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>Ha, taqib bor</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>Yoʻq, taqib yoʻq</value></data>
   <data name="Version" xml:space="preserve"><value>Versiya {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Mahalliy ilovani oʻrnatish…</value></data>
 </root>

@@ -269,4 +269,5 @@
   <data name="PersecutionYes" xml:space="preserve"><value>ஆம், துன்புறுத்தல் உண்டு</value></data>
   <data name="PersecutionNo" xml:space="preserve"><value>இல்லை, துன்புறுத்தல் இல்லை</value></data>
   <data name="Version" xml:space="preserve"><value>பதிப்பு {0}</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>உள்ளூர் செயலியை நிறுவு…</value></data>
 </root>

@@ -451,4 +451,5 @@
   <data name="TrExists" xml:space="preserve"><value>«{0}» անունով թարգմանություն արդեն կա։</value></data>
   <data name="ShowRawFile" xml:space="preserve"><value>Ցուցադրել չմշակված ֆայլը</value></data>
   <data name="MenuTranslate" xml:space="preserve"><value>Թարգմանել…</value></data>
+  <data name="MenuInstallApp" xml:space="preserve"><value>Տեղադրել տեղային հավելվածը…</value></data>
 </root>
