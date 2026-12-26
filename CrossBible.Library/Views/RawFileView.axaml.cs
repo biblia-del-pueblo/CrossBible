@@ -61,6 +61,7 @@ public partial class RawFileView : UserControl
         TitleText.Text = book?.Name;
         FileText.Text = book?.File;
         SetStatus(null);
+        RawBox.FontFamily = SettingsView.TextFamilyWithFallbacks(); // the font of the text, the Greek and Hebrew fonts behind it
         _loading = true;
         try
         {

@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git தோல்வியடைந்தது (வெளியேறு குறியீடு {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX கோப்பு</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX இயக்கு...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub உருவாக்கு...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub-ஐ உருவாக்க முடியவில்லை (முதலில் bibmark-ஐ இயக்கவும்): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB உருவாக்கு...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB-ஐ உருவாக்க முடியவில்லை (முதலில் bibmark-ஐ இயக்கவும்): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX தோல்வியடைந்தது: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark இயக்கு…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark இயங்குகிறது…</value></data>

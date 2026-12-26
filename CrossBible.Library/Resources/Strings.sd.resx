@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ناڪام ٿيو (ايگزٽ ڪوڊ {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX فائل</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX هلايو...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub ٺاهيو...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub ٺاهي نه سگهيو (پهرين bibmark هلايو): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB ٺاهيو...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB ٺاهي نه سگهيو (پهرين bibmark هلايو): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ناڪام ٿيو: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark هلايو…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark هلي رهيو آهي…</value></data>

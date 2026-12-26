@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git gagal (kod keluar {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Fail LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Jalankan XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Cipta EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub tidak dapat dicipta (jalankan bibmark dahulu): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Cipta EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB tidak dapat dicipta (jalankan bibmark dahulu): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX gagal: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Jalankan bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Menjalankan bibmark…</value></data>

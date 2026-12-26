@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git-ը ձախողվեց (ելքի կոդ՝ {0})։</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ֆայլ</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Գործարկել XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Ստեղծել EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub-ը չհաջողվեց ստեղծել (նախ գործարկեք bibmark-ը)՝ {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Ստեղծել EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB-ը չհաջողվեց ստեղծել (նախ գործարկեք bibmark-ը)՝ {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX-ը ձախողվեց՝ {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Գործարկել bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark-ը աշխատում է…</value></data>

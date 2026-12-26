@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git neizdevās (izejas kods {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX fails</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Palaist XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Izveidot EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub nevarēja izveidot (vispirms palaidiet bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Izveidot EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB nevarēja izveidot (vispirms palaidiet bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX neizdevās: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Palaist bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Darbojas bibmark…</value></data>

@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git mislyktes (avslutningskode {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fil</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Kjør XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Lag EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub-filen kunne ikke lages (kjør bibmark først): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Lag EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB-filen kunne ikke lages (kjør bibmark først): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX mislyktes: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Kjør bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Kjører bibmark…</value></data>

@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ล้มเหลว (รหัสออก {0})</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>ไฟล์ LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>เรียกใช้ XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>สร้าง EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>ไม่สามารถสร้าง EPub ได้ (เรียกใช้ bibmark ก่อน): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>สร้าง EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>ไม่สามารถสร้าง EPUB ได้ (เรียกใช้ bibmark ก่อน): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ล้มเหลว: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>เรียกใช้ bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>กำลังเรียกใช้ bibmark…</value></data>

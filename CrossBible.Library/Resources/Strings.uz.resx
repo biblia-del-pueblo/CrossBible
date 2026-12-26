@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git bajarilmadi (chiqish kodi {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX fayli</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX’ni ishga tushirish...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub yaratish...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub yaratib boʻlmadi (avval bibmark’ni ishga tushiring): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB yaratish...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB yaratib boʻlmadi (avval bibmark’ni ishga tushiring): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX bajarilmadi: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark’ni ishga tushirish…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ishlayapti…</value></data>

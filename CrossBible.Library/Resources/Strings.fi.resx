@@ -400,7 +400,7 @@
   <data name="GitFailed" xml:space="preserve"><value>git epäonnistui (poistumiskoodi {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-tiedosto</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Suorita XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Luo EPub...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Luo EPUB...</value></data>
   <data name="EPubFailed" xml:space="preserve"><value>EPubia ei voitu luoda (suorita ensin bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX epäonnistui: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Suorita bibmark…</value></data>

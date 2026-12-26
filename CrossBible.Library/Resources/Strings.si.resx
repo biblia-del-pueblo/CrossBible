@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git අසාර්ථක විය (පිටවීමේ කේතය {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ගොනුව</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ධාවනය කරන්න...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub සාදන්න...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub සෑදීමට නොහැකි විය (මුලින් bibmark ධාවනය කරන්න): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB සාදන්න...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB සෑදීමට නොහැකි විය (මුලින් bibmark ධාවනය කරන්න): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX අසාර්ථක විය: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ධාවනය කරන්න…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ධාවනය වෙමින්…</value></data>

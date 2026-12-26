@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git nije uspio (izlazni kôd {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX datoteka</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Pokreni XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Izradi EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub se nije mogao izraditi (prvo pokrenite bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Izradi EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB se nije mogao izraditi (prvo pokrenite bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX nije uspio: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Pokreni bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark se izvodi…</value></data>

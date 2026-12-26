@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ajorpoq (kode {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fili</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ingerlatiguk...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub pilersiguk...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub pilersinneqarsinnaanngilaq (bibmark siullemik ingerlatiguk): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB pilersiguk...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB pilersinneqarsinnaanngilaq (bibmark siullemik ingerlatiguk): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ajorpoq: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ingerlatiguk…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ingerlavoq…</value></data>

@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git विफल रहा (एग्ज़िट कोड {0})।</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX फ़ाइल</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX चलाएँ...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub बनाएँ...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub नहीं बनाया जा सका (पहले bibmark चलाएँ): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB बनाएँ...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB नहीं बनाया जा सका (पहले bibmark चलाएँ): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX विफल रहा: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark चलाएँ…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark चल रहा है…</value></data>

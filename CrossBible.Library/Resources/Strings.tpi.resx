@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git i no inap wok (exit kod {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX fail</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Ron XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Wokim EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Ol i no inap wokim EPub (ron bibmark pastaim): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Wokim EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Ol i no inap wokim EPUB (ron bibmark pastaim): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX i no inap wok: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Ron bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>I ron bibmark…</value></data>

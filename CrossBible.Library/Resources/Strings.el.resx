@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>Το Git απέτυχε (κωδικός εξόδου {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Αρχείο LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Εκτέλεση XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Δημιουργία EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η δημιουργία του EPub (εκτελέστε πρώτα το bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Δημιουργία EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η δημιουργία του EPUB (εκτελέστε πρώτα το bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>Το XeLaTeX απέτυχε: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Εκτέλεση bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Εκτελείται το bibmark…</value></data>

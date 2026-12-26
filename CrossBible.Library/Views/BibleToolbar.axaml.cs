@@ -414,7 +414,7 @@ public partial class BibleToolbar : UserControl
         if (Position?.Book is null) return;
         EditPopup.PlacementTarget = EditButton;
         var translation = ShownTranslation();
-        RunBibmarkButton.IsVisible = translation is not null && PandocInPath(); // bibmark needs pandoc, which is found in the PATH
+        RunBibmarkButton.IsVisible = translation is not null && (InstalledBibmark() is not null || PandocInPath()); // an installed bibmark runs as it is; the one of this program needs pandoc, found in the PATH
         CreateEPubButton.IsVisible = translation is not null && PandocInPath(); // pandoc makes the EPUB from the files of bibmark
         RunXeTeXButton.IsVisible = translation?.LaTeXFilePath is not null && XeTeXCommand() is not null; // XeTeX runs on the LaTeX file of the translation
         GitButton.IsVisible = translation is not null && GitRunner.IsInstalled(); // git is found in the PATH
@@ -510,12 +510,22 @@ public partial class BibleToolbar : UserControl
         try
         {
             if (Target is not null) await Target.SaveEditsAsync();
-            await Task.Run(async () =>
+            if (InstalledBibmark() is { } installed) await RunInstalledBibmarkAsync(installed, folder, Show); // the one that is installed is the one that is meant
+            else
             {
-                var transform = new BibleMarkdown.Transform(folder);
-                transform.Logger = new TeeLogger(transform.Logger, Show);
-                await transform.TransformAsync();
-            });
+                var previous = Environment.CurrentDirectory;
+                try
+                {
+                    Environment.CurrentDirectory = folder; // the scripts and files of the translation are found from its folder
+                    await Task.Run(async () =>
+                    {
+                        var transform = new BibleMarkdown.Transform(folder);
+                        transform.Logger = new TeeLogger(transform.Logger, Show);
+                        await transform.TransformAsync();
+                    });
+                }
+                finally { Environment.CurrentDirectory = previous; }
+            }
             if (ShownTranslation() is { } made && !LaTeXProject.HasLaTeXFile(made))
                 foreach (var line in LaTeXProject.Create(made)) AppendOutput(line); // preamble.tex, bible.tex, Bible11ptB5.tex: what XeTeX runs on
             BibmarkTitle.Text = Localizer.Format("BibmarkDone", Path.Combine(folder, "out"));
@@ -529,6 +539,41 @@ public partial class BibleToolbar : UserControl
         {
             RunBibmarkButton.IsEnabled = true;
         }
+    }
+
+    /// <summary>The installed bibmark: the program in the PATH; null when there is none (or on a system that cannot run programs).</summary>
+    private static string? InstalledBibmark()
+    {
+        if (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() || OperatingSystem.IsBrowser()) return null;
+        try { return global::CrossBible.Shell.Standard.Find("bibmark"); }
+        catch (Exception) { return null; } // a PATH that cannot be read: as if it were not there
+    }
+
+    /// <summary>Runs the installed bibmark in the folder of the translation (its working directory); its output goes to <paramref name="show"/> line by line. Throws when it fails.</summary>
+    private static Task RunInstalledBibmarkAsync(string program, string folder, Action<string> show) => RunProgramAsync(program, folder, "", show);
+
+    /// <summary>Runs a program in <paramref name="folder"/>; its output goes to <paramref name="show"/> line by line. Throws an <see cref="InvalidOperationException"/> when it ends with an exit code other than 0.</summary>
+    private static async Task RunProgramAsync(string program, string folder, string arguments, Action<string> show)
+    {
+        var info = new System.Diagnostics.ProcessStartInfo(program, arguments)
+        {
+            WorkingDirectory = folder,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardOutputEncoding = System.Text.Encoding.UTF8,
+            StandardErrorEncoding = System.Text.Encoding.UTF8,
+        };
+        using var process = new System.Diagnostics.Process { StartInfo = info };
+        void Line(object? _, System.Diagnostics.DataReceivedEventArgs e) { if (!string.IsNullOrWhiteSpace(e.Data)) show(e.Data); }
+        process.OutputDataReceived += Line;
+        process.ErrorDataReceived += Line;
+        process.Start();
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+        await process.WaitForExitAsync();
+        if (process.ExitCode != 0) throw new InvalidOperationException($"{Path.GetFileNameWithoutExtension(program)} ended with the exit code {process.ExitCode}.");
     }
 
     /// <summary>Opens the popup for the output of a program (bibmark, XeTeX) under the edit button, empty, with the title.</summary>
@@ -559,6 +604,24 @@ public partial class BibleToolbar : UserControl
         {
             if (Target is not null) await Target.SaveEditsAsync();
             var (folder, args, epub) = await Task.Run(() => EPubProject.Prepare(translation));
+            if (!OperatingSystem.IsWindows())
+            {
+                // No console window of its own here: the command and what pandoc says are shown in the popup of the output, and the EPUB is opened when pandoc succeeded.
+                if (global::CrossBible.Shell.Standard.Find("pandoc") is not { } pandoc) throw new FileNotFoundException("pandoc");
+                OpenOutputPopup("pandoc");
+                AppendOutput($"pandoc {args}");
+                try
+                {
+                    await RunProgramAsync(pandoc, folder, args, AppendOutput);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    BibmarkTitle.Text = Localizer.Format("EPubFailed", ex.Message); // keeps the output that says why
+                    return;
+                }
+                OpenWithDefaultProgram(epub);
+                return;
+            }
             var shell = new global::CrossBible.StandardShell
             {
                 WorkingDirectory = folder,
@@ -566,7 +629,8 @@ public partial class BibleToolbar : UserControl
                 CreateNoWindow = false,
                 WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
             };
-            var run = shell.ExecAsync(OperatingSystem.IsWindows() ? $"cmd /c \"pandoc {args} & pause\"" : $"pandoc {args}");
+            // The command is shown first (echo), then run; the opening is part of the command (start: the program that Windows has for EPUB), after pandoc succeeded; the window stays open behind it.
+            var run = shell.ExecAsync($"cmd /c \"echo pandoc {args} & pandoc {args} && start \"\" \"{epub}\" & pause\"");
             if (run.NotFound) throw new FileNotFoundException("pandoc");
         }
         catch (Exception ex)
@@ -594,6 +658,34 @@ public partial class BibleToolbar : UserControl
             }
             if (!File.Exists(file)) throw new FileNotFoundException(file);
             await Task.Run(FontInstaller.EnsureInstalled); // the fonts of the assets (Cardo, Frank Ruehl CLM...) must be in the OS before XeTeX looks for them
+            var pdf = Path.ChangeExtension(file, ".pdf");
+            var pdfFolder = Path.Combine(ShownTranslation()?.ConfigPath ?? Path.GetDirectoryName(file)!, "out", "pdf");
+            var moved = Path.Combine(pdfFolder, Path.GetFileName(pdf));
+            Directory.CreateDirectory(pdfFolder);
+            var xetexArgs = $"-interaction=nonstopmode -halt-on-error \"{Path.GetFileName(file)}\"";
+            if (!OperatingSystem.IsWindows())
+            {
+                // No console window of its own here: the command and what XeTeX says are shown in the popup of the output; the pdf goes to out/pdf and is opened when XeTeX succeeded.
+                if (global::CrossBible.Shell.Standard.Find(command) is not { } program) throw new FileNotFoundException(command);
+                OpenOutputPopup(command);
+                AppendOutput($"{command} {xetexArgs}");
+                var begun = DateTime.Now;
+                try
+                {
+                    await RunProgramAsync(program, Path.GetDirectoryName(file)!, xetexArgs, AppendOutput);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    BibmarkTitle.Text = Localizer.Format("XeTeXFailed", ex.Message); // keeps the output that says why
+                    return;
+                }
+                if (File.Exists(pdf) && File.GetLastWriteTime(pdf) >= begun)
+                {
+                    File.Move(pdf, moved, true);
+                    OpenWithDefaultProgram(moved);
+                }
+                return;
+            }
             var shell = new global::CrossBible.StandardShell
             {
                 WorkingDirectory = Path.GetDirectoryName(file),
@@ -601,27 +693,31 @@ public partial class BibleToolbar : UserControl
                 CreateNoWindow = false,   // and that console is a window of its own
                 WindowStyle = System.Diagnostics.ProcessWindowStyle.Normal,
             };
-            var args = $"{command} -interaction=nonstopmode -halt-on-error \"{Path.GetFileName(file)}\"";
-            // The pdf that XeTeX makes (next to the LaTeX file) goes to out\pdf of the translation, once XeTeX succeeded.
-            var pdf = Path.ChangeExtension(file, ".pdf");
-            var pdfFolder = Path.Combine(ShownTranslation()?.ConfigPath ?? Path.GetDirectoryName(file)!, "out", "pdf");
-            var moved = Path.Combine(pdfFolder, Path.GetFileName(pdf));
-            Directory.CreateDirectory(pdfFolder);
-            var started = DateTime.Now;
-            // cmd keeps the window open (pause) once XeTeX has ended; the quotes around all of it are the ones cmd takes off (/c with more than two quotes).
-            var run = shell.ExecAsync(OperatingSystem.IsWindows()
-                ? $"cmd /c \"{args} && move /Y \"{Path.GetFileName(pdf)}\" \"{moved}\" & pause\"" // the move is part of the command, so this program does not wait for the key; a failed run moves nothing
-                : args);
+            // The command is shown first (echo), then run. cmd keeps the window open (pause) once XeTeX has ended; the quotes around all of it are the ones cmd takes off (/c with more than two quotes).
+            var args = $"{command} {xetexArgs}";
+            var run = shell.ExecAsync($"cmd /c \"echo {args} & {args} && move /Y \"{Path.GetFileName(pdf)}\" \"{moved}\" && start \"\" \"{moved}\" & pause\""); // the move and the opening of the pdf (by the program that Windows has for it) are part of the command, so this program does not wait for the key; a failed run moves and opens nothing
             if (run.NotFound) throw new FileNotFoundException(command);
-            if (!OperatingSystem.IsWindows())
-            {
-                await run;
-                if (File.Exists(pdf) && File.GetLastWriteTime(pdf) >= started) File.Move(pdf, moved, true); // a failed run wrote no new pdf: nothing is moved
-            }
         }
         catch (Exception ex)
         {
             OpenOutputPopup(Localizer.Format("XeTeXFailed", ex.Message)); // it did not start: there is no output, only the reason
+        }
+    }
+
+    /// <summary>Opens a file with the program that the system has for it: <c>open</c> on macOS, <c>xdg-open</c> on Linux. Nothing happens where there is no such command.</summary>
+    private static void OpenWithDefaultProgram(string file)
+    {
+        string? command = OperatingSystem.IsMacOS() ? "open" : OperatingSystem.IsLinux() ? "xdg-open" : null;
+        if (command is null) return;
+        try
+        {
+            var info = new System.Diagnostics.ProcessStartInfo(command) { UseShellExecute = false, CreateNoWindow = true };
+            info.ArgumentList.Add(file);
+            System.Diagnostics.Process.Start(info);
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            System.Diagnostics.Debug.WriteLine($"Could not open {file}: {ex}"); // no such command: the pdf is there, the reader opens it
         }
     }
 
@@ -1158,7 +1254,7 @@ public partial class BibleToolbar : UserControl
     {
         _selectedBibles.Clear();
         var shown = Position?.Book?.BookText ?? BookText;
-        if (shown?.Sources is { } sources) _selectedBibles.AddRange(sources);
+        if (shown?.Sources is { } sources) _selectedBibles.AddRange(sources.DistinctBy(b => b.Id));
         else if (shown is not null) _selectedBibles.Add(shown);
     }
 
@@ -1177,13 +1273,13 @@ public partial class BibleToolbar : UserControl
             var name = ShortenWithEllipsis(chosen.Name ?? chosen.EnglishName, 40);
             if (multiple)
             {
-                var box = new CheckBox { Content = name, IsChecked = _selectedBibles.Contains(chosen), Margin = new Thickness(4, 2) };
+                var box = new CheckBox { Content = name, IsChecked = _selectedBibles.Any(b => b.Id == chosen.Id), Margin = new Thickness(4, 2) };
                 box.IsCheckedChanged += (_, _) =>
                 {
                     if (_syncingBibles) return;
                     if (box.IsChecked == true)
                     {
-                        if (!_selectedBibles.Contains(chosen)) _selectedBibles.Add(chosen);
+                        if (!_selectedBibles.Any(b => b.Id == chosen.Id)) _selectedBibles.Add(chosen);
                     }
                     else if (_selectedBibles.Count <= 1)
                     {
@@ -1193,7 +1289,7 @@ public partial class BibleToolbar : UserControl
                         finally { _syncingBibles = false; }
                         return;
                     }
-                    else _selectedBibles.Remove(chosen);
+                    else _selectedBibles.RemoveAll(b => b.Id == chosen.Id);
                     _ = ApplySelectionAsync();
                 };
                 BiblesItems.Children.Add(box);
@@ -1209,7 +1305,7 @@ public partial class BibleToolbar : UserControl
                 ShowSettings = false;
                 ShowTranslations = false;
                 ShowRawFile = false;
-                if (BookText != chosen) BookText = chosen;
+                if (BookText?.Id != chosen.Id || BookText?.Sources is not null) BookText = chosen;
             };
             BiblesItems.Children.Add(button);
         }
@@ -1237,7 +1333,7 @@ public partial class BibleToolbar : UserControl
     /// </summary>
     private async Task ApplySelectionAsync()
     {
-        var selection = _selectedBibles.ToList();
+        var selection = _selectedBibles.DistinctBy(b => b.Id).ToList(); // a Bible is one, however many objects stand for it (the translations are made again on every access)
         if (selection.Count == 0) return;
         var token = _applyingSelection = new object();
         ShowOnlineBibles = false;

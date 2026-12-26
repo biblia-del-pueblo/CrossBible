@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ვერ შესრულდა (კოდი {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ფაილი</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX-ის გაშვება...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub-ის შექმნა...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub-ის შექმნა ვერ მოხერხდა (ჯერ გაუშვით bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB-ის შექმნა...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB-ის შექმნა ვერ მოხერხდა (ჯერ გაუშვით bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ვერ შესრულდა: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark-ის გაშვება…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark მუშაობს…</value></data>

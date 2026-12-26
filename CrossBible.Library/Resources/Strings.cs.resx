@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>Git selhal (návratový kód {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Soubor LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Spustit XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Vytvořit EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub se nepodařilo vytvořit (nejprve spusťte bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Vytvořit EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB se nepodařilo vytvořit (nejprve spusťte bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX selhal: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Spustit bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Běží bibmark…</value></data>

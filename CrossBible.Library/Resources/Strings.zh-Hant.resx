@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git 失敗（結束代碼 {0}）。</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX 檔案</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>執行 XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>建立 EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>無法建立 EPub（請先執行 bibmark）：{0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>建立 EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>無法建立 EPUB（請先執行 bibmark）：{0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX 失敗：{0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>執行 bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>正在執行 bibmark…</value></data>

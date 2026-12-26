@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git thất bại (mã thoát {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Tệp LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Chạy XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Tạo EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Không thể tạo EPub (hãy chạy bibmark trước): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Tạo EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Không thể tạo EPUB (hãy chạy bibmark trước): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX thất bại: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Chạy bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Đang chạy bibmark…</value></data>

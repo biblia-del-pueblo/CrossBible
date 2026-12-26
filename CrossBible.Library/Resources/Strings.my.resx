@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git မအောင်မြင်ပါ (ထွက်ကုဒ် {0})။</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ဖိုင်</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ကို run ရန်...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub ဖန်တီးရန်...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub ကို ဖန်တီး၍မရပါ (ဦးစွာ bibmark ကို run ပါ): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB ဖန်တီးရန်...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB ကို ဖန်တီး၍မရပါ (ဦးစွာ bibmark ကို run ပါ): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX မအောင်မြင်ပါ: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ကို run ရန်…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ကို run နေသည်…</value></data>

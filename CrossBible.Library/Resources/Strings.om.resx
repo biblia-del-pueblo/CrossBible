@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git hin milkoofne (koodii ba'umsaa {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Faayilii LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX hojjechiisi...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub uumi...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub uumuun hin danda'amne (duraan bibmark hojjechiisi): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB uumi...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB uumuun hin danda'amne (duraan bibmark hojjechiisi): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX hin milkoofne: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark hojjechiisi…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark hojjechaa jira…</value></data>

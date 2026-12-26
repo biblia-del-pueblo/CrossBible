@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git амжилтгүй боллоо (гарах код {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файл</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ажиллуулах...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub үүсгэх...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub үүсгэж чадсангүй (эхлээд bibmark ажиллуулна уу): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB үүсгэх...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB үүсгэж чадсангүй (эхлээд bibmark ажиллуулна уу): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX амжилтгүй боллоо: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ажиллуулах…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ажиллаж байна…</value></data>

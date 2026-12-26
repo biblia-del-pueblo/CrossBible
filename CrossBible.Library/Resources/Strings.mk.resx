@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git не успеа (излезен код {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX датотека</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Изврши XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Создај EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub не може да се создаде (најпрво изврши bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Создај EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB не може да се создаде (најпрво изврши bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX не успеа: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Изврши bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark се извршува…</value></data>

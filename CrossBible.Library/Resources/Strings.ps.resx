@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ناکام شو (د وتلو کوډ {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>د LaTeX دوتنه</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX چلول...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub جوړول...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub جوړ نه شو (لومړی bibmark وچلوئ): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB جوړول...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB جوړ نه شو (لومړی bibmark وچلوئ): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ناکام شو: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark چلول…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark روان دی…</value></data>

@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git şowsuz boldy (çykyş kody {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX faýly</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX işlet...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub döret...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub döredilip bilinmedi (ilki bilen bibmark işlediň): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB döret...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB döredilip bilinmedi (ilki bilen bibmark işlediň): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX şowsuz boldy: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark işlet…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark işleýär…</value></data>

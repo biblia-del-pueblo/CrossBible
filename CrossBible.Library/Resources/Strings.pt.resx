@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>O git falhou (código de saída {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Arquivo LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Executar XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Criar EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Não foi possível criar o EPub (execute primeiro o bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Criar EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Não foi possível criar o EPUB (execute primeiro o bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>O XeLaTeX falhou: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Executar bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Executando bibmark…</value></data>

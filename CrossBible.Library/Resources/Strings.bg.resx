@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>Git завърши с грешка (код {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файл</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Стартиране на XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Създаване на EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub не можа да бъде създаден (първо стартирайте bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Създаване на EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB не можа да бъде създаден (първо стартирайте bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX завърши с грешка: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Стартиране на bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark работи…</value></data>

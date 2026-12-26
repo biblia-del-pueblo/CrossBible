@@ -97,6 +97,16 @@ public partial class SettingsView : UserControl
         _ => new FontFamily(name),
     };
 
+    /// <summary>
+    /// The font of the text as chosen in the settings, with the Greek and Hebrew fonts behind it as fallbacks: for a control that has one font for all of its text (a text box), where
+    /// the characters that the first font lacks come from the next.
+    /// </summary>
+    public static FontFamily TextFamilyWithFallbacks()
+    {
+        var families = new[] { FamilyOf(Settings.Current.FontFamily), GreekFamily, HebrewFamily };
+        return FontFamily.Parse(string.Join(", ", families.Select(f => f.Key is { } key ? $"{key.Source.OriginalString}#{f.Name}" : f.Name)));
+    }
+
     /// <summary>The font of Greek words, as chosen in the settings (Cardo until then).</summary>
     public static FontFamily GreekFamily => FamilyOf(string.IsNullOrWhiteSpace(Settings.Current.GreekFontFamily) ? "Cardo" : Settings.Current.GreekFontFamily);
 

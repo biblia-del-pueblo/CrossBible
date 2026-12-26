@@ -1159,7 +1159,451 @@ public partial class BibleTextBlock
             EnsureCaretVisible();
             return true;
         }
+        return SplitParagraph();
+    }
+
+    /// <summary>
+    /// Enter inside the text of a verse: the text of the run that holds the caret is split there, and a paragraph break goes in between (a space at the split is the break). The caret goes
+    /// to the start of the second part. Only for plain text runs (not a word with Strong's numbers). True when that was what the key did.
+    /// </summary>
+    private bool SplitParagraph()
+    {
+        if (_flat is not { } window) return false;
+        if (window.Edits.Cast<RunRange?>().FirstOrDefault(r => r!.Value.Start <= _caret && _caret < r.Value.End) is not { } edit) return false;
+        var leaf = edit.Run;
+        if (!leaf.IsEditable || leaf.Class != BookText.Run.Classes.Text || !string.IsNullOrEmpty(leaf.StrongNumber)) return false;
+        string text = leaf.Text ?? "";
+        int at = _caret - edit.Start;
+        if (at <= 0 || at >= text.Length) return false;
+        if (Trees(leaf).Any(t => Find(t.Roots, t.Run) is not { } p || p.List is not { } l || FindParent(t.Roots, l) is null)) return false;
+
+        string head = text[..at], tail = text[at..];
+        if (tail.StartsWith(' ')) tail = tail[1..]; // the break takes the place of the space
+        var reverts = PushUndo(Array.Empty<RunState>());
+        BookText.Run? shownTail = null, shownParagraph = null;
+        foreach (var (roots, node) in Trees(leaf))
+        {
+            var (list, index) = Find(roots, node)!.Value;
+            var oldText = node.Text;
+            var second = new BookText.Run { Class = BookText.Run.Classes.Text, Text = tail, Position = node.Position, Runs = Enumerable.Empty<BookText.Run>() };
+            var paragraph = new BookText.Run { Class = BookText.Run.Classes.Paragraph, Text = "", Position = node.Position, Runs = Enumerable.Empty<BookText.Run>() };
+            node.Text = head;
+            list.Insert(index + 1, paragraph);
+            list.Insert(index + 2, second);
+            reverts.Add(() => { list.Remove(second); list.Remove(paragraph); node.Text = oldText; });
+            if (shownTail is null) { shownTail = second; shownParagraph = paragraph; }
+            else { shownTail.Source = second; shownParagraph!.Source = paragraph; }
+        }
+        RefreshEdited([leaf, shownTail!]);
+        if (_flat is { } rebuilt && rebuilt.Edits.FirstOrDefault(r => ReferenceEquals(r.Run, shownTail)) is { } start)
+            _anchor = _caret = start.Start;
+        EnsureCaretVisible();
+        return true;
+    }
+
+    /// <summary>
+    /// Backspace at the end of the text of a paragraph (the caret is at the end of a run that a paragraph break follows), or at the start of the text behind a break inside a verse, takes
+    /// that paragraph break away. Undo puts it back. True when that was what the key did.
+    /// </summary>
+    private bool DeleteParagraph()
+    {
+        if (_flat is not { } window) return false;
+        foreach (var edit in window.Edits.Where(r => r.Run.IsEditable && (r.End == _caret && r.End > r.Start || r.Start == _caret)))
+        {
+            var leaf = edit.Run;
+            bool atEnd = edit.End == _caret && edit.End > edit.Start;
+            bool Is(List<BookText.Run> l, int i) => i >= 0 && i < l.Count && l[i].Class == BookText.Run.Classes.Paragraph;
+            var trees = Trees(leaf).Select(t => (t.Run, Place: Find(t.Roots, t.Run))).ToList();
+            if (trees.Any(t => t.Place is null)) continue;
+            if (atEnd && trees.All(t => Is(t.Place!.Value.List, t.Place.Value.Index + 1)) || !atEnd && trees.All(t => Is(t.Place!.Value.List, t.Place.Value.Index - 1)))
+            {
+                var reverts = PushUndo(Array.Empty<RunState>());
+                bool space = false;
+                foreach (var (node, place) in trees)
+                {
+                    var (list, index) = place!.Value;
+                    int at = atEnd ? index + 1 : index - 1;
+                    var (paragraph, oldText) = (list[at], node.Text);
+                    list.RemoveAt(at);
+                    var (l, i) = (list, at);
+                    reverts.Add(() => { l.Insert(Math.Min(i, l.Count), paragraph); node.Text = oldText; });
+                    // behind a break that was inside a verse: the words are not joined by it any more, a space does that
+                    if (!atEnd && index >= 2 && list[index - 2].Class == BookText.Run.Classes.Text && !(list[index - 2].Text ?? "").EndsWith(' ') && !(node.Text ?? "").StartsWith(' '))
+                    {
+                        node.Text = " " + node.Text;
+                        space = true;
+                    }
+                }
+                RefreshEdited([leaf]);
+                if (!atEnd && _flat is { } rebuilt && rebuilt.Edits.FirstOrDefault(r => ReferenceEquals(r.Run, leaf)) is { } now)
+                    _anchor = _caret = now.Start + (space ? 1 : 0);
+                else if (atEnd) _anchor = _caret = Math.Min(_caret, _flat?.Text.Length ?? 0);
+                EnsureCaretVisible();
+                return true;
+            }
+            if (atEnd && ReferenceEquals(LastLeaf(VerseOf(leaf.Position?.Book?.Runs, leaf) ?? leaf), leaf) && VerseOf(leaf.Position?.Book?.Runs, leaf) is { } verse)
+            {
+                var reverts = PushUndo(Array.Empty<RunState>());
+                if (RemoveParagraphAfter(verse, reverts))
+                {
+                    RefreshEdited([leaf]);
+                    _anchor = _caret = Math.Min(_caret, _flat?.Text.Length ?? 0);
+                    return true;
+                }
+                _undo.RemoveAt(_undo.Count - 1);
+            }
+        }
         return false;
+    }
+
+    // ---- Enter: the end of a title, a typed title or chapter number ----------------------------------------
+
+    /// <summary>The title run that holds <paramref name="run"/> (the text of a title), null when it is not in one.</summary>
+    private static BookText.Run? TitleOf(BookText.Run run)
+    {
+        var roots = run.Position?.Book?.Runs;
+        var current = run;
+        while (Find(roots, current) is { } place && FindParent(roots, place.List) is { } parent)
+        {
+            if (parent.Class == BookText.Run.Classes.Title) return parent;
+            current = parent;
+        }
+        return null;
+    }
+
+    /// <summary>The caret goes to the start of the first text behind the text of <paramref name="after"/> that is not in the same title (the text of the verse that follows it).</summary>
+    private void CaretToNextText(BookText.Run after)
+    {
+        if (_flat is not { } window) return;
+        var title = TitleOf(after);
+        bool seen = false;
+        foreach (var r in window.Edits)
+        {
+            if (!seen) { seen = ReferenceEquals(r.Run, after); continue; }
+            if (title is not null && ReferenceEquals(TitleOf(r.Run), title)) continue;
+            _anchor = _caret = r.Start + ((r.Run.Text ?? "").StartsWith(' ') ? 1 : 0);
+            EnsureCaretVisible();
+            return;
+        }
+    }
+
+    /// <summary>Enter in the text of a title ends the title: no paragraph, the caret goes on to the text that follows. True when the caret was in a title.</summary>
+    private bool EnterInTitle()
+    {
+        if (_flat is not { } window) return false;
+        foreach (var r in window.Edits)
+            if (r.Start <= _caret && _caret <= r.End && TitleOf(r.Run) is not null)
+            {
+                CaretToNextText(r.Run);
+                return true;
+            }
+        return false;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex TypedChapterEnd = new(@"(?:^|\s)#[ \t]*(?<n>[0-9]+)[ \t]*$", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex TypedTitleEnd = new(@"(?:^|\s)(?<h>#{1,3})[ \t]+(?<t>[^#]*[^#\s])[ \t]*$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// Enter behind <c>## Title</c> (or <c># Title</c>) typed in the text of a verse makes the title (it comes before the verse: a title is not in a verse, the format ends the verse at it)
+    /// instead of a paragraph (typed at the very end of the verse, right before the mark of the next one, it comes before that verse); behind <c># 5</c> it makes chapter 5 of it (the verses after the verse are in it). The typed characters are taken away, the text of the verse around them
+    /// is joined (the caret stays where they were). True when that was what the key did.
+    /// </summary>
+    private bool TypedHeading()
+    {
+        if (_flat is not { } window) return false;
+        foreach (var edit in window.Edits.Where(r => r.Start < _caret && _caret <= r.End))
+        {
+            var leaf = edit.Run;
+            if (!leaf.IsEditable || leaf.Class != BookText.Run.Classes.Text || !string.IsNullOrEmpty(leaf.StrongNumber)) continue;
+            if (VerseOf(leaf.Position?.Book?.Runs, leaf) is not { } verse) continue;
+            if (Trees(verse).Any(t => t.Run.Runs is not List<BookText.Run>)) continue;
+            var text = leaf.Text ?? "";
+            int at = Math.Clamp(_caret - edit.Start, 0, text.Length);
+            string before = text[..at], after = text[at..];
+            var chapter = TypedChapterEnd.Match(before);
+            var title = chapter.Success ? System.Text.RegularExpressions.Match.Empty : TypedTitleEnd.Match(before);
+            if (!chapter.Success && !title.Success) continue;
+            string front = before[..(chapter.Success ? chapter.Index : title.Index)];
+            // The text around what was typed is joined: with a space between the words, none in front of a punctuation mark.
+            string rest = after.TrimStart();
+            string head = rest.Length == 0 ? front : front.TrimEnd() + (char.IsPunctuation(rest[0]) ? "" : " ") + rest;
+            if (head.Trim().Length == 0) continue; // the verse would have no text
+            bool atEnd = rest.Length == 0 && ReferenceEquals(LastLeaf(verse), leaf);
+            int inLeaf = rest.Length == 0 ? front.Length : front.TrimEnd().Length; // where the caret is in the text of the leaf once the heading is gone
+            if (chapter.Success ? InsertChapter(leaf, head, int.Parse(chapter.Groups["n"].Value), atEnd ? null : edit.Start + inLeaf) : InsertTitle(leaf, head, title.Groups["h"].Length, title.Groups["t"].Value, inLeaf, atEnd)) return true;
+        }
+        return false;
+    }
+
+    private bool InsertTitle(BookText.Run leaf, string head, int level, string titleText, int caretInLeaf, bool beforeNextVerse)
+    {
+        var plans = Trees(leaf).Select(t => (t.Roots, Node: t.Run, Verse: VerseOf(t.Roots, t.Run))).ToList();
+        if (plans.Any(p => p.Verse is null || Find(p.Roots, p.Verse) is null)) return false;
+        var reverts = PushUndo([new RunState(leaf, leaf.Text, null, false)]);
+        BookText.Run? shownTitle = null, shownLeaf = null;
+        foreach (var (roots, node, verse) in plans)
+        {
+            var (list, index) = Find(roots, verse!)!.Value;
+            int at = index; // in front of the verse
+            if (beforeNextVerse)
+            {
+                at = index + 1; // typed right before the mark of the next verse: in front of that one
+                if (at < list.Count && list[at].Class == BookText.Run.Classes.Paragraph) at++; // behind the paragraph break that ends the verse
+            }
+            var position = new BookText.VersePosition { Book = verse!.Position.Book, Chapter = verse.Position.Chapter, Verse = 0 };
+            var textRun = new BookText.Run { Class = BookText.Run.Classes.Text, Text = titleText, Position = position, Runs = Enumerable.Empty<BookText.Run>() };
+            var title = new BookText.Run
+            {
+                Class = BookText.Run.Classes.Title, Text = titleText, TitleLevel = level, Position = position, Runs = new List<BookText.Run> { textRun },
+                First = at > 0 && list[at - 1].Class == BookText.Run.Classes.Title,
+            };
+            string old = node.Text ?? "";
+            node.Text = head;
+            list.Insert(at, title);
+            reverts.Add(() => { list.Remove(title); node.Text = old; });
+            if (shownTitle is null) { shownTitle = title; shownLeaf = textRun; }
+            else LinkSources([shownTitle], [title]);
+        }
+        RefreshEdited([leaf]);
+        // the text of the verse has moved on by the title: the caret is where it was in it
+        if (_flat is { } rebuilt && rebuilt.Edits.Cast<RunRange?>().FirstOrDefault(r => ReferenceEquals(r!.Value.Run, leaf)) is { } now)
+        {
+            _anchor = _caret = Math.Min(now.Start + caretInLeaf, rebuilt.Text.Length);
+            EnsureCaretVisible();
+        }
+        return true;
+    }
+
+    private bool InsertChapter(BookText.Run leaf, string head, int number, int? caretAt)
+    {
+        List<Action>? reverts = null;
+        List<Action> StartUndo() => reverts = PushUndo([new RunState(leaf, leaf.Text, null, false)]);
+        if (leaf.Source is null)
+        {
+            if (!SplitChapter(leaf, head, number, StartUndo, out var book, out int slot, out _)) return false;
+            RefreshAfterChapterChange(book, slot, 1);
+            if (caretAt is { } where) { _anchor = _caret = Math.Min(where, _flat?.Text.Length ?? 0); EnsureCaretVisible(); }
+            else CaretToNextText(leaf);
+            return true;
+        }
+
+        // The text of several Bibles: the chapter is made in the Bible that was edited (the run the shown one is a copy of); the combined text is made again from the Bibles, and shows it.
+        if (leaf.Position?.Book is not { } combined || _flat is not { } window || window.Edits.Cast<RunRange?>().FirstOrDefault(r => ReferenceEquals(r!.Value.Run, leaf)) is not { } shown) return false;
+        int relative = caretAt is { } c ? c - shown.Start : 0;
+        int bookIndex = -1;
+        for (int i = 0; i < window.Books.Count; i++) if (SameBook(window.Books[i], combined)) { bookIndex = i; break; }
+        var before = ChaptersOf(combined);
+        int? firstNumber = bookIndex == window.FirstBook && window.First < before.Count ? before[window.First].Chapter : null;
+        int? lastNumber = bookIndex == window.LastBook && window.Last < before.Count ? before[window.Last].Chapter : null;
+
+        var original = leaf.Source;
+        if (!SplitChapter(original, head, number, StartUndo, out var sourceBook, out _, out int splitNumber)) return false;
+        reverts!.Add(() => { combined.ResetRuns(); ClearPieces(combined); });
+        _dirtyBooks.Add(sourceBook);
+        combined.ResetRuns();
+        ClearPieces(combined);
+
+        var after = ChaptersOf(combined);
+        int IndexOf(int chapterNumber, int fallback) { int k = after.FindIndex(ch => ch.Chapter == chapterNumber); return k >= 0 ? k : Math.Min(fallback, Math.Max(0, after.Count - 1)); }
+        int first = firstNumber is { } fn ? IndexOf(fn, window.First) : window.First;
+        int last = lastNumber is { } ln ? IndexOf(ln, window.Last) : window.Last;
+        if (lastNumber == splitNumber) last = Math.Max(last, IndexOf(number, last)); // the chapter that was split ended the text: the new one is in it
+        var rebuilt = BuildWindow(MakeFlatContext(), window.Books, window.FirstBook, bookIndex == window.FirstBook ? first : window.First, window.LastBook, bookIndex == window.LastBook ? last : window.Last);
+        _flat = rebuilt;
+        AttachFloats(rebuilt);
+        _inlinesVersion++;
+        MarkDirty();
+        _layer.InvalidateVisual();
+
+        if (rebuilt.Edits.Cast<RunRange?>().FirstOrDefault(r => ReferenceEquals(r!.Value.Run.Source, original)) is { } again)
+        {
+            if (caretAt is not null) { _anchor = _caret = Math.Min(again.Start + relative, rebuilt.Text.Length); EnsureCaretVisible(); }
+            else CaretToNextText(again.Run);
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Makes chapter <paramref name="number"/> from what follows the verse that <paramref name="leaf"/> is in (in the runs of its own book); the text of the leaf becomes <paramref name="head"/>.
+    /// <paramref name="startUndo"/> is called once nothing can fail any more, and gives the list that gets what undoes it. Returns false, changing nothing, when there is no chapter around the verse.
+    /// </summary>
+    private bool SplitChapter(BookText.Run leaf, string head, int number, Func<List<Action>> startUndo, out BookText.Book book, out int slot, out int splitNumber)
+    {
+        (book, slot, splitNumber) = (null!, -1, 0);
+        if (leaf.Position?.Book is not { } owner || owner.Runs is not List<BookText.Run> bookList) return false;
+        if (VerseOf(bookList, leaf) is not { } verse || Find(bookList, verse) is not { } place) return false;
+        var (list, index) = place;
+        if (FindParent(bookList, list) is not { Class: BookText.Run.Classes.Chapter } current) return false;
+        int chapterAt = bookList.IndexOf(current), at = owner.Chapters.IndexOf(current);
+        if (chapterAt < 0 || at < 0) return false;
+        (book, slot, splitNumber) = (owner, at, current.Chapter);
+
+        int from = index + 1;
+        if (from < list.Count && list[from].Class == BookText.Run.Classes.Paragraph) from++; // the paragraph break that ends the verse stays with it
+        var moved = list.GetRange(from, list.Count - from);
+        var oldPositions = new List<(BookText.Run Run, BookText.VersePosition? Position)>();
+        void SetChapter(BookText.Run run)
+        {
+            oldPositions.Add((run, run.Position));
+            if (run.Position is { } p) run.Position = new BookText.VersePosition { Book = p.Book, Chapter = number, Title = p.Title, TitleIndex = p.TitleIndex, Verse = p.Verse };
+            if (run.Runs is not null) foreach (var child in run.Runs) SetChapter(child);
+        }
+        foreach (var run in moved) SetChapter(run);
+
+        var reverts = startUndo();
+        var made = new BookText.Run
+        {
+            Class = BookText.Run.Classes.Chapter, Chapter = number, Text = "",
+            Position = new BookText.VersePosition { Book = owner, Chapter = number, Verse = 0 }, Runs = moved,
+        };
+        string old = leaf.Text ?? "";
+        leaf.Text = head;
+        list.RemoveRange(from, moved.Count);
+        bookList.Insert(chapterAt + 1, made);
+        owner.Runs = bookList; // forgets the list of the chapters
+        reverts.Add(() =>
+        {
+            foreach (var (run, position) in oldPositions) run.Position = position!;
+            bookList.Remove(made);
+            list.InsertRange(Math.Min(from, list.Count), moved);
+            leaf.Text = old;
+            owner.Runs = bookList;
+            ClearPieces(owner);
+        });
+        return true;
+    }
+
+    /// <summary>
+    /// Backspace in front of the first text of a chapter (right behind its number) takes the chapter away: what is in it goes to the end of the chapter before. Undo puts the chapter back.
+    /// True when that was what the key did (not for the first chapter of a book, nor behind a verse number that is not the first of its chapter).
+    /// </summary>
+    private bool DeleteChapter()
+    {
+        if (_flat is not { } window) return false;
+        RunRange? found = null;
+        foreach (var r in window.Edits)
+        {
+            var text = r.Run.Text ?? "";
+            if (_caret == r.Start || (_caret == r.Start + 1 && text.StartsWith(' '))) { found = r; break; }
+        }
+        if (found is null)
+            foreach (var r in window.Edits)
+            {
+                if (r.Start <= _caret || r.Start - _caret > 12) continue;
+                if (window.Text[_caret..r.Start].All(c => char.IsDigit(c) || c == ' ' || c == (char)160)) { found = r; break; } // on the number of the verse
+            }
+        if (found is not { } edit || !edit.Run.IsEditable) return false;
+        var leaf = edit.Run;
+        int relative = Math.Max(0, _caret - edit.Start);
+
+        List<Action>? reverts = null;
+        List<Action> StartUndo() => reverts = PushUndo([new RunState(leaf, leaf.Text, null, false)]);
+        if (leaf.Source is null)
+        {
+            if (!MergeChapter(leaf, StartUndo, out var book, out int slot, out _, out _)) return false;
+            RefreshAfterChapterChange(book, slot, -1);
+            if (_flat is { } rebuilt && rebuilt.Edits.Cast<RunRange?>().FirstOrDefault(r => ReferenceEquals(r!.Value.Run, leaf)) is { } now)
+                _anchor = _caret = Math.Min(now.Start + relative, rebuilt.Text.Length);
+            EnsureCaretVisible();
+            return true;
+        }
+
+        // The text of several Bibles: the chapter goes in the Bible that was edited, and the combined text is made again from the Bibles.
+        if (leaf.Position?.Book is not { } combined) return false;
+        int bookIndex = -1;
+        for (int i = 0; i < window.Books.Count; i++) if (SameBook(window.Books[i], combined)) { bookIndex = i; break; }
+        var before = ChaptersOf(combined);
+        int? firstNumber = bookIndex == window.FirstBook && window.First < before.Count ? before[window.First].Chapter : null;
+        int? lastNumber = bookIndex == window.LastBook && window.Last < before.Count ? before[window.Last].Chapter : null;
+        var original = leaf.Source;
+        if (!MergeChapter(original, StartUndo, out var sourceBook, out _, out int removed, out int into)) return false;
+        reverts!.Add(() => { combined.ResetRuns(); ClearPieces(combined); });
+        _dirtyBooks.Add(sourceBook);
+        combined.ResetRuns();
+        ClearPieces(combined);
+        var after = ChaptersOf(combined);
+        int IndexOf(int number, int fallback) { int k = after.FindIndex(ch => ch.Chapter == number); return k >= 0 ? k : Math.Min(fallback, Math.Max(0, after.Count - 1)); }
+        int first = firstNumber is { } fn ? IndexOf(fn == removed ? into : fn, window.First) : window.First;
+        int last = lastNumber is { } ln ? IndexOf(ln == removed ? into : ln, window.Last) : window.Last;
+        var made = BuildWindow(MakeFlatContext(), window.Books, window.FirstBook, bookIndex == window.FirstBook ? first : window.First, window.LastBook, bookIndex == window.LastBook ? last : window.Last);
+        _flat = made;
+        AttachFloats(made);
+        _inlinesVersion++;
+        MarkDirty();
+        _layer.InvalidateVisual();
+        if (made.Edits.Cast<RunRange?>().FirstOrDefault(r => ReferenceEquals(r!.Value.Run.Source, original)) is { } again)
+            _anchor = _caret = Math.Min(again.Start + relative, made.Text.Length);
+        EnsureCaretVisible();
+        return true;
+    }
+
+    /// <summary>
+    /// Takes away the chapter that <paramref name="leaf"/> starts (it is the first text of the first verse of the chapter, in the runs of its own book): the runs of the chapter go to the end of the
+    /// chapter before. <paramref name="startUndo"/> is called once nothing can fail any more, and gives the list that gets what undoes it. False, changing nothing, when it is not that.
+    /// </summary>
+    private bool MergeChapter(BookText.Run leaf, Func<List<Action>> startUndo, out BookText.Book book, out int slot, out int removedNumber, out int intoNumber)
+    {
+        (book, slot, removedNumber, intoNumber) = (null!, -1, 0, 0);
+        if (leaf.Position?.Book is not { } owner || owner.Runs is not List<BookText.Run> bookList) return false;
+        if (VerseOf(bookList, leaf) is not { } verse || !ReferenceEquals(FirstLeaf(verse), leaf) || Find(bookList, verse) is not { } place) return false;
+        var (list, index) = place;
+        if (list.Take(index).Any(r => r.Class == BookText.Run.Classes.Verse)) return false; // not the first verse of the chapter
+        if (FindParent(bookList, list) is not { Class: BookText.Run.Classes.Chapter } chapter) return false;
+        int chapterAt = bookList.IndexOf(chapter);
+        int previousAt = chapterAt - 1;
+        while (previousAt >= 0 && bookList[previousAt].Class != BookText.Run.Classes.Chapter) previousAt--;
+        if (previousAt < 0 || bookList[previousAt].Runs is not List<BookText.Run> previousList) return false; // the first chapter of the book stays
+        var previous = bookList[previousAt];
+        (book, slot, removedNumber, intoNumber) = (owner, owner.Chapters.IndexOf(chapter), chapter.Chapter, previous.Chapter);
+
+        var moved = list.ToList();
+        var oldPositions = new List<(BookText.Run Run, BookText.VersePosition? Position)>();
+        void SetChapter(BookText.Run run)
+        {
+            oldPositions.Add((run, run.Position));
+            if (run.Position is { } p) run.Position = new BookText.VersePosition { Book = p.Book, Chapter = previous.Chapter, Title = p.Title, TitleIndex = p.TitleIndex, Verse = p.Verse };
+            if (run.Runs is not null) foreach (var child in run.Runs) SetChapter(child);
+        }
+        foreach (var run in moved) SetChapter(run);
+
+        var reverts = startUndo();
+        int at = previousList.Count;
+        previousList.AddRange(moved);
+        bookList.RemoveAt(chapterAt);
+        owner.Runs = bookList; // forgets the list of the chapters
+        reverts.Add(() =>
+        {
+            foreach (var (run, position) in oldPositions) run.Position = position!;
+            previousList.RemoveRange(at, Math.Min(moved.Count, previousList.Count - at));
+            bookList.Insert(Math.Min(chapterAt, bookList.Count), chapter);
+            owner.Runs = bookList;
+            ClearPieces(owner);
+        });
+        return true;
+    }
+
+    private void ClearPieces(BookText.Book book)
+    {
+        lock (_pieceCache)
+            foreach (var key in _pieceCache.Keys.Where(k => ReferenceEquals(k.Item1, book)).ToList()) _pieceCache.Remove(key);
+    }
+
+    /// <summary>The chapters of a book changed (one came in after the chapter <paramref name="slot"/>): the window is built again, with that chapter in it when it ended there.</summary>
+    private void RefreshAfterChapterChange(BookText.Book book, int slot, int delta)
+    {
+        _dirtyBooks.Add(book);
+        if (_flat is not { } window) return;
+        ClearPieces(book);
+        int bookIndex = -1;
+        for (int i = 0; i < window.Books.Count; i++) if (SameBook(window.Books[i], book)) { bookIndex = i; break; }
+        int last = bookIndex == window.LastBook && window.Last >= slot ? window.Last + delta : window.Last;
+        int first = bookIndex == window.FirstBook && window.First > slot ? window.First + delta : window.First;
+        var rebuilt = BuildWindow(MakeFlatContext(), window.Books, window.FirstBook, Math.Max(0, first), window.LastBook, Math.Max(0, last));
+        _flat = rebuilt;
+        AttachFloats(rebuilt);
+        _inlinesVersion++;
+        MarkDirty();
+        _layer.InvalidateVisual();
     }
 
     /// <summary>Whether the verse (or the verse that it is a copy of) ends with a paragraph break.</summary>
@@ -1496,7 +1940,7 @@ public partial class BibleTextBlock
         {
             case Key.Back:
                 if (HasSelection) Replace(SelStart, SelEnd, "");
-                else if (DeleteFootnote(true) || DeleteVerseNumber(true) || ShowSpanMarkdown()) { }
+                else if (DeleteFootnote(true) || DeleteParagraph() || DeleteChapter() || DeleteVerseNumber(true) || ShowSpanMarkdown()) { }
                 else if (_caret > 0) Replace(StepBack(text, _caret), _caret, "");
                 return true;
             case Key.Delete:
@@ -1505,7 +1949,7 @@ public partial class BibleTextBlock
                 else if (_caret < text.Length) Replace(_caret, StepForward(text, _caret), "");
                 return true;
             case Key.Enter:
-                if (!HasSelection) InsertParagraph(); // a paragraph ends at the end of a verse; the rest of the structure is not edited
+                if (!HasSelection && !EnterInTitle() && !TypedHeading()) InsertParagraph(); // a title is ended, a typed title or chapter number is made; else a paragraph ends at the end of a verse
                 return true;
             case Key.Left: MoveCaret(ctrl ? WordStartBefore(text, _caret) : StepBack(text, _caret), shift); return true;
             case Key.Right: MoveCaret(ctrl ? WordEndAfter(text, _caret) : StepForward(text, _caret), shift); return true;
@@ -1679,8 +2123,21 @@ public partial class BibleTextBlock
         int other = line + step;
         if (other < 0) return 0;
         if (other >= _lines.Count) return _flat?.Text.Length ?? _caret;
-        var target = _lines[other];
-        return IndexAt(new Point(target.Origin.X + x, target.Origin.Y + target.Line.Height / 2)) ?? _caret;
+        // A line that is shorter than where the caret is (a short line, an empty one) is passed: the caret goes to the next line in that direction that reaches its column. Where none
+        // does, it goes to the end of the line next to it.
+        // The lines are compared by where they are on the page, not by the distance from their own start: a title that is centered or indented starts further in than the lines around it.
+        double across = _lines[line].Origin.X + x;
+        int reaching = other;
+        while (reaching >= 0 && reaching < _lines.Count && _lines[reaching].Origin.X + _lines[reaching].Line.Width < across - 0.5) reaching += step;
+        var target = _lines[reaching >= 0 && reaching < _lines.Count ? reaching : other];
+        return IndexInLine(target, across - target.Origin.X);
+    }
+
+    /// <summary>The index in <paramref name="line"/> at the distance <paramref name="x"/> from its start (the end of the line when it is shorter than that).</summary>
+    private int IndexInLine(PlacedLine line, double x)
+    {
+        var hit = HitFromDistance(line, Math.Clamp(x, 0, line.Line.WidthIncludingTrailingWhitespace));
+        return Math.Clamp(hit.FirstCharacterIndex + hit.TrailingLength, line.Start, line.Start + line.Line.Length - line.Line.NewLineLength);
     }
 
     private int LineStartOf(int index) => CaretPlace(index) is var (line, _) ? _lines[line].Start : index;

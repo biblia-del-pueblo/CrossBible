@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git 失败（退出代码 {0}）。</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX 文件</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>运行 XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>创建 EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>无法创建 EPub（请先运行 bibmark）：{0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>创建 EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>无法创建 EPUB（请先运行 bibmark）：{0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX 失败：{0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>运行 bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>正在运行 bibmark…</value></data>

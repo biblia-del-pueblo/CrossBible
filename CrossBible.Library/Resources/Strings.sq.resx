@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git dështoi (kodi i daljes {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Skedar LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Ekzekuto XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Krijo EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub nuk mund të krijohej (ekzekutoni fillimisht bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Krijo EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB nuk mund të krijohej (ekzekutoni fillimisht bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX dështoi: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Ekzekuto bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Po ekzekutohet bibmark…</value></data>

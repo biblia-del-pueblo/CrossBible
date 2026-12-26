@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ລົ້ມເຫຼວ (ລະຫັດອອກ {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>ໄຟລ໌ LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>ແລ່ນ XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>ສ້າງ EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>ບໍ່ສາມາດສ້າງ EPub ໄດ້ (ແລ່ນ bibmark ກ່ອນ): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>ສ້າງ EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>ບໍ່ສາມາດສ້າງ EPUB ໄດ້ (ແລ່ນ bibmark ກ່ອນ): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ລົ້ມເຫຼວ: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>ແລ່ນ bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>ກຳລັງແລ່ນ bibmark…</value></data>

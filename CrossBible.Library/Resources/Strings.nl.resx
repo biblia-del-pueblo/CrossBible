@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git is mislukt (afsluitcode {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-bestand</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX uitvoeren...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub maken...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>De EPub kon niet worden gemaakt (voer eerst bibmark uit): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB maken...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>De EPUB kon niet worden gemaakt (voer eerst bibmark uit): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX is mislukt: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark uitvoeren…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark wordt uitgevoerd…</value></data>

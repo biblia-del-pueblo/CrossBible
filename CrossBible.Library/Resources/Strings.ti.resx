@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ኣይተዓወተን (ኮድ ወጻኢ {0})።</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>ፋይል LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ኣሰልጥ...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub ፍጠር...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub ክፈጠር ኣይተኻኣለን (ቅድም bibmark ኣሰልጥ)፦ {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB ፍጠር...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB ክፈጠር ኣይተኻኣለን (ቅድም bibmark ኣሰልጥ)፦ {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ኣይተዓወተን፦ {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ኣሰልጥ…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ይሰርሕ ኣሎ…</value></data>

@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git завершився помилкою (код виходу {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Файл LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Запустити XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Створити EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Не вдалося створити EPub (спершу запустіть bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Створити EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Не вдалося створити EPUB (спершу запустіть bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX завершився помилкою: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Запустити bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Виконується bibmark…</value></data>

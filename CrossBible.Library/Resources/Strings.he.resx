@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git נכשל (קוד יציאה {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>קובץ LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>הפעל XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>צור EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>לא ניתן היה ליצור את ה-EPub (הפעילו קודם את bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>צור EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>לא ניתן היה ליצור את ה-EPUB (הפעילו קודם את bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX נכשל: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>הפעל bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark פועל…</value></data>

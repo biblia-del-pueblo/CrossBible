@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>A git sikertelen volt (kilépési kód: {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fájl</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX futtatása...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub létrehozása...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Az EPub nem hozható létre (előbb futtassa a bibmarkot): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB létrehozása...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Az EPUB nem hozható létre (előbb futtassa a bibmarkot): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>A XeLaTeX sikertelen volt: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark futtatása…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>A bibmark fut…</value></data>

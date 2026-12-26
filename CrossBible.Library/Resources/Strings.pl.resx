@@ -400,8 +400,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git zakończył się błędem (kod wyjścia {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Plik LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Uruchom XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Utwórz EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Nie można utworzyć EPub (najpierw uruchom bibmark): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Utwórz EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Nie można utworzyć EPUB (najpierw uruchom bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX zakończył się błędem: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Uruchom bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>Uruchamianie bibmark…</value></data>

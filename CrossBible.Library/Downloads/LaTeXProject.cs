@@ -89,26 +89,28 @@ public static class LaTeXProject
         var lines = new List<string>();
         var folder = TexFolder(translation);
         if (!Directory.Exists(folder)) return [$"There is no folder {folder}: bibmark makes it."];
+        var documentFile = translation.Name + ".11ptB5.tex";
         var books = Directory.EnumerateFiles(folder, "*.tex")
-            .Where(f => !new[] { PreambleFile, BibleFile, DocumentFile }.Contains(Path.GetFileName(f), StringComparer.OrdinalIgnoreCase))
+            .Where(f => !new[] { PreambleFile, BibleFile, documentFile }.Contains(Path.GetFileName(f), StringComparer.OrdinalIgnoreCase))
             .OrderBy(f => Path.GetFileName(f), StringComparer.Ordinal).ToList();
         if (books.Count == 0) return [$"There are no LaTeX files of books in {folder}."];
 
         void Write(string name, Func<string> text)
         {
             var path = Path.Combine(folder, name);
-            if (File.Exists(path)) { lines.Add($"{path} exists already: not changed."); return; }
+            var listname = Path.Combine("out", "tex", name);
+            if (File.Exists(path)) { lines.Add($"{listname} exists already: not changed."); return; }
             File.WriteAllText(path, text(), new UTF8Encoding(false));
-            lines.Add($"Created {path}");
+            lines.Add($"Created {listname}");
         }
         Write(PreambleFile, PreambleText);
         Write(BibleFile, () => BibleText(books));
-        Write(DocumentFile, () => DocumentText(BabelLanguage(translation)));
+        Write(documentFile, () => DocumentText(BabelLanguage(translation)));
 
-        var document = Path.Combine(folder, DocumentFile);
+        var document = Path.Combine(folder, documentFile);
         if (File.Exists(document))
         {
-            var relative = "out/tex/" + DocumentFile; // from the folder of the translation
+            var relative = Path.Combine("out", "tex", documentFile); // from the folder of the translation
             translation.LaTeXFile = relative;
             try
             {

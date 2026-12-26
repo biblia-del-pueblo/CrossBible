@@ -400,7 +400,7 @@
   <data name="GitFailed" xml:space="preserve"><value>git이 실패했습니다(종료 코드 {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX 파일</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX 실행...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub 만들기...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB 만들기...</value></data>
   <data name="EPubFailed" xml:space="preserve"><value>EPub을 만들 수 없습니다(먼저 bibmark를 실행하세요): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX 실패: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark 실행…</value></data>

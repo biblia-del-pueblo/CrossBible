@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git бо хатогӣ анҷом ёфт (рамзи баромад {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>Файли LaTeX</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Оғози XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Сохтани EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub сохта нашуд (аввал bibmark-ро иҷро кунед): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Сохтани EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB сохта нашуд (аввал bibmark-ро иҷро кунед): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX бо хатогӣ анҷом ёфт: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Оғози bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark иҷро мешавад…</value></data>

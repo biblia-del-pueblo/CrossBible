@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git mistókst (skilakóði {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-skrá</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Keyra XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Búa til EPub...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>Ekki var hægt að búa til EPub (keyrðu bibmark fyrst): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Búa til EPUB...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>Ekki var hægt að búa til EPUB (keyrðu bibmark fyrst): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX mistókst: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Keyra bibmark…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark er í gangi…</value></data>

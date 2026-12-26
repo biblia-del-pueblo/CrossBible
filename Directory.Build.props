@@ -22,10 +22,10 @@
 
     <!-- Application version -->
     <PropertyGroup>
-        <Version>1.1.5</Version>
+        <Version>1.1.6</Version>
         <AssemblyVersion>$(Version).0</AssemblyVersion>
         <FileVersion>$(Version).0</FileVersion>
-        <ApplicationVersion>15</ApplicationVersion>
+        <ApplicationVersion>16</ApplicationVersion>
         <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
     </PropertyGroup>
     

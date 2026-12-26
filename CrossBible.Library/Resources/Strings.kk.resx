@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git сәтсіз аяқталды (шығу коды {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX файлы</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX іске қосу...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub жасау...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub жасау мүмкін болмады (алдымен bibmark іске қосыңыз): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB жасау...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB жасау мүмкін болмады (алдымен bibmark іске қосыңыз): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX сәтсіз аяқталды: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark іске қосу…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark орындалуда…</value></data>

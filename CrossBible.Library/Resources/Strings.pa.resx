@@ -129,8 +129,8 @@
   <data name="GitFailed" xml:space="preserve"><value>git ਅਸਫਲ ਰਿਹਾ (ਐਗਜ਼ਿਟ ਕੋਡ {0})।</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX ਫ਼ਾਈਲ</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>XeLaTeX ਚਲਾਓ...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>EPub ਬਣਾਓ...</value></data>
-  <data name="EPubFailed" xml:space="preserve"><value>EPub ਨਹੀਂ ਬਣ ਸਕਿਆ (ਪਹਿਲਾਂ bibmark ਚਲਾਓ): {0}</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>EPUB ਬਣਾਓ...</value></data>
+  <data name="EPubFailed" xml:space="preserve"><value>EPUB ਨਹੀਂ ਬਣ ਸਕਿਆ (ਪਹਿਲਾਂ bibmark ਚਲਾਓ): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ਅਸਫਲ ਰਿਹਾ: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>bibmark ਚਲਾਓ…</value></data>
   <data name="BibmarkRunning" xml:space="preserve"><value>bibmark ਚੱਲ ਰਿਹਾ ਹੈ…</value></data>

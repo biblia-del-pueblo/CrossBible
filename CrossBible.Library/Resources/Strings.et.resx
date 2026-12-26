@@ -129,7 +129,7 @@
   <data name="GitFailed" xml:space="preserve"><value>git ebaõnnestus (väljumiskood {0}).</value></data>
   <data name="TrLaTeXFile" xml:space="preserve"><value>LaTeX-fail</value></data>
   <data name="RunXeTeX" xml:space="preserve"><value>Käivita XeLaTeX...</value></data>
-  <data name="CreateEPub" xml:space="preserve"><value>Loo EPub...</value></data>
+  <data name="CreateEPub" xml:space="preserve"><value>Loo EPUB...</value></data>
   <data name="EPubFailed" xml:space="preserve"><value>EPubi ei õnnestunud luua (käivita kõigepealt bibmark): {0}</value></data>
   <data name="XeTeXFailed" xml:space="preserve"><value>XeLaTeX ebaõnnestus: {0}</value></data>
   <data name="RunBibmark" xml:space="preserve"><value>Käivita bibmark…</value></data>
